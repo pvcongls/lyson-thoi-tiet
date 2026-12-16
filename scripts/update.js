@@ -1,0 +1,120 @@
+/* Bộ cập nhật tự động – chạy 30 phút/lần trên GitHub Actions.
+   Lấy dữ liệu mô hình + bản tin chính thức + tin tạm dừng tuyến, tính xác suất,
+   ghi site/data/latest.json, lưu lịch sử, gửi cảnh báo Telegram khi tình hình thay đổi. */
+'use strict';
+const fs=require('fs'),path=require('path');
+const M=require('../site/model.js');
+const P=require('./parse.js');
+const pdfParse=require('pdf-parse/lib/pdf-parse.js');
+
+const ROOT=path.join(__dirname,'..'),OUT=path.join(ROOT,'site','data'),ST=path.join(ROOT,'state');
+const ENV=process.env,now=Date.now();
+const UA={'User-Agent':'Mozilla/5.0 (DORI Ly Son weather bot; +https://dori.com.vn)'};
+const log=(...a)=>console.log(new Date().toISOString(),...a);
+const errors=[];
+
+async function get(url,opt={},kind='json',tries=3){
+ for(let k=1;k<=tries;k++){
+  try{const r=await fetch(url,{...opt,headers:{...UA,...(opt.headers||{})},signal:AbortSignal.timeout(45000)});
+   if(r.status===404)return null;
+   if(!r.ok)throw new Error('HTTP '+r.status);
+   return kind==='json'?await r.json():kind==='buf'?Buffer.from(await r.arrayBuffer()):await r.text();
+  }catch(e){if(k===tries)throw new Error(url.split('?')[0]+': '+e.message);await new Promise(s=>setTimeout(s,3000*k))}
+ }
+}
+const safe=async(name,fn)=>{try{return await fn()}catch(e){errors.push(name+': '+e.message);log('LỖI',name,e.message);return null}};
+const readJ=(f,d)=>{try{return JSON.parse(fs.readFileSync(f,'utf8'))}catch(e){return d}};
+const addDays=(d,n)=>new Date(Date.parse(d+'T00:00:00Z')+n*864e5).toISOString().slice(0,10);
+const vnNow=new Date(now+7*36e5),today=M.vnToday(now),hourVN=vnNow.getUTCHours();
+
+async function official(){
+ const O={byDate:{},obs:null},src={};
+ const merge=(date,c,why)=>{if(!date)return;const o=O.byDate[date]||(O.byDate[date]={wind:null,gust:null,hs:null,hsLow:null,stop:false,src:[]});
+  for(const k of ['wind','gust','hs','hsLow'])if(c[k]!=null)o[k]=Math.max(o[k]??0,c[k]);o.src.push(why)};
+
+ // 1) Bản tin thời tiết biển 24h (nchmf)
+ src.sea24h=await safe('Bản tin biển 24h',async()=>{
+  const html=await get('https://www.nchmf.gov.vn/kttv/vi-VN/1/thoi-tiet-bien-24h-s12h3-15.html',{},'text');
+  const r=P.parseSea24h(html);if(!r.ok)throw new Error(r.reason||'không đọc được số liệu');
+  if(r.date&&r.date>=addDays(today,-1))merge(r.date,r,'Bản tin biển 24h');
+  return {...r,url:'https://www.nchmf.gov.vn/kttv/vi-VN/1/thoi-tiet-bien-24h-s12h3-15.html'};
+ });
+
+ // 2) Tin dự báo gió mạnh, sóng lớn (nchmf, phát 04h/10h/16h khi có gió mạnh). Đọc bản HTML; dự phòng bằng PDF.
+ src.warning=await safe('Tin gió mạnh sóng lớn',async()=>{
+  let url='https://www.nchmf.gov.vn/kttv/vi-VN/1/tin-du-bao-gio-manh-song-lon-va-mua-dong-tren-bien-post55675.html';
+  const home=await get('https://www.nchmf.gov.vn/kttv/',{},'text').catch(()=>null);
+  if(home){const m=home.match(/href="([^"]*tin-du-bao-gio-manh-song-lon[^"]*)"/i);if(m)url=new URL(m[1],'https://www.nchmf.gov.vn/').href}
+  const html=await get(url,{},'text');let r=P.parseWarningHtml(html,+today.slice(0,4));r.url=url;
+  const pdf=(html.match(/https?:\/\/kttv\.gov\.vn\/+upload\/thoitiet\/[^"'\s]+\.pdf/i)||[])[0];r.pdf=pdf||null;
+  if((!r.ok||!r.issued)&&pdf){const buf=await get(pdf,{},'buf',2);if(buf){const w=P.parseWarning((await pdfParse(buf)).text,null);r={...w,url:pdf,byDate:{},fromPdf:true};if(w.ok)r.byDate[today]={wind:w.wind,gust:w.gust,hs:w.hs,hsLow:w.hsLow}}}
+  const iss=r.issued?Date.parse(r.issued):now;
+  if(now-iss>30*36e5)return {...r,ok:false,note:'Tin gần nhất đã cũ ('+new Date(iss).toISOString()+'), không dùng.'};
+  for(const d in r.byDate)merge(d,r.byDate[d],'Tin gió mạnh sóng lớn');
+  if(r.obsLySon)O.obs={...r.obsLySon,t:iss};
+  if(r.storm&&r.affectsQN)for(const d in r.byDate){O.byDate[d].stop=true;O.byDate[d].why='Bão/áp thấp nhiệt đới ảnh hưởng vùng biển Quảng Ngãi'}
+  if(!r.affectsQN)r.note='Tin hiện hành không có gió mạnh, sóng lớn ở vùng biển Quảng Ngãi.';
+  return r;
+ });
+
+ // 3) Tin báo chí về tạm dừng / hoạt động trở lại tuyến Sa Kỳ – Lý Sơn
+ src.news=await safe('Tin tạm dừng tuyến',async()=>{
+  const q=['"Sa Kỳ" "Lý Sơn" tạm dừng','"Sa Kỳ" "Lý Sơn" hoạt động trở lại','"Lý Sơn" tàu xuất bến','"vùng biển" "Lý Sơn" gió cấp','"Khí tượng Thủy văn Quảng Ngãi" biển'];
+  let xml='';for(const s of q)xml+=(await get('https://news.google.com/rss/search?q='+encodeURIComponent(s+' when:2d')+'&hl=vi&gl=VN&ceid=VN:vi',{},'text').catch(()=>''))||'';
+  const r=P.parseNews(xml,now);
+  if(r.local){const d=r.local;merge(today,d,'Đài KTTV Quảng Ngãi (qua báo chí): '+d.title.slice(0,90))}
+  if(r.stop){const o=O.byDate[today]||(O.byDate[today]={wind:null,gust:null,hs:null,src:[]});o.stop=true;o.why='Báo chí đưa tin tạm dừng tuyến: '+r.lastStop.title;o.src.push('Báo chí')}
+  return r;
+ });
+ return {O,src};
+}
+
+async function main(){
+ fs.mkdirSync(OUT,{recursive:true});fs.mkdirSync(ST,{recursive:true});
+ const U=M.urls({omKey:ENV.OM_KEY||''});
+ const [f,m,e,w,off]=await Promise.all([
+  safe('Dự báo điểm',()=>get(U.forecast)),safe('Sóng biển',()=>get(U.marine)),safe('Tổ hợp gió',()=>get(U.ensemble)),
+  ENV.WINDY_KEY?safe('Windy API',()=>M.windyFetch(ENV.WINDY_KEY,(u,o)=>fetch(u,{...o,signal:AbortSignal.timeout(45000)}))):null,
+  official()]);
+ if(!f){const prev=readJ(path.join(OUT,'latest.json'),null);if(prev){prev.errors=errors;prev.stale=true;fs.writeFileSync(path.join(OUT,'latest.json'),JSON.stringify(prev));}throw new Error('Không lấy được dự báo điểm: '+errors.join('; '))}
+
+ const D=M.build(f,m,e,w),DT=M.dayTable(D,M.DEF_V,off.O,now);
+ const summary=DT.map(d=>({date:d.date,v:Object.fromEntries(d.vs.map(r=>[r.v.id,{p:r.p,slots:r.sl.map(s=>({n:s.n,p:s.p,why:s.why}))}]))}));
+ const latest={generatedAt:new Date(now).toISOString(),raw:{f,m,e,w},official:off,summary,errors};
+ fs.writeFileSync(path.join(OUT,'latest.json'),JSON.stringify(latest));
+
+ // Lịch sử để kiểm chứng và hiệu chỉnh: lưu dự báo cho từng ngày ở các mốc 5h sáng cùng ngày và 17h hôm trước
+ const H=readJ(path.join(ST,'history.json'),{});
+ const tag=hourVN>=4&&hourVN<7?'d0_morning':hourVN>=16&&hourVN<19?'dm1_evening':null;
+ if(tag)summary.slice(0,2).forEach((s,k)=>{if((tag==='d0_morning'&&k===0)||(tag==='dm1_evening'&&k===1)){const h=H[s.date]||(H[s.date]={});h[tag]=Object.fromEntries(Object.entries(s.v).map(([id,x])=>[id,x.p]))}});
+ const tdy=H[today]||(H[today]={});tdy.official=off.O.byDate[today]||null;if(off.O.byDate[today]?.stop)tdy.newsStop=true;
+ for(const d of Object.keys(H))if(d<addDays(today,-400))delete H[d];
+ fs.writeFileSync(path.join(ST,'history.json'),JSON.stringify(H,null,1));
+ fs.writeFileSync(path.join(OUT,'history.json'),JSON.stringify(H));
+
+ latest.narrative=M.narrative(D,DT,off.O,off.src);fs.writeFileSync(path.join(OUT,'latest.json'),JSON.stringify(latest));
+ await notify(summary,off,latest.narrative);
+ log('Xong.',summary.slice(0,2).map(s=>s.date+' VR-SB '+Math.round((s.v.vrsb.p??0)*100)+'%').join(' | '),errors.length?'Lỗi: '+errors.join('; '):'');
+}
+
+async function notify(summary,off,narr=[]){
+ const tok=ENV.TELEGRAM_TOKEN,chat=ENV.TELEGRAM_CHAT_ID;
+ const S=readJ(path.join(ST,'state.json'),{});
+ const cat=p=>p==null?'?':p>=.7?'đi':p>=.4?'không chắc':'dừng';
+ const pc=p=>p==null?'–':Math.round(p*100)+'%';
+ const cur={d0:summary[0]&&summary[0].date+':'+cat(summary[0].v.vrsb.p),d1:summary[1]&&summary[1].date+':'+cat(summary[1].v.vrsb.p),news:!!off.src.news?.stop};
+ const line=(s,lbl)=>`${lbl} (${s.date.slice(8)}/${s.date.slice(5,7)}): tàu khách ${pc(s.v.vrsb.p)} (sáng ${pc(s.v.vrsb.slots[0].p)}, chiều ${pc(s.v.vrsb.slots[1].p)}) · tàu hàng ${pc(s.v.hc3.p)} · Đảo Bé ${pc(s.v.vrsi.p)}`;
+ const msgs=[];
+ if(S.d0&&(S.d0!==cur.d0||S.d1!==cur.d1))msgs.push('Thay đổi khả năng xuất tàu Sa Kỳ – Lý Sơn');
+ if(S.news!==undefined&&S.news!==cur.news)msgs.push(cur.news?'Có tin tạm dừng tuyến: '+off.src.news.lastStop.title:'Có tin tuyến hoạt động trở lại');
+ const brief=(hourVN===5||hourVN===17)&&S.brief!==today+hourVN;
+ if(brief){msgs.push('Bản tin '+(hourVN===5?'sáng':'chiều')+' thời tiết biển Lý Sơn');S.brief=today+hourVN}
+ Object.assign(S,cur);fs.writeFileSync(path.join(ST,'state.json'),JSON.stringify(S,null,1));
+ if(!msgs.length||!tok||!chat)return;
+ const o=off.src;const offl=[o.sea24h&&o.sea24h.ok?`Bản tin biển QTrị–QNgãi: gió cấp ${o.sea24h.wind??'–'}${o.sea24h.gust?', giật '+o.sea24h.gust:''}, sóng ${o.sea24h.hs??'–'} m`:null,
+  o.warning&&o.warning.ok?(o.warning.affectsQN?'Tin gió mạnh sóng lớn: '+Object.entries(o.warning.byDate||{}).map(([d,c])=>`${d.slice(8)}/${d.slice(5,7)} cấp ${c.wind??'–'}, giật ${c.gust??'–'}, sóng ${c.hs??'–'} m`).join('; '):'Tin gió mạnh sóng lớn: không có vùng biển Quảng Ngãi'):null].filter(Boolean);
+ const text=[msgs.join('\n'),'',...narr,'',...offl,'',ENV.SITE_URL||''].join('\n').trim();
+ await safe('Telegram',()=>get(`https://api.telegram.org/bot${tok}/sendMessage`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:chat,text,disable_web_page_preview:true})}));
+}
+
+main().catch(e=>{console.error(e);process.exit(1)});
