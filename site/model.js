@@ -11,8 +11,9 @@ const DEF_V=[
  {id:'hc3',n:'Tàu hàng',wind:6,gust:9,hs:3.5},
  {id:'vrsi',n:'Tàu ra Đảo Bé',wind:6,gust:8,hs:2.0}];
 const OFF_BIGWAVE=3.5, OFF_BIGWAVE_CAP=.3, P_MAX=.97;
-/* Khung giờ: tàu chạy ban ngày; Cảng vụ quyết định theo bản tin của cả ngày */
-const SLOTS=[{n:'Sáng',a:5,b:11},{n:'Chiều',a:11,b:17}], DAY={a:5,b:17};
+/* Khung giờ theo lịch tàu: chuyến sáng xuất bến 7h30–8h (xét gió từ 6h đến 10h),
+   chuyến chiều muộn nhất 15h, cập bến khoảng 16h (xét gió từ 12h đến 16h) */
+const SLOTS=[{n:'Sáng',a:6,b:10},{n:'Chiều',a:12,b:16}], DAY={a:6,b:16};
 /* Trọng số mô hình: ECMWF (mô hình Windy hiển thị mặc định) được tin hơn */
 const DET=[['ecmwf_ifs',3],['ecmwf_ifs025',1],['icon_global',1],['gfs_global',1],['gem_global',1],['jma_gsm',1],['ukmo_global_deterministic_10km',1]];
 const TZ='Asia/Ho_Chi_Minh', DAYS=14;
@@ -104,19 +105,37 @@ function windowProb(D,date,a,b,v,O,now=Date.now()){
  return {p,pw,ph,pEns,pDet,why};
 }
 
+/* Gió đại diện của một ngày: gộp tất cả kịch bản (một nửa trọng số cho tổ hợp, một nửa cho các mô hình đơn) */
+function dayWind(D,date,a,b){
+ const ix=D.T.map((t,i)=>t.slice(0,10)===date&&+t.slice(11,13)>=a&&+t.slice(11,13)<=b?i:-1).filter(i=>i>=0);
+ const mx=s=>{let m=null;for(const i of ix)if(s[i]!=null)m=m==null?s[i]:Math.max(m,s[i]);return m};
+ const pts=[];let we=0,wd=0;
+ for(const x of D.mem){const v=mx(x.s);if(v!=null){pts.push([v,x.w,'e']);we+=x.w}}
+ for(const x of D.det){const v=mx(x.s);if(v!=null){pts.push([v,x.w,'d']);wd+=x.w}}
+ if(!pts.length){const v=mx(D.L.hourly.wind_speed_10m);return v==null?null:{med:v,lo:v,hi:v}}
+ const W=pts.map(([v,w,k])=>[v,k==='e'?(wd?.5:1)*w/we:(we?.5:1)*w/wd]).sort((x,y)=>x[0]-y[0]);
+ const q=p=>{let c=0;for(const [v,w] of W){c+=w;if(c>=p)return v}return W[W.length-1][0]};
+ return {med:q(.5),lo:q(.15),hi:q(.85)};
+}
+
 /* Bảng theo ngày */
 function dayTable(D,V,O,now=Date.now()){
  const td=vnToday(now);
  const dates=[...new Set(D.T.map(t=>t.slice(0,10)))].filter(d=>d>=td).slice(0,DAYS);
  return dates.map((date,k)=>{
-  const vs=V.map(v=>{const day=windowProb(D,date,DAY.a,DAY.b,v,O,now);const sl=SLOTS.map(s=>({n:s.n,...(windowProb(D,date,s.a,s.b,v,O,now)||{p:null,why:[]})}));return {v,p:day?day.p:null,why:day?day.why:[],day,sl}});
+  let vs=V.map(v=>{const sl=SLOTS.map(s=>({n:s.n,...(windowProb(D,date,s.a,s.b,v,O,now)||{p:null,why:[]})}));
+   const ps=sl.map(x=>x.p).filter(x=>x!=null);const best=ps.length?Math.max(...ps):null;
+   const why=(sl.find(x=>x.p===Math.min(...ps))||{why:[]}).why;
+   return {v,p:best,why,sl}});
+  /* Tàu hàng và tàu ra Đảo Bé không thể chạy khi tàu khách đã nghỉ */
+  const ref=vs.find(x=>x.v.id==='vrsb');
+  if(ref)vs=vs.map(x=>{if(x===ref)return x;const sl=x.sl.map((s,j)=>({...s,p:s.p==null?null:Math.min(s.p,ref.sl[j].p??1)}));const ps=sl.map(y=>y.p).filter(y=>y!=null);return {...x,sl,p:ps.length?Math.max(...ps):null}});
   const hi=D.T.map((t,i)=>t.slice(0,10)===date?i:-1).filter(i=>i>=0);
   const dhi=hi.filter(i=>{const h=+D.T[i].slice(11,13);return h>=DAY.a&&h<=DAY.b});
-  const wmax=Math.max(...dhi.map(i=>D.wind.med[i]).filter(x=>x!=null)),gmax=Math.max(...dhi.map(i=>D.wind.gmed[i]).filter(x=>x!=null));
-  const ecm=dhi.map(i=>D.wind.ec[i]).filter(x=>x!=null);
   const hs=dhi.flatMap(i=>Object.keys(D.waves).map(m=>D.waves[m][i])).filter(x=>x!=null);
+  const dw=dayWind(D,date,DAY.a,DAY.b);
   return {date,k,vs,hi,di:D.L.daily.time.indexOf(date),far:k>=7,
-   wind:isFinite(wmax)?wmax:null,gust:isFinite(gmax)?gmax:null,windEC:ecm.length?Math.max(...ecm):null,
+   wind:dw&&dw.med,windLo:dw&&dw.lo,windHi:dw&&dw.hi,
    hs:hs.length?[Math.min(...hs),Math.max(...hs)]:null};
  });
 }
@@ -124,18 +143,27 @@ function dayTable(D,V,O,now=Date.now()){
 /* Chữ cho người dùng */
 const WINDWORD=l=>l==null?'':l<=3?'gió nhẹ':l<=4?'gió vừa':l===5?'gió khá mạnh':l===6?'gió mạnh':'gió rất mạnh';
 const STATUS=p=>p==null?{k:'n',t:'Chưa rõ'}:p>=.7?{k:'g',t:'CÓ TÀU'}:p>=.4?{k:'w',t:'CÓ THỂ NGHỈ'}:{k:'s',t:'TÀU NGHỈ'};
+/* Trạng thái của cả ngày dựa trên chuyến sáng và chuyến chiều */
+function dayStatus(r){
+ const a=STATUS(r.sl[0].p),b=STATUS(r.sl[1].p);
+ if(a.k==='g'&&b.k==='g')return {k:'g',t:'CÓ TÀU',s:'có tàu'};
+ if(a.k==='s'&&b.k==='s')return {k:'s',t:'TÀU NGHỈ',s:'nghỉ'};
+ if(a.k==='g'&&b.k==='s')return {k:'w',t:'CHỈ CÓ TÀU SÁNG',s:'chỉ có chuyến sáng'};
+ if(a.k==='s'&&b.k==='g')return {k:'w',t:'CHỈ CÓ TÀU CHIỀU',s:'chỉ có chuyến chiều'};
+ if(a.k==='n'&&b.k!=='n')return dayStatus({sl:[r.sl[1],r.sl[1]]});
+ return {k:'w',t:'CÓ THỂ NGHỈ',s:'có thể nghỉ'};
+}
 const dn=d=>{const x=new Date(d+'T12:00:00Z');return ['Chủ nhật','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'][x.getUTCDay()]+' '+x.getUTCDate()+'/'+(x.getUTCMonth()+1)};
 
 function narrative(D,DT,O,src){
  const g=(d,id)=>d.vs.find(x=>x.v.id===id);
  const lines=[];
  if(src&&src.warning&&src.warning.storm&&src.warning.affectsQN)lines.push('Có bão hoặc áp thấp nhiệt đới ảnh hưởng vùng biển Quảng Ngãi. Tàu thuyền không ra khơi.');
- DT.slice(0,2).forEach((d,k)=>{const s=g(d,'vrsb');const st=STATUS(s.p);const lv=bft(d.windEC??d.wind);
-  let t=(k?'Ngày mai':'Hôm nay')+': '+(st.k==='g'?'tàu khách chạy bình thường':st.k==='w'?'tàu khách có thể phải nghỉ':'tàu khách nhiều khả năng nghỉ')+'.';
+ DT.slice(0,2).forEach((d,k)=>{const s=g(d,'vrsb');const st=dayStatus(s);const lv=bft(d.wind);
+  let t=(k?'Ngày mai':'Hôm nay')+': '+(st.k==='g'?'tàu khách chạy bình thường':st.k==='s'?'tàu khách nhiều khả năng nghỉ':'tàu khách '+st.s)+'.';
   const r0=s.why&&s.why[0];if(st.k!=='g'&&r0&&r0!=='gió'&&r0!=='sóng')t+=' Lý do: '+r0+'.';
   else if(st.k!=='g'&&r0==='sóng')t+=' Lý do: sóng lớn.';
-  if(lv!=null)t+=' Gió mạnh nhất ban ngày khoảng cấp '+lv+(lv>=6?' (từ cấp 6 tàu phải nghỉ)':'')+'.';
-  const am=s.sl[0].p,pm=s.sl[1].p;if(am!=null&&pm!=null&&STATUS(am).k!==STATUS(pm).k)t+=' Buổi sáng '+(STATUS(am).k==='g'?'dễ có tàu':'khó có tàu')+', buổi chiều '+(STATUS(pm).k==='g'?'dễ có tàu':'khó có tàu')+'.';
+  if(lv!=null)t+=' Gió mạnh nhất ban ngày khoảng cấp '+lv+'.';
   lines.push(t)});
  const bad=DT.filter(d=>d.k>=2&&g(d,'vrsb').p!=null&&g(d,'vrsb').p<.4);
  if(bad.length){const f=bad[0];const run=[];for(const x of DT){if(x.date<f.date)continue;const q=g(x,'vrsb').p;if(q!=null&&q<.4)run.push(x.date);else break}
@@ -143,7 +171,7 @@ function narrative(D,DT,O,src){
  return lines;
 }
 
-const api={narrative,STATUS,WINDWORD,dn,OFF_BIGWAVE,P_MAX,LYSON,SAKY,MPTS,BF,bft,lvMs,DEF_V,SLOTS,DAY,DET,TZ,DAYS,tms,vnToday,phi,qtl,urls,windyFetch,build,windowProb,dayTable};
+const api={narrative,dayStatus,dayWind,STATUS,WINDWORD,dn,OFF_BIGWAVE,P_MAX,LYSON,SAKY,MPTS,BF,bft,lvMs,DEF_V,SLOTS,DAY,DET,TZ,DAYS,tms,vnToday,phi,qtl,urls,windyFetch,build,windowProb,dayTable};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 if(typeof globalThis!=='undefined')globalThis.LysonModel=api;
 })();
