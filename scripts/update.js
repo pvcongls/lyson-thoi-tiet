@@ -70,14 +70,15 @@ async function official(){
 }
 
 /* Sổ thực tế: người dùng gửi qua biểu mẫu Google, dữ liệu nằm trong Google Trang tính */
-const SHEET_CSV=ENV.SHEET_CSV||'https://docs.google.com/spreadsheets/d/1vlkD7HKY6Wsxb8STARcXc811hrk2L6PhWs0S8IzXs8w/export?format=csv&gid=1076340896';
+const SHEET_CSV=ENV.SHEET_CSV||'';
 function csvRows(t){const rows=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}else if(ch==='"')q=true;else if(ch===','){r.push(c);c=''}else if(ch==='\n'){r.push(c);rows.push(r);r=[];c=''}else if(ch!=='\r')c+=ch}if(c||r.length){r.push(c);rows.push(r)}return rows}
 async function reports(){
+ if(!SHEET_CSV)return null;
  const t=await get(SHEET_CSV,{},'text');if(!t||/<html/i.test(t.slice(0,200)))throw new Error('Trang tính chưa mở quyền xem bằng đường liên kết');
- const rows=csvRows(t).slice(1).map(r=>{try{const j=JSON.parse(r[1]);return {...j,at:r[0]}}catch(e){return null}}).filter(x=>x&&x.d);
+ const rows=csvRows(t).slice(1).map(r=>{try{const j=JSON.parse(r[1]);return {...j,at:r[0]}}catch(e){return null}}).filter(x=>x&&x.d&&x.type!=='gopy');
  const byDate={};for(const x of rows){const o=byDate[x.d]||(byDate[x.d]={n:0,tau:{},gio:{},song:{},mua:{}});o.n++;for(const k of ['tau','gio','song','mua'])if(x[k])o[k][x[k]]=(o[k][x[k]]||0)+1}
  for(const d in byDate){const o=byDate[d];for(const k of ['tau','gio','song','mua']){const e=Object.entries(o[k]).sort((a,b)=>b[1]-a[1]);o[k]=e.length?e[0][0]:null}}
- return {byDate,recent:rows.slice(-60).reverse().map(x=>({d:x.d,tau:x.tau,gio:x.gio,song:x.song,mua:x.mua,note:(x.note||'').slice(0,200),at:x.at}))};
+ return {byDate,recent:rows.slice(-60).reverse().map(x=>({d:x.d,tau:x.tau,gio:x.gio,song:x.song,mua:x.mua,noi:x.noi||null,note:(x.note||'').slice(0,200),at:x.at}))};
 }
 
 async function main(){
@@ -90,7 +91,7 @@ async function main(){
  if(!f){const prev=readJ(path.join(OUT,'latest.json'),null);if(prev){prev.errors=errors;prev.stale=true;fs.writeFileSync(path.join(OUT,'latest.json'),JSON.stringify(prev));}throw new Error('Không lấy được dự báo điểm: '+errors.join('; '))}
 
  const D=M.build(f,m,e,w,dm),DT=M.dayTable(D,M.DEF_V,off.O,now);
- const summary=DT.map(d=>({date:d.date,wind:d.windEC??d.wind,v:Object.fromEntries(d.vs.map(r=>[r.v.id,{p:r.p,why:r.why,slots:r.sl.map(s=>({n:s.n,p:s.p}))}]))}));
+ const summary=DT.map(d=>({date:d.date,wind:d.wind,v:Object.fromEntries(d.vs.map(r=>[r.v.id,{p:r.p,why:r.why,slots:r.sl.map(s=>({n:s.n,p:s.p}))}]))}));
  const latest={generatedAt:new Date(now).toISOString(),raw:{f,m,e,w,dm},official:off,summary,errors};
  fs.writeFileSync(path.join(OUT,'latest.json'),JSON.stringify(latest));
 
@@ -113,8 +114,8 @@ async function main(){
 async function notify(summary,off,narr=[]){
  const tok=ENV.TELEGRAM_TOKEN,chat=ENV.TELEGRAM_CHAT_ID;
  const S=readJ(path.join(ST,'state.json'),{});
- const cat=p=>M.STATUS(p).k;
-  const cur={d0:summary[0]&&summary[0].date+':'+cat(summary[0].v.vrsb.p),d1:summary[1]&&summary[1].date+':'+cat(summary[1].v.vrsb.p),news:!!off.src.news?.stop};
+ const dst=s=>M.dayStatus({sl:s.v.vrsb.slots}).k;
+  const cur={d0:summary[0]&&summary[0].date+':'+dst(summary[0]),d1:summary[1]&&summary[1].date+':'+dst(summary[1]),news:!!off.src.news?.stop};
   const msgs=[];
  if(S.d0&&(S.d0!==cur.d0||S.d1!==cur.d1))msgs.push('Thay đổi tình hình tàu Sa Kỳ – Lý Sơn');
  if(S.news!==undefined&&S.news!==cur.news)msgs.push(cur.news?'Có tin tạm dừng tuyến: '+off.src.news.lastStop.title:'Có tin tuyến hoạt động trở lại');
