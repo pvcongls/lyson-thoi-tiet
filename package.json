@@ -1,0 +1,16 @@
+{
+  "name": "lyson-thoi-tiet-bien",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dự báo thời tiết biển và khả năng xuất tàu Sa Kỳ – Lý Sơn, cập nhật tự động",
+  "scripts": {
+    "update": "node scripts/update.js",
+    "test": "node test/parse.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "pdf-parse": "1.1.1"
+  }
+}
