@@ -1,0 +1,52 @@
+name: Cập nhật thời tiết Lý Sơn
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"   # 30 phút một lần (giờ UTC; GitHub có thể chạy trễ vài phút)
+  workflow_dispatch: {}       # cho phép bấm chạy tay
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: lyson-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - name: Lấy dữ liệu và tính dự báo
+        env:
+          OM_KEY: ${{ secrets.OM_KEY }}
+          WINDY_KEY: ${{ secrets.WINDY_KEY }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: npm run update
+      - name: Lưu lịch sử và trạng thái
+        run: |
+          git config user.name "lyson-bot"
+          git config user.email "lyson-bot@users.noreply.github.com"
+          git add state/
+          git diff --cached --quiet || git commit -m "Cập nhật lịch sử dự báo" && git push || true
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
