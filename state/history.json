@@ -1,0 +1,14 @@
+{
+ "2026-12-16": {
+  "official": {
+   "wind": 5,
+   "gust": null,
+   "hs": 3,
+   "hsLow": 2,
+   "stop": false,
+   "src": [
+    "Bản tin biển 24h"
+   ]
+  }
+ }
+}
