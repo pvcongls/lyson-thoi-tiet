@@ -4,305 +4,293 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thời tiết biển Lý Sơn</title>
-<meta name="claude:search" content="Ứng dụng web dự báo thời tiết biển và khả năng xuất tàu tuyến Sa Kỳ – Lý Sơn, kèm gợi ý cho nông nghiệp, vận chuyển hàng hóa và du lịch trên đảo. Hiển thị xác suất theo từng loại tàu, biểu đồ sóng và gió 72 giờ, bản đồ Windy và phần đối chiếu tự động với bản tin chính thức.">
+<meta name="claude:search" content="Trang xem nhanh hôm nay và 14 ngày tới có tàu Sa Kỳ – Lý Sơn hay không, gió mạnh cỡ nào, có mưa không. Có lời khuyên cho nhà nông, người chở hàng, du khách và chỗ để ghi lại thực tế tàu chạy, gió, mưa mỗi ngày.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f7f8,#0b1419);--card:light-dark(#fff,#132129);--ink:light-dark(#0c1d26,#e6eef2);--mut:light-dark(#4f6470,#9fb3bd);--sea:#0d4a63;--sea2:light-dark(#d9eaf0,#173847);--go:#127a6a;--warn:#c98a00;--stop:#d23c22;--line:light-dark(#dbe4e8,#24363f)}
+:root{color-scheme:light dark;--bg:light-dark(#eef4f6,#0b1419);--card:light-dark(#fff,#142229);--ink:light-dark(#0c1d26,#e8f0f3);--mut:light-dark(#4b606b,#a3b6bf);--sea:#0d4a63;--sea2:light-dark(#d7e8ee,#1b3a48);--go:#11795f;--warn:#c27c00;--stop:#cc3520;--line:light-dark(#d5e0e5,#263a44)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.1;margin:0}h2{font-size:clamp(24px,4vw,32px);margin-bottom:6px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 16px}section{padding:32px 0;border-top:1px solid var(--line)}
-.lead{color:var(--mut);max-width:70ch;margin:4px 0 16px}.small{font-size:13px;color:var(--mut)}
-button,select,input{font:inherit;font-size:16px}button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-button.pri{background:var(--sea);color:#fff;border-color:var(--sea)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
-input,select{min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
-table{border-collapse:collapse;width:100%}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:13px;color:var(--mut);font-weight:500}
-.scroll{overflow-x:auto}a{color:inherit}
-.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;font-size:14px;color:#fff}
-.g{background:var(--go)}.w{background:var(--warn)}.s{background:var(--stop)}.n{background:#7a8a92}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0}h2{font-size:clamp(22px,4vw,28px);margin-bottom:12px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 14px}section{padding:26px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.mut{color:var(--mut)}.small{font-size:14px;color:var(--mut)}
+button,select,input,textarea{font:inherit}button{min-height:48px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:600}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.tag{display:inline-block;padding:3px 12px;border-radius:999px;font-weight:800;color:#fff;font-size:15px;white-space:nowrap}
+.g{background:var(--go)}.w{background:var(--warn)}.s{background:var(--stop)}.n{background:#7d8b92}
+.tg{color:var(--go)}.tw{color:var(--warn)}.ts{color:var(--stop)}
+a{color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 
 <style>
-.hero{background:var(--sea);color:#fff;padding:24px 0 28px}
-.hero .top{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
-.hero h1{font-size:clamp(32px,6vw,52px);font-weight:800}
-.hero .sub{opacity:.85;margin-top:6px}
-.hero button{background:#fff;color:var(--sea);border:0;font-weight:700}
-#verdict{font-size:clamp(20px,3vw,26px);font-weight:700;margin:20px 0 14px;max-width:46ch}
-.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.day{background:rgba(255,255,255,.08);border-radius:14px;padding:12px}
-.day h3{font-size:16px;font-weight:700}.day .d{font-size:13px;opacity:.8;margin-bottom:8px}
-.vrow{display:flex;justify-content:space-between;gap:6px;align-items:center;padding:4px 0;border-top:1px solid rgba(255,255,255,.12);font-size:13px}
-.vrow b{font-size:18px}.lowc{font-size:12px;opacity:.75;margin-top:6px}
-#status{font-size:13px;opacity:.85;margin-top:12px}
+.top{background:var(--sea);color:#fff;padding:18px 0 22px}
+.top .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.top h1{font-size:clamp(28px,6vw,44px);font-weight:800}
+.top .upd{opacity:.85;font-size:15px}
+.top button{background:#fff;color:var(--sea);border:0}
+#alert{margin-top:14px;display:none;background:#fff;color:#7a1d10;border-left:8px solid var(--stop);border-radius:12px;padding:12px 14px;font-weight:700}
+.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:16px}
+.big{background:#fff;color:#0c1d26;border-radius:18px;padding:16px}
+.big .when{font-size:16px;color:#4b606b;font-weight:600}
+.big .st{font-size:clamp(34px,8vw,48px);font-weight:800;line-height:1.05;margin:6px 0 2px}
+.big .pc{font-size:15px;color:#4b606b}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.fact{background:#eef4f6;border-radius:12px;padding:8px;text-align:center}
+.fact b{display:block;font-size:22px}.fact span{font-size:13px;color:#4b606b}
+.slots{display:flex;gap:8px;flex-wrap:wrap}.slots span{font-size:15px}
+.others{margin-top:10px;font-size:15px;border-top:1px solid #d5e0e5;padding-top:8px;display:grid;gap:4px}
+#say{margin-top:14px;font-size:17px;max-width:70ch}#say p{margin:4px 0}
 </style>
-<header class="hero">
+<header class="top">
 <div class="wrap">
- <div class="top">
-  <div><h1>Thời tiết biển Lý Sơn</h1><div class="sub">Khả năng xuất tàu tuyến Sa Kỳ – Lý Sơn, mưa gió trên đảo, gợi ý cho nông nghiệp, hàng hóa và du lịch</div></div>
-  <button id="reload" class="pri">Cập nhật dữ liệu</button>
+ <div class="row">
+  <div><h1>Thời tiết biển Lý Sơn</h1><div class="upd" id="upd">Đang tải…</div></div>
+  <button id="reload">Tải lại</button>
  </div>
- <div id="verdict">Đang tải dữ liệu dự báo…</div>
- <div id="narr" style="max-width:80ch;margin:-4px 0 16px;opacity:.95"></div>
- <div class="days" id="days"></div>
- <div id="status"></div>
+ <div id="alert"></div>
+ <div class="two" id="hero"></div>
+ <div id="say"></div>
 </div>
 </header>
 
 <style>
-.charts{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr))}
-.chart{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
-.chart svg{width:100%;height:260px;display:block}
-.chart h3{font-size:17px;margin-bottom:4px}
+.days{display:grid;gap:8px}
+.day{display:grid;grid-template-columns:8.5em 9.5em minmax(0,1fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.day .d b{display:block}.day .d span{font-size:13px;color:var(--mut)}
+.day .x{font-size:15px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.day.far{opacity:.85}
+@media(max-width:560px){.day{grid-template-columns:1fr auto}.day .x{grid-column:1/-1}}
 </style>
 <section><div class="wrap">
- <h2>Sóng và gió 72 giờ tới trên tuyến tàu</h2>
- <p class="lead">Sóng lấy giá trị lớn hơn giữa điểm giữa tuyến và ngoài khơi phía Đông đảo. Mỗi đường là một mô hình; đường đứt là ngưỡng dừng tàu. Dải gió là khoảng 80% số thành viên tổ hợp (ensemble).</p>
- <div class="charts">
-  <div class="chart"><h3>Độ cao sóng đáng kể (m)</h3><svg id="cWave" role="img" aria-label="Biểu đồ sóng"></svg><div class="small" id="lWave"></div></div>
-  <div class="chart"><h3>Gió 10 m (m/s, kèm cấp Beaufort)</h3><svg id="cWind" role="img" aria-label="Biểu đồ gió"></svg><div class="small">Đường liền: trung vị gió trung bình · đứt: trung vị gió giật · vùng tô: 10–90%</div></div>
- </div>
- <div class="scroll" style="margin-top:16px"><table id="hourly"></table></div>
+ <h2>14 ngày tới</h2>
+ <div class="days" id="days"></div>
+ <p class="small">Từ ngày thứ 8 trở đi chỉ để tham khảo, sẽ còn thay đổi.</p>
 </div></section>
 
 <style>
-.offg{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
-.off{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
-.off h3{font-size:16px;margin-bottom:6px}.off .big{font-size:22px;font-weight:800;margin:4px 0}
+.bars{display:flex;align-items:flex-end;gap:3px;height:190px;padding-top:22px;overflow-x:auto;position:relative}
+.bar{flex:1 0 18px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}
+.bar i{display:block;width:100%;border-radius:5px 5px 0 0}
+.bar em{font-style:normal;font-size:12px;font-weight:700;margin-bottom:2px}
+.bar small{font-size:11px;color:var(--mut);height:16px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:8px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
 </style>
-<section id="doichieu"><div class="wrap">
- <h2>Bản tin chính thức (tự động)</h2>
- <p class="lead">Cảng vụ Hàng hải và Ban Quản lý cảng căn cứ bản tin dự báo biển vùng Quảng Trị – Quảng Ngãi và sóng gió thực tế. Hệ thống tự đọc các nguồn dưới đây 30 phút một lần và hạ xác suất khi bản tin vượt ngưỡng của từng loại tàu, hoặc khi có tin tạm dừng tuyến.</p>
- <div class="offg" id="offg"><div class="off small">Đang chờ dữ liệu…</div></div>
+<section><div class="wrap">
+ <h2>Gió 3 ngày tới</h2>
+ <div class="card">
+  <div class="bars" id="bars"></div>
+  <div class="legend"><span><i class="g"></i>Gió nhẹ, vừa</span><span><i class="w"></i>Cấp 5, khá mạnh</span><span><i class="s"></i>Từ cấp 6: tàu nghỉ</span><span>Số trên cột là cấp gió</span></div>
+ </div>
 </div></section>
 
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
+.tip{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.tip:first-child{border-top:0}
+.tip .t{display:flex;flex-wrap:wrap;gap:6px 14px}
+</style>
 <section><div class="wrap">
- <h2>Kiểm chứng dự báo</h2>
- <p class="lead">Mỗi ngày hệ thống lưu xác suất dự báo lúc 17h hôm trước và 5h sáng cùng ngày, rồi đối chiếu với tin tạm dừng tuyến thực tế. Bảng này là cơ sở để chỉnh ngưỡng cho sát với cách Cảng vụ ra quyết định.</p>
- <div class="scroll"><table id="hist" class="stack"></table></div>
+ <h2>Lời khuyên</h2>
+ <div class="tabs" id="tabs"><button data-t="nong" aria-pressed="true">Nhà nông</button><button data-t="hang" aria-pressed="false">Chở hàng</button><button data-t="khach" aria-pressed="false">Du khách</button></div>
+ <div class="card" id="tipbox"></div>
 </div></section>
 
-<section><div class="wrap">
- <h2>Logistics hàng hóa</h2>
- <p class="lead">Ngày "khó chạy" là ngày cả hai khung sáng và chiều đều dưới 30% cho tàu hàng. Chuỗi ngày khó chạy liên tiếp là nguy cơ đảo bị gián đoạn hàng hóa.</p>
- <div id="logi"></div>
+<style>
+.ask{display:grid;gap:14px}
+.q b{display:block;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
+textarea,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card);color:var(--ink);font-size:16px}
+#send{background:var(--go);color:#fff;border:0;font-size:18px;min-height:54px}
+#sent{font-weight:700}
+</style>
+<section id="ghi"><div class="wrap">
+ <h2>Ghi lại thực tế</h2>
+ <div class="card ask">
+  <div class="q"><b>Ngày</b><select id="rDay"></select></div>
+  <div class="q"><b>Tàu khách Sa Kỳ – Lý Sơn</b><div class="opts" data-k="tau"><button>Chạy cả ngày</button><button>Chỉ chạy buổi sáng</button><button>Chỉ chạy buổi chiều</button><button>Nghỉ cả ngày</button></div></div>
+  <div class="q"><b>Gió</b><div class="opts" data-k="gio"><button>Nhẹ</button><button>Vừa</button><button>Mạnh</button><button>Rất mạnh</button></div></div>
+  <div class="q"><b>Sóng biển</b><div class="opts" data-k="song"><button>Êm</button><button>Vừa</button><button>Lớn</button><button>Rất lớn</button></div></div>
+  <div class="q"><b>Mưa</b><div class="opts" data-k="mua"><button>Không mưa</button><button>Mưa ít</button><button>Mưa nhiều</button></div></div>
+  <div class="q"><b>Ghi chú (nếu có)</b><textarea id="rNote" rows="2" placeholder="Ví dụ: tàu chuyến 13h nghỉ, sóng lớn ở cảng Lý Sơn"></textarea></div>
+  <button id="send">Gửi</button>
+  <div id="sent"></div>
+ </div>
 </div></section>
 
+<style>
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:13px;color:var(--mut);font-weight:600}
+.scroll{overflow-x:auto}
+</style>
 <section><div class="wrap">
- <h2>Nông nghiệp trên đảo – 7 ngày</h2>
- <p class="lead">Số liệu tại Lý Sơn. Gợi ý phơi hành tỏi, tưới, phun thuốc dựa trên mưa, độ ẩm, nắng, gió và lượng bốc thoát hơi nước (ET₀). Ngưỡng là gợi ý chung, chưa phải quy trình kỹ thuật của DORI.</p>
- <div class="scroll"><table id="agri" class="stack"></table></div>
+ <h2>Dự báo và thực tế các ngày qua</h2>
+ <div class="card scroll"><table id="hist"></table></div>
 </div></section>
 
+<style>
+.offg{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.offg .card h3{font-size:16px;margin-bottom:4px}.offg .card b.v{font-size:20px;display:block;margin:2px 0}
+</style>
 <section><div class="wrap">
- <h2>Du lịch – 7 ngày</h2>
- <p class="lead">Kết hợp khả năng có tàu, mưa, gió và độ êm của biển cho tham quan, ra Đảo Bé, lặn ngắm san hô.</p>
- <div class="scroll"><table id="tour" class="stack"></table></div>
+ <h2>Bản tin của cơ quan khí tượng</h2>
+ <div class="offg" id="offg"></div>
 </div></section>
 
 <style>
 .wbtn{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-#windy{width:100%;height:min(70vh,520px);border:0;border-radius:14px;background:var(--sea2)}
+.wbtn button[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
+#windy{width:100%;height:min(70vh,520px);border:0;border-radius:16px;background:var(--sea2)}
 </style>
 <section><div class="wrap">
- <h2>Bản đồ Windy</h2>
- <p class="lead">Bản đồ nhúng chính thức của Windy. Với tài khoản Premium, mở bằng nút "Mở trên Windy" để xem mô hình ECMWF giờ một và các lớp Premium.</p>
+ <h2>Bản đồ gió và sóng</h2>
  <div class="wbtn" id="wbtn"></div>
- <iframe id="windy" title="Bản đồ Windy vùng biển Lý Sơn" loading="lazy"></iframe>
+ <iframe id="windy" title="Bản đồ gió và sóng quanh Lý Sơn" loading="lazy"></iframe>
 </div></section>
 
-<section><div class="wrap">
- <h2>Ngưỡng dừng tàu và căn cứ</h2>
- <p class="lead"><b>Quy định đang áp dụng ở Quảng Ngãi:</b> cấm tàu khách tuyến Sa Kỳ – Lý Sơn và Đảo Lớn – Đảo Bé khi bản tin có gió từ cấp 6; có bão, áp thấp nhiệt đới thì cấm toàn bộ. Thực tế dưới cấp 6 tàu gần như luôn xuất bến, chỉ dừng khi sóng quá cao hoặc bão gần Lý Sơn. App hạ xác suất xuống tối đa 5% khi bản tin có gió từ cấp 6, tối đa 30% khi gió dưới cấp 6 nhưng bản tin báo sóng từ 3,5 m. Ngưỡng giật và sóng là ngưỡng an toàn thực tế, tính từ mô hình tại tuyến tàu, sửa được nếu có giấy đăng kiểm từng tàu.</p>
- <div class="scroll"><table id="thr"></table></div>
- <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button id="thrReset">Khôi phục ngưỡng mặc định</button></div>
-</div></section>
+<footer class="wrap small" style="padding:10px 14px 40px">
+ <p>Thông tin để tham khảo. Việc cho tàu chạy hay nghỉ do Cảng vụ Hàng hải và Ban Quản lý cảng tỉnh Quảng Ngãi quyết định. Theo quy định của tỉnh, tàu khách tuyến Sa Kỳ – Lý Sơn và Đảo Lớn – Đảo Bé phải nghỉ khi gió từ cấp 6 hoặc có bão, áp thấp nhiệt đới.</p>
+ <p>Số liệu: Trung tâm Dự báo khí tượng thủy văn quốc gia, Đài Khí tượng thủy văn Quảng Ngãi, các mô hình thời tiết ECMWF, GFS, ICON (qua Open-Meteo), Windy. Thực hiện: DORI Lý Sơn.</p>
+</footer>
 
-<section><div class="wrap">
- <h2>Nguồn dữ liệu</h2>
- <p class="lead">Mô hình: Open-Meteo (gió tổ hợp ECMWF 51 thành viên và GFS, sóng ECMWF WAM, GFS-Wave, Météo-France), Windy Point Forecast API khi có khóa. Chính thức: Trung tâm Dự báo KTTV quốc gia. Tình trạng tuyến: tin báo chí. Khóa API được giữ bí mật trên máy chủ cập nhật, không nằm trong trang này.</p>
- <p class="small" id="srcInfo"></p>
- <p class="small">Đây là công cụ tham khảo. Quyết định cho tàu rời cảng thuộc Cảng vụ Hàng hải và Ban Quản lý cảng tỉnh Quảng Ngãi. Xác suất là ước tính từ mô hình số, không thay thế thông báo chính thức.</p>
-</div></section>
-
-<script src="model.js"></script>
+<script src="model.js?v=3"></script>
 <script>
 {
 const LM=window.LysonModel;
-const {BF,bft,DEF_V,qtl}=LM;
-const WMO={0:'Trời quang',1:'Ít mây',2:'Mây rải rác',3:'Nhiều mây',45:'Sương mù',48:'Sương mù',51:'Mưa phùn',53:'Mưa phùn',55:'Mưa phùn dày',61:'Mưa nhỏ',63:'Mưa vừa',65:'Mưa to',80:'Mưa rào nhẹ',81:'Mưa rào',82:'Mưa rào rất to',95:'Dông',96:'Dông, mưa đá',99:'Dông mạnh'};
+const {bft,DEF_V,STATUS,WINDWORD}=LM;
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLScGggmcD120dboe8LwW7INRooA34EukcSXdaYSwJhYhGPXoIA/formResponse',ENTRY='entry.1280173476';
+const SKY={0:'Nắng',1:'Nắng',2:'Mây rải rác',3:'Nhiều mây',45:'Sương mù',48:'Sương mù',51:'Mưa phùn',53:'Mưa phùn',55:'Mưa phùn',61:'Mưa nhỏ',63:'Mưa vừa',65:'Mưa to',80:'Mưa rào',81:'Mưa rào',82:'Mưa rất to',95:'Dông',96:'Dông',99:'Dông mạnh'};
 const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=(v,d=1)=>v==null||isNaN(v)?'–':(+v).toFixed(d).replace('.',',');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f1=v=>v==null||isNaN(v)?'–':(+v).toFixed(1).replace('.',',');
 const pct=p=>p==null?'–':Math.round(p*100)+'%';
-const cls=p=>p==null?'n':p>=.7?'g':p>=.4?'w':'s';
-const today=()=>LM.vnToday();
-const dname=s=>{const d=new Date(s+'T12:00:00Z');return ['CN','Th 2','Th 3','Th 4','Th 5','Th 6','Th 7'][d.getUTCDay()]+' '+d.getUTCDate()+'/'+(d.getUTCMonth()+1)};
+const dn=LM.dn,short=d=>{const x=new Date(d+'T12:00:00Z');return x.getUTCDate()+'/'+(x.getUTCMonth()+1)};
 const tstr=t=>new Date(t).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'});
-
-let ST={v:DEF_V.map(x=>({...x}))};
-try{const s=JSON.parse(localStorage.getItem('lyson-wx-v2')||'null');if(s&&Array.isArray(s.v))ST.v=s.v}catch(e){}
-const save=()=>{try{localStorage.setItem('lyson-wx-v2',JSON.stringify(ST))}catch(e){}};
-
-let D=null,OFF=null,O={byDate:{}},HIST=null,GEN=null,MODE='';
+const runW=p=>{const k=STATUS(p).k;return k==='g'?'chạy':k==='w'?'có thể nghỉ':k==='s'?'nghỉ':'–'};
+const rainTxt=(pp,mm)=>pp==null?'–':pp<30?'Không mưa':mm>=20?'Mưa to':pp<60?'Có thể mưa':'Có mưa';
+let D=null,DT=null,OFF=null,O={byDate:{}},HIST=null,REP=[],GEN=null;
 async function getJ(u){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
 
 async function load(){
- if(!D)$('verdict').textContent='Đang tải dữ liệu dự báo…';
- let errs=[];
  try{
   const j=await getJ('data/latest.json');
-  D=LM.build(j.raw.f,j.raw.m,j.raw.e,j.raw.w);OFF=j.official.src;O=j.official.O||{byDate:{}};GEN=Date.parse(j.generatedAt);errs=j.errors||[];MODE='auto';
-  HIST=await getJ('data/history.json').catch(()=>null);
+  D=LM.build(j.raw.f,j.raw.m,j.raw.e,j.raw.w,j.raw.dm);OFF=j.official.src;O=j.official.O||{byDate:{}};GEN=Date.parse(j.generatedAt);
+  HIST=await getJ('data/history.json').catch(()=>null);REP=await getJ('data/reports.json').catch(()=>[]);
  }catch(e){
-  // Không có máy chủ cập nhật: lấy trực tiếp mô hình (không có bản tin chính thức)
-  const U=LM.urls();
-  const r=await Promise.allSettled([getJ(U.forecast),getJ(U.marine),getJ(U.ensemble)]);
-  const [f,m,en]=r.map(x=>x.status==='fulfilled'?x.value:null);
-  if(!f){$('verdict').textContent='Không tải được dữ liệu. Kiểm tra kết nối mạng.';return}
-  D=LM.build(f,m,en,null);OFF=null;O={byDate:{}};GEN=Date.now();MODE='direct';
-  errs=r.map((x,i)=>x.status==='rejected'?['Dự báo điểm','Sóng','Tổ hợp gió'][i]:null).filter(Boolean);
+  const U=LM.urls();const r=await Promise.allSettled([getJ(U.forecast),getJ(U.marine),getJ(U.ensemble),getJ(U.models)]);
+  const [f,m,en,dm]=r.map(x=>x.status==='fulfilled'?x.value:null);
+  if(!f){$('upd').textContent='Chưa tải được số liệu. Vui lòng kiểm tra mạng rồi bấm Tải lại.';return}
+  D=LM.build(f,m,en,null,dm);OFF=null;O={byDate:{}};GEN=Date.now();
  }
- D.errs=errs;D.at=GEN;render();
+ DT=LM.dayTable(D,DEF_V,O);render();
 }
-const hourProb=(i,v)=>LM.hourProb(D,i,v,O);
-const dayTable=()=>LM.dayTable(D,ST.v,O);
 
 function render(){
- const DT=dayTable();D.DT=DT;
- // hero
- const t0=DT[0],t1=DT[1];
- const sb=x=>x.vs.find(y=>y.v.id==='vrsb');
- const msg=(x,lbl)=>{const r=sb(x);if(!r||r.p==null)return lbl+': thiếu dữ liệu.';const p=r.p;return lbl+(p>=.7?' nhiều khả năng có tàu khách':p>=.4?' khả năng có tàu khách không chắc chắn':' ít khả năng có tàu khách')+' ('+pct(p)+').'};
- $('verdict').textContent=msg(t0,'Hôm nay')+' '+(t1?msg(t1,'Ngày mai'):'');
- $('narr').innerHTML=LM.narrative(D,DT,O,OFF).map(x=>'<p style="margin:4px 0">'+esc(x)+'</p>').join('');
- $('days').innerHTML=DT.map((d,k)=>{const di=d.di,dl=D.L.daily;return '<div class="day"><h3>'+(k===0?'Hôm nay':k===1?'Ngày mai':dname(d.date))+'</h3><div class="d">'+dname(d.date)+' · '+esc(WMO[dl.weather_code[di]]||'')+' · mưa '+pct((dl.precipitation_probability_max[di]??0)/100)+'</div>'+
-  d.vs.map(r=>'<div class="vrow"><span>'+esc(r.v.n.split(' (')[0])+'<br><span style="opacity:.75">'+r.sl.map(s=>s.n+' '+pct(s.p)).join(' · ')+'</span></span><b class="pill '+cls(r.p)+'">'+pct(r.p)+'</b></div>').join('')+
-  (k>=3?'<div class="lowc">Dự báo xa, độ tin cậy thấp</div>':'')+'</div>'}).join('');
- if(MODE==='auto'&&Date.now()-D.at>3*36e5)$('verdict').textContent+=' Lưu ý: dữ liệu đã cũ hơn 3 giờ.';
- const nm=Object.keys(D.waves).filter(k=>!k.startsWith('zone_')).length,ne=D.ens.spd[0]?.length||0;
- $('status').textContent=(MODE==='auto'?'Tự động cập nhật lúc ':'Chế độ trực tiếp (chưa có bản tin chính thức) · ')+tstr(D.at)+' · '+nm+' mô hình sóng · '+(ne?ne+' thành viên tổ hợp gió':'không có tổ hợp gió, dùng dự báo đơn')+(D.errs.length?' · Lỗi: '+D.errs.join(' · '):'');
- $('srcInfo').textContent='Mô hình sóng đang dùng: '+Object.keys(D.waves).filter(k=>!k.startsWith('zone_')).join(', ')+'.';
- renderHourly();renderOff();renderHist();renderLogi(DT);renderAgri(DT);renderTour(DT);renderThr();drawAll();
+ $('upd').textContent='Cập nhật lúc '+tstr(GEN)+(Date.now()-GEN>3*36e5?' (số liệu đã cũ, đang chờ cập nhật)':'');
+ const g=(d,id)=>d.vs.find(x=>x.v.id===id);
+ // cảnh báo
+ const al=[];const t0=DT[0];const o0=O.byDate[t0.date];
+ if(OFF&&OFF.warning&&OFF.warning.storm&&OFF.warning.affectsQN)al.push('Có bão hoặc áp thấp nhiệt đới ảnh hưởng vùng biển Quảng Ngãi.');
+ if(o0&&o0.stop)al.push(o0.why||'Có thông báo tàu nghỉ hôm nay.');
+ $('alert').style.display=al.length?'block':'none';$('alert').textContent=al.join(' ');
+ // hôm nay, ngày mai
+ $('hero').innerHTML=DT.slice(0,2).map((d,k)=>{const s=g(d,'vrsb'),st=STATUS(s.p),dl=D.L.daily,di=d.di;const lv=bft(d.windEC??d.wind);
+  const pp=dl.precipitation_probability_max[di],mm=dl.precipitation_sum[di];
+  return '<div class="big"><div class="when">'+(k?'Ngày mai':'Hôm nay')+', '+dn(d.date)+'</div><div class="st t'+st.k+'">'+st.t+'</div><div class="pc">Khả năng có tàu khách: '+pct(s.p)+'</div>'+(st.k!=='g'&&s.why&&s.why[0]&&s.why[0]!=='gió'&&s.why[0]!=='sóng'?'<div class="pc"><b>Vì '+esc(s.why[0])+'</b></div>':'')+
+  '<div class="facts"><div class="fact"><b>Cấp '+(lv??'–')+'</b><span>'+WINDWORD(lv)+'</span></div><div class="fact"><b>'+(d.hs?f1(d.hs[0])+'–'+f1(d.hs[1])+' m':'–')+'</b><span>sóng</span></div><div class="fact"><b>'+esc(rainTxt(pp,mm))+'</b><span>'+esc(SKY[dl.weather_code[di]]||'')+'</span></div></div>'+
+  '<div class="slots">'+s.sl.map(x=>{const t=STATUS(x.p);return '<span class="tag '+t.k+'">'+x.n+': '+(t.k==='g'?'có tàu':t.k==='w'?'có thể nghỉ':'nghỉ')+'</span>'}).join('')+'</div>'+
+  '<div class="others">'+['hc3','vrsi'].map(id=>{const r=g(d,id),t=STATUS(r.p);return '<div>'+esc(r.v.n)+': <b class="t'+t.k+'">'+(t.k==='g'?'chạy được':t.k==='w'?'có thể nghỉ':'nghỉ')+'</b></div>'}).join('')+'</div></div>'}).join('');
+ $('say').innerHTML=LM.narrative(D,DT,O,OFF).slice(-1).filter(x=>x.startsWith('Sắp')).map(x=>'<p><b>'+esc(x)+'</b></p>').join('');
+ // 14 ngày
+ $('days').innerHTML=DT.map(d=>{const s=g(d,'vrsb'),st=STATUS(s.p),dl=D.L.daily,di=d.di;const lv=bft(d.windEC??d.wind);
+  return '<div class="day'+(d.far?' far':'')+'"><div class="d"><b>'+(d.k===0?'Hôm nay':d.k===1?'Ngày mai':dn(d.date).split(' ')[0]+' '+dn(d.date).split(' ').slice(1).join(' '))+'</b><span>'+short(d.date)+'</span></div><div><span class="tag '+st.k+'">'+st.t+'</span></div>'+
+  '<div class="x"><span>Gió cấp '+(lv??'–')+'</span><span>'+esc(rainTxt(dl.precipitation_probability_max[di],dl.precipitation_sum[di]))+'</span><span>Tàu hàng: '+runW(g(d,'hc3').p)+'</span><span>Đảo Bé: '+runW(g(d,'vrsi').p)+'</span></div></div>'}).join('');
+ bars();tips();renderHist();renderOff();dayOpts();
 }
 
-function next72(){const n=Date.now()-36e5;return D.T.map((t,i)=>i).filter(i=>{const t=LM.tms(D.T[i]);return t>=n&&t<=n+73*36e5})}
+function bars(){
+ const now=Date.now()-36e5,ix=D.T.map((t,i)=>i).filter(i=>{const t=LM.tms(D.T[i]);return t>=now&&t<=now+72*36e5&&+D.T[i].slice(11,13)%3===0});
+ const val=i=>Math.max(D.wind.ec[i]??0,D.wind.med[i]??0);
+ const mx=Math.max(14,...ix.map(val))*1.08;
+ $('bars').innerHTML=ix.map(i=>{const v=val(i),l=bft(v),c=l>=6?'s':l===5?'w':'g';const h=D.T[i].slice(11,13);
+  return '<div class="bar" title="'+esc(dn(D.T[i].slice(0,10))+' '+h+'h: cấp '+l)+'"><em>'+l+'</em><i class="'+c+'" style="height:'+(v/mx*100).toFixed(1)+'%"></i><small>'+(h==='00'?short(D.T[i].slice(0,10)):h+'h')+'</small></div>'}).join('');
+}
 
-function renderHourly(){
- const ix=next72().filter(i=>+D.T[i].slice(11,13)%3===0);const H=D.L.hourly;
- const head='<tr><th>Giờ</th><th>Gió (cấp)</th><th>Giật</th><th>Sóng tuyến (m)</th><th>Sóng vùng QTrị–QNgãi</th><th>Mưa</th>'+ST.v.map(v=>'<th>'+esc(v.n.split(' (')[0])+'</th>').join('')+'</tr>';
- const rows=ix.map(i=>{const sp=D.ens.spd[i],gs=D.ens.gst[i];const s=sp.length?qtl(sp,.5):H.wind_speed_10m[i],g=gs.length?qtl(gs,.5):H.wind_gusts_10m[i];
-  const wv=Object.keys(D.waves).filter(k=>!k.startsWith('zone_')).map(k=>D.waves[k][i]).filter(x=>x!=null),zv=Object.keys(D.waves).filter(k=>k.startsWith('zone_')).map(k=>D.waves[k][i]).filter(x=>x!=null);
-  return '<tr><td>'+dname(D.T[i].slice(0,10))+' '+D.T[i].slice(11,16)+'</td><td>'+fmt(s)+' ('+bft(s)+')</td><td>'+fmt(g)+' ('+bft(g)+')</td><td>'+(wv.length?fmt(Math.min(...wv))+'–'+fmt(Math.max(...wv)):'–')+'</td><td>'+(zv.length?fmt(Math.max(...zv)):'–')+'</td><td>'+pct((H.precipitation_probability[i]??0)/100)+' · '+fmt(H.precipitation[i])+' mm</td>'+
-   ST.v.map(v=>{const r=hourProb(i,v);return '<td><span class="pill '+cls(r.p)+'">'+pct(r.p)+'</span></td>'}).join('')+'</tr>'}).join('');
- $('hourly').innerHTML='<thead>'+head+'</thead><tbody>'+rows+'</tbody>';
+let TAB='nong';
+function tips(){
+ const dl=D.L.daily,H=D.L.hourly,g=(d,id)=>d.vs.find(x=>x.v.id===id);const rows=DT.slice(0,7);let h='';
+ if(TAB==='nong')h=rows.map(d=>{const di=d.di,pp=dl.precipitation_probability_max[di]??0,mm=dl.precipitation_sum[di]??0,et=dl.et0_fao_evapotranspiration[di]??0,sw=dl.shortwave_radiation_sum[di]??0,gm=dl.wind_gusts_10m_max[di]??0;
+  const day=d.hi.filter(i=>{const x=+D.T[i].slice(11,13);return x>=8&&x<=17});const rh=day.length?day.reduce((a,i)=>a+(H.relative_humidity_2m[i]??0),0)/day.length:100;
+  const dry=pp<25&&mm<.5&&rh<80&&sw>=14;const need=et-mm;
+  const sp=d.hi.filter(i=>{const x=+D.T[i].slice(11,13);if(x<6||x>17)return false;if((H.wind_speed_10m[i]??99)>=4)return false;for(let j=i;j<i+4&&j<D.N;j++)if((H.precipitation_probability[j]??0)>=30)return false;return true}).map(i=>+D.T[i].slice(11,13));
+  const t=[(dry?'<b class="tg">Phơi hành tỏi được</b>':pp>=60?'<b class="ts">Không phơi, cất vào</b>':'<b class="tw">Phơi phải có che</b>'),(need>3?'Nên tưới':need>0?'Tưới nhẹ':'Không cần tưới'),(sp.length?'Phun thuốc tốt: '+sp[0]+'h–'+(sp[sp.length-1]+1)+'h':'Không nên phun thuốc')];
+  if(mm>=50)t.push('<b class="ts">Mưa lớn: khơi rãnh thoát nước</b>');if(gm>=13.9)t.push('<b class="ts">Gió giật mạnh: chằng chống giàn phơi</b>');
+  return '<div class="tip"><div><b>'+(d.k===0?'Hôm nay':d.k===1?'Ngày mai':dn(d.date))+'</b></div><div class="t">'+t.map(x=>'<span>'+x+'</span>').join('')+'</div></div>'}).join('');
+ if(TAB==='hang'){const all=DT.map(d=>({d,p:g(d,'hc3').p}));const bad=all.filter(x=>x.p!=null&&x.p<.4);const good=all.filter(x=>x.p!=null&&x.p>=.7).slice(0,6);
+  h='<p style="margin-top:0"><b>'+(bad.length?'Tàu hàng khó chạy: '+bad.map(x=>dn(x.d.date)).join(', ')+'. Nên chở hàng ra đảo trước '+dn(bad[0].d.date)+'.':'14 ngày tới chưa thấy ngày nào tàu hàng phải nghỉ.')+'</b></p><p>Ngày thuận lợi để chở hàng: '+(good.length?good.map(x=>dn(x.d.date)).join(', '):'chưa có')+'.</p>';}
+ if(TAB==='khach')h=rows.map((d,k)=>{const s=g(d,'vrsb'),st=STATUS(s.p),nxt=DT[k+1]&&g(DT[k+1],'vrsb').p,b=g(d,'vrsi');const pp=dl.precipitation_probability_max[d.di]??0;
+  const calm=d.hs&&d.hs[1]<1&&(bft(d.windEC??d.wind)??9)<=3;
+  const t=[st.k==='g'?'<b class="tg">Đi lại được</b>':st.k==='w'?'<b class="tw">Có thể không có tàu</b>':'<b class="ts">Không có tàu</b>',
+   STATUS(b.p).k==='g'?'Ra Đảo Bé được':'Khó ra Đảo Bé',calm?'Biển êm, lặn ngắm san hô được':'Không nên lặn biển',pp>=60?'Có mưa, mang áo mưa':'Ít mưa'];
+  if(nxt!=null&&nxt<.4)t.push('<b class="ts">Hôm sau có thể không có tàu về đất liền</b>');
+  return '<div class="tip"><div><b>'+(d.k===0?'Hôm nay':d.k===1?'Ngày mai':dn(d.date))+'</b></div><div class="t">'+t.map(x=>'<span>'+x+'</span>').join('')+'</div></div>'}).join('');
+ $('tipbox').innerHTML=h;
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;TAB=b.dataset.t;[...$('tabs').children].forEach(x=>x.setAttribute('aria-pressed',x===b));if(D)tips()});
+
+function renderHist(){
+ const loc=(()=>{try{return JSON.parse(localStorage.getItem('lyson-sent')||'[]')}catch(e){return []}})();
+ const act={};for(const r of [...(REP||[]),...loc])if(!act[r.d])act[r.d]=r;
+ const ds=[...new Set([...Object.keys(HIST||{}),...Object.keys(act)])].filter(d=>d<=LM.vnToday()).sort().reverse().slice(0,21);
+ if(!ds.length){$('hist').innerHTML='<tr><td>Chưa có số liệu. Mỗi ngày hãy ghi lại thực tế ở mục phía trên.</td></tr>';return}
+ $('hist').innerHTML='<thead><tr><th>Ngày</th><th>Dự báo hôm trước</th><th>Thực tế tàu</th><th>Gió</th><th>Sóng</th><th>Mưa</th></tr></thead><tbody>'+ds.map(d=>{const h=(HIST||{})[d]||{},a=h.actual||act[d]||{};const p=h.dm1_evening?.vrsb??h.d0_morning?.vrsb;const st=STATUS(p);
+  return '<tr><td>'+dn(d)+'</td><td>'+(p==null?'–':'<span class="tag '+st.k+'">'+st.t+'</span>')+'</td><td>'+esc(a.tau||(h.newsStop?'Nghỉ (theo báo)':'–'))+'</td><td>'+esc(a.gio||'–')+'</td><td>'+esc(a.song||'–')+'</td><td>'+esc(a.mua||'–')+'</td></tr>'}).join('')+'</tbody>';
 }
 
 function renderOff(){
- if(!OFF){$('offg').innerHTML='<div class="off">Trang đang chạy ở chế độ trực tiếp nên chưa có bản tin chính thức. Khi trang được đăng kèm bộ cập nhật tự động, phần này tự hiện.</div>';return}
- const card=(h,body,link)=>'<div class="off"><h3>'+h+'</h3>'+body+(link?'<div class="small"><a href="'+esc(link)+'" target="_blank" rel="noopener">Xem nguồn</a></div>':'')+'</div>';
- const lv=x=>x&&x.ok?'<div class="big">Gió cấp '+(x.wind??'–')+(x.gust?', giật '+x.gust:'')+' · sóng '+fmt(x.hs)+' m</div>':'';
+ if(!OFF){$('offg').innerHTML='<div class="card small">Đang chờ bản tin.</div>';return}
+ const card=(h,v,t,link)=>'<div class="card"><h3>'+h+'</h3>'+(v?'<b class="v">'+v+'</b>':'')+'<div class="small">'+t+'</div>'+(link?'<div class="small"><a href="'+esc(link)+'" target="_blank" rel="noopener">Xem bản tin gốc</a></div>':'')+'</div>';
  const a=OFF.sea24h,w=OFF.warning,n=OFF.news,out=[];
- out.push(card('Bản tin biển 24h – vùng Quảng Trị đến Quảng Ngãi',a?(lv(a)+'<div class="small">'+(a.date?'Hiệu lực ngày '+dname(a.date)+'. ':'')+esc(a.text||'')+'</div>'):'<div class="small">Chưa đọc được bản tin lần này.</div>',a&&a.url));
+ out.push(card('Dự báo biển vùng Quảng Trị – Quảng Ngãi',a&&a.ok?'Gió cấp '+(a.wind??'–')+(a.gust?', giật cấp '+a.gust:'')+', sóng '+(a.hsLow!=null?f1(a.hsLow)+'–':'')+f1(a.hs)+' m':'',a&&a.ok?esc(a.text):'Chưa có bản tin.',a&&a.url));
  const wq=w&&w.byDate?Object.entries(w.byDate).sort():[];
- out.push(card('Tin dự báo gió mạnh, sóng lớn (nchmf)',w&&w.ok?((wq.length?wq.map(([d,c])=>'<div class="big">'+dname(d)+': gió cấp '+(c.wind??'–')+(c.gust?', giật '+c.gust:'')+(c.hs!=null?' · sóng '+fmt(c.hsLow)+'–'+fmt(c.hs)+' m':'')+'</div>').join(''):'<div class="big">Không có vùng biển Quảng Ngãi</div>')+'<div class="small">Phát lúc '+(w.issued?tstr(w.issued):'–')+(w.risk?' · rủi ro thiên tai cấp '+w.risk:'')+(w.storm&&w.affectsQN?' · <b>có bão/ATNĐ</b>':'')+'. '+esc(w.note||'')+'</div>'):'<div class="small">'+esc(w&&w.note||'Chưa đọc được tin lần này.')+'</div>',w&&w.url));
- const loc=n&&n.local;
- out.push(card('Đài KTTV Quảng Ngãi (qua báo chí)',loc?'<div class="big">Gió cấp '+(loc.wind??'–')+(loc.gust?', giật '+loc.gust:'')+(loc.hs!=null?' · sóng '+fmt(loc.hs)+' m':'')+'</div><div class="small">'+esc(loc.title)+' · '+tstr(loc.t)+'</div>':'<div class="small">Không có tin dự báo biển của Đài KTTV Quảng Ngãi trên báo trong 20 giờ qua.</div>',loc&&loc.link));
- out.push(card('Gió thực đo tại trạm Lý Sơn',O.obs?'<div class="big">Cấp '+O.obs.wind+(O.obs.gust?', giật '+O.obs.gust:'')+'</div><div class="small">Theo bản tin phát lúc '+tstr(O.obs.t)+'</div>':'<div class="small">Bản tin gần nhất không nêu số liệu trạm Lý Sơn.</div>'));
- out.push(card('Tình trạng tuyến Sa Kỳ – Lý Sơn (báo chí)',n?(n.stop?'<div class="big" style="color:var(--stop)">Có tin tạm dừng</div><div class="small">'+esc(n.lastStop.title)+' · '+tstr(n.lastStop.t)+'</div>':'<div class="big">Không có tin tạm dừng</div><div class="small">'+(n.lastGo?'Tin gần nhất: '+esc(n.lastGo.title)+' · '+tstr(n.lastGo.t):'Không có tin mới trong 48 giờ.')+'</div>'):'<div class="small">Chưa đọc được tin lần này.</div>',n&&(n.stop?n.lastStop.link:n.lastGo&&n.lastGo.link)));
+ out.push(card('Tin gió mạnh, sóng lớn trên biển',w&&w.ok?(wq.length?wq.map(([d,c])=>short(d)+': gió cấp '+(c.wind??'–')+(c.gust?', giật '+c.gust:'')).join('<br>'):'Vùng biển Quảng Ngãi không có gió mạnh'):'',w&&w.issued?'Tin phát lúc '+tstr(w.issued)+'.':'Không có tin.',w&&w.url));
+ if(n&&n.local)out.push(card('Đài Khí tượng thủy văn Quảng Ngãi','Gió cấp '+(n.local.wind??'–')+(n.local.gust?', giật '+n.local.gust:''),esc(n.local.title)+' · '+tstr(n.local.t),n.local.link));
+ if(O.obs)out.push(card('Gió đo được tại trạm Lý Sơn','Cấp '+O.obs.wind+(O.obs.gust?', giật cấp '+O.obs.gust:''),'Lúc '+tstr(O.obs.t)+'.'));
+ out.push(card('Tin tức về tuyến tàu',n?(n.stop?'Có tin tàu tạm nghỉ':'Không có tin tàu nghỉ'):'',n&&n.stop?esc(n.lastStop.title)+' · '+tstr(n.lastStop.t):n&&n.lastGo?esc(n.lastGo.title):'Trong 2 ngày qua.',n&&(n.stop?n.lastStop.link:n.lastGo&&n.lastGo.link)));
  $('offg').innerHTML=out.join('');
 }
-function renderHist(){
- if(!HIST){$('hist').innerHTML='<tr><td>Chưa có dữ liệu lịch sử.</td></tr>';return}
- const ds=Object.keys(HIST).sort().reverse().slice(0,21);
- $('hist').innerHTML='<thead><tr><th>Ngày</th><th>Dự báo 17h hôm trước</th><th>Dự báo 5h sáng</th><th>Bản tin chính thức</th><th>Thực tế (báo chí)</th></tr></thead><tbody>'+ds.map(d=>{const h=HIST[d],o=h.official;
-  return '<tr><td>'+dname(d)+'</td><td>'+pct(h.dm1_evening?.vrsb)+'</td><td>'+pct(h.d0_morning?.vrsb)+'</td><td>'+(o&&(o.wind||o.hs)?'cấp '+(o.wind??'–')+', sóng '+fmt(o.hs)+' m':'–')+'</td><td>'+(h.newsStop?'<span class="pill s">Tạm dừng</span>':'Không có tin dừng')+'</td></tr>'}).join('')+'</tbody>';
-}
 
-function renderLogi(DT){
- const r=DT.map(d=>({d,p:d.vs.find(x=>x.v.id==='hc3')?.p}));
- let run=0,best=0,start=null,bs=null;r.forEach((x,k)=>{if(x.p!=null&&x.p<.3){if(!run)start=k;run++;if(run>best){best=run;bs=start}}else run=0});
- const good=r.filter(x=>x.p!=null&&x.p>=.7);
- const bars=r.map(x=>'<div style="display:grid;grid-template-columns:7em 1fr 3.5em;gap:8px;align-items:center;padding:4px 0"><span>'+dname(x.d.date)+'</span><span style="background:var(--sea2);border-radius:6px;height:18px;overflow:hidden"><span style="display:block;height:100%;width:'+Math.round((x.p??0)*100)+'%;background:var(--'+({g:'go',w:'warn',s:'stop',n:'mut'})[cls(x.p)]+')"></span></span><b>'+pct(x.p)+'</b></div>').join('');
- const note=best>=2?'<p><b>Cảnh báo:</b> có thể gián đoạn '+best+' ngày liên tiếp từ '+dname(r[bs].d.date)+'. Nên chuyển hàng thiết yếu ra đảo'+(bs>0?' trước ngày này':' sớm nhất có thể')+'.</p>':best===1?'<p>Có 1 ngày khó chạy ('+dname(r[bs].d.date)+'). Dời lịch giao hàng sang ngày lân cận.</p>':'<p>Không thấy chuỗi ngày khó chạy trong 7 ngày tới.</p>';
- $('logi').innerHTML=note+'<p class="small">Ngày thuận lợi nhất cho tàu hàng: '+(good.length?good.map(x=>dname(x.d.date)).join(', '):'chưa có ngày nào đạt 70%')+'.</p>'+bars;
-}
+// ghi thực tế
+const pick={};
+document.querySelectorAll('.opts').forEach(box=>{[...box.children].forEach(b=>b.setAttribute('aria-pressed','false'));box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=box.dataset.k;const on=b.getAttribute('aria-pressed')!=='true';[...box.children].forEach(x=>x.setAttribute('aria-pressed','false'));if(on){b.setAttribute('aria-pressed','true');pick[k]=b.textContent}else delete pick[k]})});
+function dayOpts(){const t=LM.vnToday(),y=new Date(Date.parse(t+'T12:00:00Z')-864e5).toISOString().slice(0,10),y2=new Date(Date.parse(t+'T12:00:00Z')-2*864e5).toISOString().slice(0,10);
+ const cur=$('rDay').value;$('rDay').innerHTML=[[t,'Hôm nay'],[y,'Hôm qua'],[y2,'Hôm kia']].map(([d,n])=>'<option value="'+d+'">'+n+' ('+dn(d)+')</option>').join('');if(cur)$('rDay').value=cur}
+$('send').onclick=async()=>{
+ if(!pick.tau&&!pick.gio&&!pick.song&&!pick.mua){$('sent').textContent='Hãy chọn ít nhất một mục.';return}
+ const rec={d:$('rDay').value,tau:pick.tau||null,gio:pick.gio||null,song:pick.song||null,mua:pick.mua||null,note:$('rNote').value.trim().slice(0,300),v:1};
+ $('send').disabled=true;$('sent').textContent='Đang gửi…';
+ try{await fetch(FORM,{method:'POST',mode:'no-cors',body:new URLSearchParams({[ENTRY]:JSON.stringify(rec)})});
+  try{const l=JSON.parse(localStorage.getItem('lyson-sent')||'[]');l.unshift(rec);localStorage.setItem('lyson-sent',JSON.stringify(l.slice(0,30)))}catch(e){}
+  $('sent').textContent='Đã ghi. Cảm ơn bạn!';$('rNote').value='';document.querySelectorAll('.opts button').forEach(b=>b.setAttribute('aria-pressed','false'));for(const k in pick)delete pick[k];if(D)renderHist();
+ }catch(e){$('sent').textContent='Chưa gửi được, vui lòng thử lại.'}
+ $('send').disabled=false;
+};
 
-function renderAgri(DT){
- const H=D.L.hourly,dl=D.L.daily;
- const rows=DT.map(d=>{const di=d.di;const rain=dl.precipitation_sum[di]??0,pp=dl.precipitation_probability_max[di]??0,et=dl.et0_fao_evapotranspiration[di]??0,sw=dl.shortwave_radiation_sum[di]??0,gmax=dl.wind_gusts_10m_max[di]??0;
-  const day=d.hi.filter(i=>{const h=+D.T[i].slice(11,13);return h>=8&&h<=17});const rh=day.length?day.reduce((a,i)=>a+(H.relative_humidity_2m[i]??0),0)/day.length:null;
-  const dry=pp<25&&rain<.5&&rh!=null&&rh<80&&sw>=14;
-  const sp=d.hi.filter(i=>{const h=+D.T[i].slice(11,13);if(h<6||h>17)return false;if((H.wind_speed_10m[i]??99)>=4)return false;for(let j=i;j<i+4&&j<D.N;j++)if((H.precipitation_probability[j]??0)>=30)return false;return true}).map(i=>+D.T[i].slice(11,13));
-  const wat=et-rain;
-  const tips=[];if(rain>=50)tips.push('Mưa lớn: khơi rãnh thoát nước');if(gmax>=13.9)tips.push('Gió giật cấp '+bft(gmax)+': che chắn, gia cố giàn phơi');
-  return '<tr><td><b>'+dname(d.date)+'</b><br>'+esc(WMO[dl.weather_code[di]]||'')+'</td><td>'+fmt(dl.temperature_2m_min[di],0)+'–'+fmt(dl.temperature_2m_max[di],0)+'°C</td><td>'+fmt(rain)+' mm ('+pp+'%)</td><td>'+fmt(rh,0)+'%</td><td><span class="pill '+(dry?'g':pp>=60?'s':'w')+'">'+(dry?'Phơi được':pp>=60?'Không phơi':'Phơi có che')+'</span></td><td>'+(wat>3?'Cần tưới (thiếu '+fmt(wat)+' mm)':wat>0?'Tưới nhẹ':'Không cần')+'</td><td>'+(sp.length?sp[0]+'h–'+(sp[sp.length-1]+1)+'h':'Không có khung phù hợp')+'</td><td>'+(tips.join('; ')||'–')+'</td></tr>'}).join('');
- $('agri').innerHTML='<thead><tr><th>Ngày</th><th>Nhiệt độ</th><th>Mưa</th><th>Ẩm ban ngày</th><th>Phơi hành tỏi</th><th>Tưới</th><th>Phun thuốc</th><th>Lưu ý</th></tr></thead><tbody>'+rows+'</tbody>';
-}
-
-function renderTour(DT){
- const dl=D.L.daily,mods=Object.keys(D.waves).filter(k=>!k.startsWith('zone_'));
- const rows=DT.map((d,k)=>{const di=d.di;const pS=d.vs.find(x=>x.v.id==='vrsb')?.p,pB=d.vs.find(x=>x.v.id==='vrsi')?.p;
-  const pRet=DT[k+1]?.vs.find(x=>x.v.id==='vrsb')?.p;
-  const hs=d.hi.filter(i=>{const h=+D.T[i].slice(11,13);return h>=7&&h<=11}).flatMap(i=>mods.map(m=>D.waves[m][i])).filter(x=>x!=null);const hsm=hs.length?Math.max(...hs):null;
-  const wmax=dl.wind_speed_10m_max[di]??0,pp=dl.precipitation_probability_max[di]??0;
-  const snork=hsm!=null&&hsm<.8&&wmax<6&&pp<50;
-  const score=(pS??0)*(1-pp/200)*(wmax<8?1:.8);
-  return '<tr><td><b>'+dname(d.date)+'</b></td><td><span class="pill '+cls(pS)+'">'+pct(pS)+'</span></td><td><span class="pill '+cls(pB)+'">'+pct(pB)+'</span></td><td>'+(snork?'Tốt (sóng '+fmt(hsm)+' m)':'Không nên (sóng '+fmt(hsm)+' m)')+'</td><td>'+pp+'%</td><td>'+(pRet!=null&&pRet<.4?'Có thể kẹt lại đảo hôm sau ('+pct(pRet)+')':'Thấp')+'</td><td><span class="pill '+cls(score)+'">'+(score>=.7?'Nên đi':score>=.4?'Cân nhắc':'Không nên')+'</span></td></tr>'}).join('');
- $('tour').innerHTML='<thead><tr><th>Ngày</th><th>Tàu Sa Kỳ – Lý Sơn</th><th>Tàu ra Đảo Bé</th><th>Lặn ngắm san hô</th><th>Mưa</th><th>Nguy cơ kẹt đảo</th><th>Tổng thể</th></tr></thead><tbody>'+rows+'</tbody>';
-}
-
-function renderThr(){
- $('thr').innerHTML='<thead><tr><th>Loại tàu</th><th>Dừng khi gió từ cấp</th><th>Giật từ cấp</th><th>Sóng từ (m)</th><th>Căn cứ</th></tr></thead><tbody>'+ST.v.map((v,k)=>'<tr><td><b>'+esc(v.n)+'</b></td><td><input data-k="'+k+'" data-f="wind" type="number" min="1" max="12" value="'+v.wind+'" style="width:5em"></td><td><input data-k="'+k+'" data-f="gust" type="number" min="1" max="12" value="'+v.gust+'" style="width:5em"></td><td><input data-k="'+k+'" data-f="hs" type="number" step="0.05" min="0.3" value="'+v.hs+'" style="width:6em"></td><td class="small" style="min-width:240px">'+esc(v.src)+'</td></tr>').join('')+'</tbody>';
-}
-
-function drawChart(svg,series,band,hlines,unit,rightBft){
- const W=svg.clientWidth||600,Hh=260,P={l:40,r:rightBft?34:10,t:10,b:28};svg.setAttribute('viewBox','0 0 '+W+' '+Hh);
- const ix=next72();if(!ix.length){svg.innerHTML='';return}
- let mx=0;series.forEach(s=>ix.forEach(i=>{if(s.d[i]!=null)mx=Math.max(mx,s.d[i])}));if(band)ix.forEach(i=>{if(band.hi[i]!=null)mx=Math.max(mx,band.hi[i])});hlines.forEach(h=>mx=Math.max(mx,h.v*1.1));mx=Math.ceil(mx*1.1)||1;
- const x=k=>P.l+(W-P.l-P.r)*k/(ix.length-1),y=v=>Hh-P.b-(Hh-P.t-P.b)*v/mx;
- let g='';const step=mx>8?(mx>16?5:2):(mx>3?1:.5);
- for(let v=0;v<=mx;v+=step)g+='<line x1="'+P.l+'" x2="'+(W-P.r)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="currentColor" opacity=".12"/><text x="'+(P.l-6)+'" y="'+(y(v)+4)+'" font-size="11" text-anchor="end" fill="currentColor" opacity=".6">'+(+v.toFixed(1))+'</text>';
- if(rightBft)BF.forEach((b,k)=>{if(b<=mx&&k>=3)g+='<text x="'+(W-P.r+4)+'" y="'+(y(b)+4)+'" font-size="10" fill="currentColor" opacity=".55">C'+(k+1)+'</text>'});
- ix.forEach((i,k)=>{if(D.T[i].slice(11,13)==='00')g+='<line x1="'+x(k)+'" x2="'+x(k)+'" y1="'+P.t+'" y2="'+(Hh-P.b)+'" stroke="currentColor" opacity=".25"/><text x="'+(x(k)+4)+'" y="'+(Hh-10)+'" font-size="11" fill="currentColor" opacity=".7">'+dname(D.T[i].slice(0,10))+'</text>'});
- const n=new Date();const kn=ix.findIndex(i=>LM.tms(D.T[i])>=n.getTime());if(kn>=0)g+='<line x1="'+x(kn)+'" x2="'+x(kn)+'" y1="'+P.t+'" y2="'+(Hh-P.b)+'" stroke="#d23c22" stroke-width="1.5"/>';
- if(band){const up=ix.map((i,k)=>band.hi[i]==null?null:x(k)+','+y(band.hi[i])).filter(Boolean),dn=ix.map((i,k)=>band.lo[i]==null?null:x(k)+','+y(band.lo[i])).filter(Boolean).reverse();if(up.length)g+='<polygon points="'+up.concat(dn).join(' ')+'" fill="#0d4a63" opacity=".2"/>'}
- hlines.forEach(h=>g+='<line x1="'+P.l+'" x2="'+(W-P.r)+'" y1="'+y(h.v)+'" y2="'+y(h.v)+'" stroke="'+h.c+'" stroke-dasharray="6 4" stroke-width="1.5"/><text x="'+(P.l+4)+'" y="'+(y(h.v)-4)+'" font-size="11" fill="'+h.c+'">'+esc(h.n)+'</text>');
- series.forEach(s=>{let d='',pen=false;ix.forEach((i,k)=>{const v=s.d[i];if(v==null){pen=false;return}d+=(pen?'L':'M')+x(k).toFixed(1)+' '+y(v).toFixed(1);pen=true});g+='<path d="'+d+'" fill="none" stroke="'+s.c+'" stroke-width="2"'+(s.dash?' stroke-dasharray="4 3"':'')+'/>'});
- svg.innerHTML=g;
-}
-function drawAll(){
- if(!D)return;const C=['#0d4a63','#1f8fb3','#7b5ea7','#e07b39','#127a6a'];
- const ws=Object.keys(D.waves).filter(k=>!k.startsWith('zone_')).map((k,j)=>({n:k,d:D.waves[k],c:C[j%C.length]}));
- const hl=ST.v.map((v,k)=>({v:v.hs,n:v.n.split(' (')[0]+' '+fmt(v.hs,2)+' m',c:['#d23c22','#c98a00','#a33']['012'.indexOf(k)]||'#d23c22'}));
- drawChart($('cWave'),ws,null,hl,'m');
- $('lWave').innerHTML=ws.map(s=>'<span style="color:'+s.c+'">■</span> '+esc(s.n)).join(' &nbsp; ')||'Không có dữ liệu sóng';
- const med=D.ens.spd.map((a,i)=>a.length?qtl(a,.5):D.L.hourly.wind_speed_10m[i]),gm=D.ens.gst.map((a,i)=>a.length?qtl(a,.5):D.L.hourly.wind_gusts_10m[i]);
- const band={lo:D.ens.spd.map(a=>a.length?qtl(a,.1):null),hi:D.ens.spd.map(a=>a.length?qtl(a,.9):null)};
- drawChart($('cWind'),[{d:med,c:'#0d4a63'},{d:gm,c:'#e07b39',dash:true}],band,[{v:10.8,n:'Cấp 6',c:'#d23c22'},{v:13.9,n:'Cấp 7',c:'#a33'}],'m/s',true);
-}
-
-// Windy embed
-const OV=[['waves','Sóng'],['wind','Gió'],['gust','Gió giật'],['rain','Mưa'],['swell1','Sóng lừng']];let ov='waves';
-const setWindy=()=>{$('windy').src='https://embed.windy.com/embed2.html?lat=15.32&lon=109.02&detailLat=15.38&detailLon=109.12&zoom=9&level=surface&overlay='+ov+'&product=ecmwf&marker=true&calendar=now&type=map&location=coordinates&detail=true&metricWind=m%2Fs&metricTemp=%C2%B0C&radarRange=-1';
- $('wbtn').innerHTML=OV.map(([k,n])=>'<button data-ov="'+k+'"'+(k===ov?' class="pri"':'')+'>'+n+'</button>').join('')+'<a href="https://www.windy.com/15.380/109.120?'+ov+',15.32,109.02,9" target="_blank" rel="noopener"><button>Mở trên Windy</button></a>'};
+// bản đồ Windy
+const OV=[['wind','Gió'],['gust','Gió giật'],['waves','Sóng'],['rain','Mưa']];let ov='wind';
+const setWindy=()=>{$('windy').src='https://embed.windy.com/embed2.html?lat=15.32&lon=109.02&detailLat=15.38&detailLon=109.12&zoom=8&level=surface&overlay='+ov+'&product=ecmwf&marker=true&calendar=now&type=map&location=coordinates&detail=true&metricWind=bft&metricTemp=%C2%B0C&radarRange=-1';
+ $('wbtn').innerHTML=OV.map(([k,n])=>'<button data-ov="'+k+'" aria-pressed="'+(k===ov)+'">'+n+'</button>').join('')+'<a href="https://www.windy.com/15.380/109.120?'+ov+',15.32,109.02,9" target="_blank" rel="noopener"><button>Mở Windy</button></a>'};
 $('wbtn').addEventListener('click',e=>{const b=e.target.closest('[data-ov]');if(b){ov=b.dataset.ov;setWindy()}});
 setWindy();
 
-// events
 $('reload').onclick=load;
-$('thr').addEventListener('change',e=>{const t=e.target;if(!t.dataset.f)return;const v=+t.value;if(!isNaN(v)&&v>0){ST.v[+t.dataset.k][t.dataset.f]=v;save();if(D)render()}});
-$('thrReset').onclick=()=>{ST.v=DEF_V.map(x=>({...x}));save();if(D)render()};
-const ro=new ResizeObserver(()=>drawAll());ro.observe($('cWave'));
-load();
-setInterval(load,10*60e3);
+dayOpts();load();setInterval(load,10*60e3);
 }
 </script>
 </body>
