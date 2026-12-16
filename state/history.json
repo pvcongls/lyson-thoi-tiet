@@ -8,6 +8,20 @@
    "hc3": 0.97,
    "vrsi": 0.9698927494210773
   },
-  "official": null
+  "official": {
+   "wind": 4,
+   "gust": null,
+   "hs": 2.5,
+   "hsLow": 1.5,
+   "stop": false,
+   "src": [
+    "Bản tin biển 24h"
+   ]
+  },
+  "d0_morning": {
+   "vrsb": 0.97,
+   "hc3": 0.97,
+   "vrsi": 0.9698927494210773
+  }
  }
 }
