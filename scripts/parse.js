@@ -119,4 +119,20 @@ function parseNews(xml,now=Date.now()){
  return {stop,lastStop:lastStop||null,lastGo:lastGo||null,count:recent.length,local:local[0]||null};
 }
 
-module.exports={coversQN,parseWarningHtml,htmlToText,parseConditions,parseSea24h,parseWarning,parseNews,decodeEntities};
+
+/* Lịch tàu của Ban Quản lý cảng tỉnh Quảng Ngãi (cangsaky.com.vn): mỗi chuyến là một "trip-card" */
+function parseTrips(html){
+ const out=[];if(!html)return out;
+ const cards=html.split(/<div class="trip-card"/).slice(1);
+ for(const c of cards){
+  const t=(c.match(/class="time-info">\s*(\d{1,2}:\d{2})/)||[])[1];if(!t)continue;
+  const ship=flat(decodeEntities(((c.match(/class="trip-info-logo[^"]*">([\s\S]*?)<div/)||[])[1]||'').replace(/<[^>]+>/g,' '))).trim();
+  const seat=+((c.match(/Vé tàu còn\s*<strong>(\d+)<\/strong>/)||[])[1]??NaN);
+  const btn=flat(decodeEntities(((c.match(/class="div-choose"[^>]*>([\s\S]*?)<\/div>/)||[])[1]||'').replace(/<[^>]+>/g,' '))).trim();
+  const st=/xuất cảng|xuất bến|đã chạy/i.test(btn)?'gone':/hủy|huỷ|tạm dừng|ngưng|dừng/i.test(btn)?'cancel':/mua vé|đặt vé/i.test(btn)?'open':btn?'other':'unknown';
+  out.push({t,ship,seat:isNaN(seat)?null:seat,btn,st});
+ }
+ return out.sort((a,b)=>a.t.localeCompare(b.t));
+}
+
+module.exports={parseTrips,coversQN,parseWarningHtml,htmlToText,parseConditions,parseSea24h,parseWarning,parseNews,decodeEntities};
