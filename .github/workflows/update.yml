@@ -38,6 +38,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           SITE_URL: ${{ vars.SITE_URL }}
           SHEET_CSV: ${{ vars.SHEET_CSV }}
+          TELEGRAM_URL: ${{ vars.TELEGRAM_URL }}
         run: npm run update
       - name: Lưu lịch sử và trạng thái
         run: |
@@ -45,6 +46,8 @@ jobs:
           git config user.email "lyson-bot@users.noreply.github.com"
           git add state/
           git diff --cached --quiet || git commit -m "Cập nhật lịch sử dự báo" && git push || true
+      - name: Ảnh xem trước khi chia sẻ
+        run: (python3 -c "import PIL" 2>/dev/null || pip install --quiet pillow) && python3 scripts/og.py || echo "Không vẽ được ảnh xem trước"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
