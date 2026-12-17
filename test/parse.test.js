@@ -46,3 +46,8 @@ const a3=P.parseSea24h(real24);console.log('real24',a3.date,a3.wind,a3.hs,a3.hsL
 const rss2=`<rss><item><title>Quảng Ngãi mưa to đến rất to, vùng biển Lý Sơn gió mạnh cấp 6–7, giật cấp 8 - Báo Quảng Ngãi</title><link>x</link><pubDate>${new Date(now-3600e3).toUTCString()}</pubDate></item></rss>`;
 const n3=P.parseNews(rss2,now);console.log('local',n3.local&&[n3.local.wind,n3.local.gust]);assert.equal(n3.local.wind,7);assert.equal(n3.stop,false);
 console.log('ALL OK 2');
+// Lịch tàu cảng Sa Kỳ (mẫu thật 17/12/2026)
+{const card=(t,ship,seat,btn)=>`<div class="trip-card" style="color: "> <div class="trip-header"> <div class="trip-route"> <div class="trip-time"> <span class="time-info">${t}</span> <span class="route-time hidden-md hidden-lg"> ${ship} <div class="price">180.000đ</div> </span> </div> <div class="trip-info-logo hidden-xs hidden-sm"> ${ship} <div class="price" style="font-size: 20px">180.000đ</div> </div> </div> <div style="width: 20%;" class="fr note text-right hidden-xs hidden-sm">Vé tàu còn <strong>${seat}</strong> ghế trống</div> <div class="trip-footer"> <div class="div-choose" id="triprow_43554"><a class="btn btn-default" href="javascript:void(0);">${btn}</a></div> </div> </div>`;
+ const tr=P.parseTrips(card('15:00','Super Biển Đông',111,'Mua vé tàu')+card('08:00','An Vĩnh Express 01',91,'Đã xuất cảng'));
+ assert.equal(tr.length,2);assert.deepEqual(tr[0],{t:'08:00',ship:'An Vĩnh Express 01',seat:91,btn:'Đã xuất cảng',st:'gone'});assert.equal(tr[1].st,'open');
+ assert.deepEqual(P.parseTrips('Hiện chưa có chuyến tàu đăng ký khai thác'),[]);console.log('trips OK');}
