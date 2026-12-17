@@ -2,7 +2,7 @@
    Nguyên tắc: GIÓ là tiêu chí chính (quy định: cấm tàu khi gió từ cấp 6); sóng chỉ xét khi quá cao. */
 (function(){
 const LYSON={lat:15.38,lon:109.12}, SAKY={lat:15.205,lon:108.935};
-const MPTS=[{n:'Giữa tuyến',lat:15.30,lon:109.03},{n:'Đông Lý Sơn',lat:15.40,lon:109.25},{n:'Vùng biển QTrị–QNgãi',lat:16.10,lon:108.75}];
+const MPTS=[{n:'Giữa tuyến',lat:15.30,lon:109.03},{n:'Lý Sơn',lat:15.40,lon:109.20},{n:'Vùng biển QTrị–QNgãi',lat:16.10,lon:108.75}];
 const BF=[0.3,1.6,3.4,5.5,8.0,10.8,13.9,17.2,20.8,24.5,28.5,32.7];
 const bft=v=>{if(v==null)return null;let i=0;while(i<BF.length&&v>=BF[i])i++;return i};
 const lvMs=l=>l<=0?0:BF[Math.min(l,12)-1];
@@ -26,10 +26,11 @@ function urls(o={}){
  const host=k=>o.omKey?'https://customer-'+k+'.open-meteo.com':'https://'+k+'.open-meteo.com';
  const base=n=>'&timezone='+encodeURIComponent(TZ)+'&forecast_days='+n+'&wind_speed_unit=ms'+(o.omKey?'&apikey='+encodeURIComponent(o.omKey):'');
  return {
-  forecast:host('api')+'/v1/forecast?latitude='+LYSON.lat+','+SAKY.lat+'&longitude='+LYSON.lon+','+SAKY.lon+'&hourly=temperature_2m,relative_humidity_2m,precipitation_probability,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,et0_fao_evapotranspiration,shortwave_radiation_sum'+base(16),
-  models:host('api')+'/v1/forecast?latitude=15.40&longitude=109.20&hourly=wind_speed_10m,wind_gusts_10m&models='+DET.map(x=>x[0]).join(',')+base(14),
+  forecast:host('api')+'/v1/forecast?latitude='+LYSON.lat+','+SAKY.lat+'&longitude='+LYSON.lon+','+SAKY.lon+'&hourly=temperature_2m,relative_humidity_2m,precipitation_probability,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m&daily=uv_index_max,sunrise,sunset,weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,et0_fao_evapotranspiration,shortwave_radiation_sum'+base(16),
+  models:host('api')+'/v1/forecast?latitude=15.30,15.40&longitude=109.03,109.20&hourly=wind_speed_10m,wind_gusts_10m&models='+DET.map(x=>x[0]).join(',')+base(14),
   marine:host('marine-api')+'/v1/marine?latitude='+MPTS.map(p=>p.lat).join(',')+'&longitude='+MPTS.map(p=>p.lon).join(',')+'&hourly=wave_height&models=ecmwf_wam025,ncep_gfswave025,meteofrance_wave'+base(10),
-  ensemble:host('ensemble-api')+'/v1/ensemble?latitude=15.30,15.55&longitude=109.03,109.35&hourly=wind_speed_10m,wind_gusts_10m&models=ecmwf_ifs025,gfs025'+base(15)};
+  sea:host('marine-api')+'/v1/marine?latitude=15.37&longitude=109.11&hourly=sea_level_height_msl,sea_surface_temperature'+base(8),
+  ensemble:host('ensemble-api')+'/v1/ensemble?latitude=15.30,15.40&longitude=109.03,109.20&hourly=wind_speed_10m,wind_gusts_10m&models=ecmwf_ifs025,gfs025'+base(15)};
 }
 
 /* Windy Point Forecast API (khóa trả phí, giữ bí mật trên máy chủ) */
@@ -43,7 +44,7 @@ async function windyFetch(key,fetchFn){
  return out;
 }
 
-function build(f,m,e,w,dm){
+function build(f,m,e,w,dm,sea){
  const F=Array.isArray(f)?f:[f], L=F[0];
  const T=L.hourly.time, N=T.length, idx={};T.forEach((t,i)=>idx[t]=i);
  const arr=()=>Array(N).fill(null);
@@ -58,99 +59,161 @@ function build(f,m,e,w,dm){
  if(E.length){const ks=Object.keys(E[0].hourly).filter(k=>k.startsWith('wind_speed_10m'));
   for(const k of ks){const gk=k.replace('wind_speed_10m','wind_gusts_10m');const s=arr(),g=arr();
    E[0].hourly.time.forEach((t,j)=>{const i=idx[t];if(i==null)return;let a=null,b=null;for(const x of E){const v=x.hourly[k]?.[j],u=x.hourly[gk]?.[j];if(v!=null)a=a==null?v:Math.max(a,v);if(u!=null)b=b==null?u:Math.max(b,u)}s[i]=a;g[i]=b});
-   if(s.some(v=>v!=null))mem.push({w:k.includes('ecmwf')?2:1,s,g})}}
+   if(s.some(v=>v!=null))mem.push({w:k.includes('ecmwf')?2:1,sc:k.includes('ecmwf')?SCALE.ens_ecmwf:SCALE.ens_gfs,s,g})}}
  /* Mô hình đơn (ECMWF HRES, ICON, GFS...) và Windy */
  const det=[];
- if(dm&&dm.hourly){for(const [mod,wt] of DET){const a=dm.hourly['wind_speed_10m_'+mod];if(!a)continue;const ga=dm.hourly['wind_gusts_10m_'+mod];const s=arr(),g=arr();
-   dm.hourly.time.forEach((t,j)=>{const i=idx[t];if(i==null)return;s[i]=a[j];g[i]=ga?ga[j]:null});if(s.some(v=>v!=null))det.push({mod,w:wt,s,g})}}
+ const DM=dm?(Array.isArray(dm)?dm:[dm]).filter(x=>x&&x.hourly):[];
+ if(DM.length){for(const [mod,wt] of DET){if(!DM[0].hourly['wind_speed_10m_'+mod])continue;const s=arr(),g=arr();
+   DM[0].hourly.time.forEach((t,j)=>{const i=idx[t];if(i==null)return;let a=null,b=null;for(const x of DM){const v=x.hourly['wind_speed_10m_'+mod]?.[j],u=x.hourly['wind_gusts_10m_'+mod]?.[j];if(v!=null)a=Math.max(a??0,v);if(u!=null)b=Math.max(b??0,u)}s[i]=a;g[i]=b});
+   if(s.some(v=>v!=null))det.push({mod,w:wt,s,g})}}
  if(w&&w.wind&&Object.keys(w.wind).length){const s=arr(),g=arr();for(const t in w.wind){const i=idx[t];if(i!=null){s[i]=w.wind[t];g[i]=w.gust[t]??null}}det.push({mod:'windy',w:3,s,g})}
  /* Gió đại diện từng giờ (trung vị tổ hợp, hoặc dự báo thường) để vẽ biểu đồ */
  const med=arr(),p90=arr(),gmed=arr(),ec=arr();
  for(let i=0;i<N;i++){const v=mem.map(x=>x.s[i]).filter(x=>x!=null),g=mem.map(x=>x.g[i]).filter(x=>x!=null);
   med[i]=v.length?qtl(v,.5):L.hourly.wind_speed_10m[i];p90[i]=v.length?qtl(v,.9):null;gmed[i]=g.length?qtl(g,.5):L.hourly.wind_gusts_10m[i];
   const h=det.find(x=>x.mod==='ecmwf_ifs')||det[0];ec[i]=h?h.s[i]:null}
- return {T,N,L,S:F[1]||null,waves,mem,det,wind:{med,p90,gmed,ec}};
+ return {T,N,L,S:F[1]||null,waves,mem,det,sea:sea||null,wind:{med,p90,gmed,ec}};
 }
 
-/* Khả năng tàu chạy trong một khung giờ [a,b] của ngày date */
-function windowProb(D,date,a,b,v,O,now=Date.now()){
- const ix=D.T.map((t,i)=>t.slice(0,10)===date&&+t.slice(11,13)>=a&&+t.slice(11,13)<=b?i:-1).filter(i=>i>=0);
- if(!ix.length)return null;
- const lead=Math.max(0,(tms(D.T[ix[0]])-now)/864e5);
- const tw=lvMs(v.wind),tg=lvMs(v.gust);
- const mx=(s)=>{let m=null;for(const i of ix)if(s[i]!=null)m=m==null?s[i]:Math.max(m,s[i]);return m};
- /* 1. Gió – tổ hợp nhiều kịch bản */
- let ew=0,eo=0;for(const x of D.mem){const s=mx(x.s);if(s==null)continue;const g=mx(x.g);ew+=x.w;if(s<tw&&(g==null||g<tg))eo+=x.w}
- const pEns=ew?eo/ew:null;
- /* 2. Gió – các mô hình đơn, cộng sai số tăng theo số ngày */
- let dw=0,dp=0;const sd=1.3+.12*lead;
- for(const x of D.det){const s=mx(x.s);if(s==null)continue;const g=mx(x.g);let q=phi((tw-s)/sd);if(g!=null)q=Math.min(q,phi((tg-g)/(sd*1.3)));dw+=x.w;dp+=x.w*q}
- const pDet=dw?dp/dw:null;
- let pw=pEns!=null&&pDet!=null?(pEns+pDet)/2:pEns??pDet;
- if(pw==null){const s=mx(D.L.hourly.wind_speed_10m);if(s!=null)pw=phi((tw-s)/sd)}
- /* 3. Sóng – chỉ xét khi quá cao */
- let ph=null;const wk=Object.keys(D.waves);
- if(wk.length){let n=0,t=0;for(const k of wk){const h=mx(D.waves[k]);if(h==null)continue;n++;t+=phi((v.hs-h)/Math.max(.25,h*(.12+.02*lead)))}if(n)ph=t/n}
- let p=pw==null?ph:ph==null?pw:Math.min(pw,ph);
- const why=[];
- if(p!=null&&pw!=null&&(ph==null||pw<=ph))why.push('gió');else if(p!=null)why.push('sóng');
+/* ===== Nguyên lý xuất tàu, rút ra từ 380 ngày thực tế (12/2025 – 12/2026) =====
+   Đối chiếu lịch "Đã xuất cảng" của Ban Quản lý cảng tỉnh Quảng Ngãi với gió, sóng từng giờ cho thấy cảng vụ xét:
+   gió buổi sáng (6h–9h), gió buổi chiều (13h–16h), gió đêm trước (17h hôm trước – 5h), độ cao sóng và hướng gió
+   (gió mùa Đông Bắc nguy hiểm hơn gió Tây Nam). Hệ số dưới đây là kết quả hồi quy logistic trên dữ liệu đó;
+   bộ cập nhật tự chỉnh lại hệ số khi có thêm ngày thực tế (COEF trong latest.json). */
+const COEF0={b0:16.167,wM:-0.2274,wA:-0.3288,wP:-0.3068,hs:-3.2909,ne:-3.8938,n:380,from:'2025-12-02',to:'2026-12-16'};
+/* Quy đổi tốc độ gió của từng mô hình về cùng thang với dữ liệu đã dùng để rút nguyên lý */
+const SCALE={ecmwf_ifs:1,ecmwf_ifs025:.988,icon_global:1.228,gfs_global:.98,gem_global:1,jma_gsm:1,ukmo_global_deterministic_10km:1,ens_ecmwf:.988,ens_gfs:.98,windy:1};
+/* Giờ tàu mùa này: Sa Kỳ đi 8h00 và 15h00 (lịch cảng, có thể đổi) */
+const WIN={N:[0,5],M:[6,9],D:[10,12],A:[13,16],E:[17,23]};
+const sig=z=>1/(1+Math.exp(-z));
+/* Hệ số "gió mùa Đông Bắc": 1 khi gió thổi từ hướng Bắc – Bắc Đông Bắc, giảm dần về 0 khi lệch 90 độ */
+const neOf=dir=>dir==null?0.6:Math.max(0,Math.cos((dir-345)*Math.PI/180));
+
+function hoursOf(D,date,a,b){return D.T.map((t,i)=>t.slice(0,10)===date&&+t.slice(11,13)>=a&&+t.slice(11,13)<=b?i:-1).filter(i=>i>=0)}
+const prevDate=d=>new Date(Date.parse(d+'T00:00:00Z')-864e5).toISOString().slice(0,10);
+
+/* Các kịch bản gió: mỗi thành viên tổ hợp và mỗi mô hình đơn là một kịch bản */
+function scenarios(D){
+ const out=[];let we=0,wd=0;for(const x of D.mem)we+=x.w;for(const x of D.det)wd+=x.w;
+ for(const x of D.mem)out.push({s:x.s,k:x.sc||1,w:(wd?.5:1)*x.w/we,det:false});
+ for(const x of D.det)out.push({s:x.s,k:SCALE[x.mod]??1,w:(we?.5:1)*x.w/wd,det:true});
+ if(!out.length)out.push({s:D.L.hourly.wind_speed_10m,k:1,w:1,det:true});
+ return out;
+}
+/* Độ cao sóng lớn nhất trong khung giờ: trung vị giữa các mô hình sóng */
+function hsMax(D,ix){const v=[];for(const k in D.waves){let m=null;for(const i of ix){const h=D.waves[k][i];if(h!=null)m=Math.max(m??0,h)}if(m!=null)v.push(m)}return v.length?qtl(v,.5):null}
+function dirOf(D,ix){const H=D.L.hourly.wind_direction_10m;if(!H)return null;let x=0,y=0,n=0;for(const i of ix){const d=H[i];if(d==null)continue;x+=Math.cos(d*Math.PI/180);y+=Math.sin(d*Math.PI/180);n++}return n?(Math.atan2(y,x)*180/Math.PI+360)%360:null}
+
+/* Tính cho một ngày: khả năng chuyến sáng, chuyến chiều, và ít nhất một chuyến */
+function tripDay(D,date,O,now=Date.now(),C=COEF0){
+ const ix={};for(const k in WIN)ix[k]=hoursOf(D,date,WIN[k][0],WIN[k][1]);
+ if(!ix.M.length&&!ix.A.length)return null;
+ const ixE=hoursOf(D,prevDate(date),WIN.E[0],WIN.E[1]);
+ const lead=Math.max(0,(tms(date+'T06:00')-now)/864e5);
+ const hsM=hsMax(D,ix.M),hsA=hsMax(D,ix.A),hsD=Math.max(hsM??0,hsA??0)||null;
+ const neM=neOf(dirOf(D,ix.M)),neA=neOf(dirOf(D,ix.A.length?ix.A:ix.M));
+ const mx=(s,ii,k)=>{let m=null;for(const i of ii)if(s[i]!=null)m=Math.max(m??0,s[i]*k);return m};
+ let pM=0,pA=0,pY=0,W=0;const ws=[];
+ for(const sc of scenarios(D)){
+  const wM=mx(sc.s,ix.M,sc.k),wA=mx(sc.s,ix.A,sc.k)??wM,wN=mx(sc.s,ix.N,sc.k),wE=mx(sc.s,ixE,sc.k);
+  if(wM==null&&wA==null)continue;
+  const m=wM??wA,a=wA??m,pr=Math.max(wN??m,wE??wN??m);
+  /* mô hình đơn: cộng thêm sai số dự báo theo số ngày */
+  const blur=z=>sc.det?z/Math.sqrt(1+Math.PI*Math.pow(.86*.3*lead,2)/8):z;
+  const hs=hsD??1;
+  const zDay=C.b0+C.wM*m+C.wA*a+C.wP*pr+C.hs*hs+C.ne*Math.max(neM,neA);
+  /* Chuyến sáng: gió sáng là chính, gió chiều mạnh lên vẫn khiến cảng vụ dè dặt (tính một nửa) */
+  const zM=C.b0+C.wM*m+C.wA*Math.max(m,(m+a)/2)+C.wP*pr+C.hs*(hsM??hs)+C.ne*neM;
+  /* Chuyến chiều: nếu sáng gió mạnh thì chiều phải dịu hẳn mới cho chạy lại */
+  const zA=C.b0+C.wM*Math.max(a,(m+a)/2)+C.wA*a+C.wP*Math.max(pr,m)+C.hs*(hsA??hs)+C.ne*neA;
+  const qM=sig(blur(zM)),qA=sig(blur(zA)),qD=sig(blur(zDay));
+  pM+=sc.w*qM;pA+=sc.w*qA;pY+=sc.w*Math.max(qD,qM,qA);W+=sc.w;ws.push([m,a,sc.w]);
+ }
+ if(!W)return null;
+ const r={pM:pM/W,pA:pA/W,pY:pY/W,hsM,hsA,neM,why:[]};
+ /* Lý do chính */
+ const wq=p=>{const s=ws.slice().sort((x,y)=>Math.max(x[0],x[1])-Math.max(y[0],y[1]));let c=0;for(const [m,a,w] of s){c+=w;if(c>=p*W)return Math.max(m,a)}return 0};
+ const wMed=wq(.5);
+ if(r.pY<.7){if((hsD??0)>=2)r.why.push('sóng lớn');if(wMed>=9)r.why.push('gió mạnh');if(r.neM>.7&&wMed>=7)r.why.push('gió mùa Đông Bắc');if(!r.why.length)r.why.push('gió');}
+ /* Bản tin chính thức và thực tế đo được */
  const o=O&&O.byDate&&O.byDate[date];
- if(o&&p!=null){
-  if(o.stop){p=0;why.unshift(o.why||'có lệnh cấm tàu')}
-  else if(o.wind!=null&&o.wind>=v.wind){p=Math.min(p,.05);why.unshift('bản tin chính thức: gió cấp '+o.wind)}
-  else if(o.hsLow!=null&&o.hsLow>=OFF_BIGWAVE){p=Math.min(p,OFF_BIGWAVE_CAP);why.unshift('bản tin chính thức: sóng '+o.hsLow+'–'+o.hs+' m')}}
+ if(o){
+  if(o.stop){r.pM=r.pA=r.pY=0;r.why.unshift(o.why||'có lệnh cấm tàu')}
+  else if(o.wind!=null&&o.wind>=6){r.pM=Math.min(r.pM,.15);r.pA=Math.min(r.pA,.15);r.pY=Math.min(r.pY,.2);r.why.unshift('bản tin chính thức: gió cấp '+o.wind)}
+  else if(o.hsLow!=null&&o.hsLow>=OFF_BIGWAVE){r.pM=Math.min(r.pM,OFF_BIGWAVE_CAP);r.pA=Math.min(r.pA,OFF_BIGWAVE_CAP);r.pY=Math.min(r.pY,OFF_BIGWAVE_CAP);r.why.unshift('bản tin chính thức: sóng '+o.hsLow+'–'+o.hs+' m')}}
  const ob=O&&O.obs;
- if(ob&&p!=null){const t0=tms(D.T[ix[0]]),t1=tms(D.T[ix[ix.length-1]]);if(t1>=ob.t-36e5&&t0<=ob.t+6*36e5&&ob.wind!=null&&ob.wind>=v.wind){p=Math.min(p,.05);why.unshift('trạm Lý Sơn đo gió cấp '+ob.wind)}}
- if(p!=null)p=Math.min(p,P_MAX);
- return {p,pw,ph,pEns,pDet,why};
+ if(ob&&ob.wind!=null&&ob.wind>=6){const t0=tms(date+'T06:00');if(ob.t>=t0-12*36e5&&ob.t<=t0+10*36e5){r.pM=Math.min(r.pM,.1);r.pY=Math.min(r.pY,Math.max(r.pA,.1));r.why.unshift('trạm Lý Sơn đo gió cấp '+ob.wind)}}
+ /* Lịch cảng: chuyến đã xuất cảng là chắc chắn; quá giờ mà chưa xuất cảng là đã nghỉ */
+ const tr=O&&O.trips&&O.trips[date];
+ if(tr&&tr.sk){const L=tr.sk,h=t=>+t.slice(0,2)+(+t.slice(3,5))/60,nowH=(now-tms(date+'T00:00'))/36e5;
+  const mt=L.filter(x=>h(x.t)<=10.5),at=L.filter(x=>h(x.t)>=12.9);
+  const goneM=mt.some(x=>x.st==='gone')||L.some(x=>x.st==='gone'&&h(x.t)<12.9),goneA=at.some(x=>x.st==='gone');
+  if(goneM){r.pM=1;r.pY=1;r.actualM=true}
+  else if(nowH>12.5&&(mt.length||!L.length)){r.pM=0;r.actualM=false}
+  if(goneA){r.pA=1;r.pY=1;r.actualA=true}
+  else if(nowH>16.5&&(at.length||!L.length)){r.pA=0;r.actualA=false;if(!goneM)r.pY=0}
+  if(!L.length&&nowH>6&&nowH<24&&!goneM){r.pM=Math.min(r.pM,.1);r.pA=Math.min(r.pA,.15);r.pY=Math.min(r.pY,.15);r.why.unshift('lịch cảng hôm nay không có chuyến')}
+ }
+ for(const k of ['pM','pA','pY'])r[k]=Math.min(r[k],r[k]===1?1:P_MAX);
+ r.pY=Math.max(r.pY,r.pM,r.pA);
+ return r;
 }
 
 /* Gió đại diện của một ngày: gộp tất cả kịch bản (một nửa trọng số cho tổ hợp, một nửa cho các mô hình đơn) */
 function dayWind(D,date,a,b){
- const ix=D.T.map((t,i)=>t.slice(0,10)===date&&+t.slice(11,13)>=a&&+t.slice(11,13)<=b?i:-1).filter(i=>i>=0);
- const mx=s=>{let m=null;for(const i of ix)if(s[i]!=null)m=m==null?s[i]:Math.max(m,s[i]);return m};
- const pts=[];let we=0,wd=0;
- for(const x of D.mem){const v=mx(x.s);if(v!=null){pts.push([v,x.w,'e']);we+=x.w}}
- for(const x of D.det){const v=mx(x.s);if(v!=null){pts.push([v,x.w,'d']);wd+=x.w}}
- if(!pts.length){const v=mx(D.L.hourly.wind_speed_10m);return v==null?null:{med:v,lo:v,hi:v}}
- const W=pts.map(([v,w,k])=>[v,k==='e'?(wd?.5:1)*w/we:(we?.5:1)*w/wd]).sort((x,y)=>x[0]-y[0]);
- const q=p=>{let c=0;for(const [v,w] of W){c+=w;if(c>=p)return v}return W[W.length-1][0]};
+ const ix=hoursOf(D,date,a,b);
+ const pts=[];for(const sc of scenarios(D)){let m=null;for(const i of ix)if(sc.s[i]!=null)m=Math.max(m??0,sc.s[i]*sc.k);if(m!=null)pts.push([m,sc.w])}
+ if(!pts.length)return null;pts.sort((x,y)=>x[0]-y[0]);const tot=pts.reduce((s,x)=>s+x[1],0);
+ const q=p=>{let c=0;for(const [v,w] of pts){c+=w;if(c>=p*tot)return v}return pts[pts.length-1][0]};
  return {med:q(.5),lo:q(.15),hi:q(.85)};
 }
 
-/* Bảng theo ngày */
+/* Bảng theo ngày. Ba loại tàu: tàu khách (theo nguyên lý trên), tàu hàng (không hơn tàu khách),
+   cano ra Đảo Bé (luôn thấp hơn tàu khách vì tàu nhỏ, vùng biển hở) */
 function dayTable(D,V,O,now=Date.now()){
- const td=vnToday(now);
+ const td=vnToday(now),C=(O&&O.coef&&O.coef.b0!=null)?O.coef:COEF0;
  const dates=[...new Set(D.T.map(t=>t.slice(0,10)))].filter(d=>d>=td).slice(0,DAYS);
  return dates.map((date,k)=>{
-  let vs=V.map(v=>{const sl=SLOTS.map(s=>({n:s.n,...(windowProb(D,date,s.a,s.b,v,O,now)||{p:null,why:[]})}));
-   const ps=sl.map(x=>x.p).filter(x=>x!=null);const best=ps.length?Math.max(...ps):null;
-   const why=(sl.find(x=>x.p===Math.min(...ps))||{why:[]}).why;
-   return {v,p:best,why,sl}});
-  /* Tàu hàng và tàu ra Đảo Bé không thể chạy khi tàu khách đã nghỉ */
-  const ref=vs.find(x=>x.v.id==='vrsb');
-  if(ref)vs=vs.map(x=>{if(x===ref)return x;const sl=x.sl.map((s,j)=>({...s,p:s.p==null?null:Math.min(s.p,ref.sl[j].p??1)}));const ps=sl.map(y=>y.p).filter(y=>y!=null);return {...x,sl,p:ps.length?Math.max(...ps):null}});
+  const r=tripDay(D,date,O,now,C)||{pM:null,pA:null,pY:null,why:[]};
+  /* Đảo Bé: cano nhỏ – xét như gió mạnh hơn 1,5 m/s và sóng cao hơn 0,3 m, rồi không vượt 85% tàu khách */
+  const rb=tripDay(D,date,{...O,trips:null},now,{...C,b0:C.b0+C.wM*1.5+C.wA*1.5+C.hs*.3})||r;
+  const dbF=(own,base)=>base==null?null:Math.min(own??base,base*.85);
+  const mk=(v,pm,pa,py,why)=>({v,p:py,why,sl:[{n:'Sáng',p:pm},{n:'Chiều',p:pa}]});
+  /* Cano Đảo Bé chạy buổi sáng và về trong ngày: chỉ xét cả ngày chạy hay nghỉ */
+  const pdb=dbF(Math.min(rb.pM??1,rb.pY??1),Math.min(r.pM??r.pY,r.pY));
+  const vs=V.map(v=>v.id==='vrsi'?mk(v,pdb,pdb,pdb,r.why)
+   :v.id==='hc3'?mk(v,r.pM==null?null:r.pM*.97,r.pA==null?null:r.pA*.97,r.pY==null?null:r.pY*.97,r.why)
+   :mk(v,r.pM,r.pA,r.pY,r.why));
   const hi=D.T.map((t,i)=>t.slice(0,10)===date?i:-1).filter(i=>i>=0);
   const dhi=hi.filter(i=>{const h=+D.T[i].slice(11,13);return h>=DAY.a&&h<=DAY.b});
   const hs=dhi.flatMap(i=>Object.keys(D.waves).map(m=>D.waves[m][i])).filter(x=>x!=null);
   const dw=dayWind(D,date,DAY.a,DAY.b);
-  return {date,k,vs,hi,di:D.L.daily.time.indexOf(date),far:k>=7,
-   wind:dw&&dw.med,windLo:dw&&dw.lo,windHi:dw&&dw.hi,
-   hs:hs.length?[Math.min(...hs),Math.max(...hs)]:null};
+  return {date,k,vs,hi,di:D.L.daily.time.indexOf(date),far:k>=7,actualM:r.actualM,actualA:r.actualA,
+   wind:dw&&dw.med,windLo:dw&&dw.lo,windHi:dw&&dw.hi,hs:hs.length?[Math.min(...hs),Math.max(...hs)]:null};
  });
+}
+
+/* Biển cho du khách: thủy triều, nhiệt độ nước */
+function seaDay(S,date){
+ if(!S||!S.hourly)return null;const T=S.hourly.time,h=S.hourly.sea_level_height_msl,t=S.hourly.sea_surface_temperature;
+ const ix=T.map((x,i)=>x.slice(0,10)===date?i:-1).filter(i=>i>=0);if(!ix.length)return null;
+ const hi=[],lo=[];for(const i of ix){if(i<1||i>=T.length-1||h[i]==null||h[i-1]==null||h[i+1]==null)continue;if(h[i]>=h[i-1]&&h[i]>h[i+1])hi.push(+T[i].slice(11,13));if(h[i]<=h[i-1]&&h[i]<h[i+1])lo.push(+T[i].slice(11,13))}
+ const ts=ix.map(i=>t[i]).filter(x=>x!=null);const hv=ix.map(i=>h[i]).filter(x=>x!=null);
+ return {hi,lo,sst:ts.length?ts.reduce((a,b)=>a+b,0)/ts.length:null,range:hv.length?Math.max(...hv)-Math.min(...hv):null};
 }
 
 /* Chữ cho người dùng */
 const WINDWORD=l=>l==null?'':l<=3?'gió nhẹ':l<=4?'gió vừa':l===5?'gió khá mạnh':l===6?'gió mạnh':'gió rất mạnh';
 const STATUS=p=>p==null?{k:'n',t:'Chưa rõ'}:p>=.7?{k:'g',t:'CÓ TÀU'}:p>=.4?{k:'w',t:'CÓ THỂ NGHỈ'}:{k:'s',t:'TÀU NGHỈ'};
-/* Trạng thái của cả ngày dựa trên chuyến sáng và chuyến chiều */
+/* Trạng thái của cả ngày dựa trên chuyến sáng, chuyến chiều và khả năng có ít nhất một chuyến */
 function dayStatus(r){
- const a=STATUS(r.sl[0].p),b=STATUS(r.sl[1].p);
- if(a.k==='g'&&b.k==='g')return {k:'g',t:'CÓ TÀU',s:'có tàu'};
- if(a.k==='s'&&b.k==='s')return {k:'s',t:'TÀU NGHỈ',s:'nghỉ'};
- if(a.k==='g'&&b.k==='s')return {k:'w',t:'CHỈ CÓ TÀU SÁNG',s:'chỉ có chuyến sáng'};
- if(a.k==='s'&&b.k==='g')return {k:'w',t:'CHỈ CÓ TÀU CHIỀU',s:'chỉ có chuyến chiều'};
- if(a.k==='n'&&b.k!=='n')return dayStatus({sl:[r.sl[1],r.sl[1]]});
+ const a=r.sl[0].p,b=r.sl[1].p,y=r.p??Math.max(a??0,b??0);
+ if(a==null&&b==null)return {k:'n',t:'CHƯA RÕ',s:'chưa rõ'};
+ if((a??0)>=.7&&(b??0)>=.7)return {k:'g',t:'CÓ TÀU',s:'có tàu'};
+ if(y<.3)return {k:'s',t:'TÀU NGHỈ',s:'nghỉ'};
+ if((a??0)>=.6&&(b??1)<.4)return {k:'w',t:'CHỈ CÓ TÀU SÁNG',s:'chỉ có chuyến sáng'};
+ if((b??0)>=.6&&(a??1)<.4)return {k:'w',t:'CHỈ CÓ TÀU CHIỀU',s:'chỉ có chuyến chiều'};
+ if(y>=.7)return {k:'w',t:'CÓ TÀU, CÓ THỂ BỚT CHUYẾN',s:'có thể bớt chuyến'};
  return {k:'w',t:'CÓ THỂ NGHỈ',s:'có thể nghỉ'};
 }
 const dn=d=>{const x=new Date(d+'T12:00:00Z');return ['Chủ nhật','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'][x.getUTCDay()]+' '+x.getUTCDate()+'/'+(x.getUTCMonth()+1)};
@@ -171,7 +234,7 @@ function narrative(D,DT,O,src){
  return lines;
 }
 
-const api={narrative,dayStatus,dayWind,STATUS,WINDWORD,dn,OFF_BIGWAVE,P_MAX,LYSON,SAKY,MPTS,BF,bft,lvMs,DEF_V,SLOTS,DAY,DET,TZ,DAYS,tms,vnToday,phi,qtl,urls,windyFetch,build,windowProb,dayTable};
+const api={COEF0,SCALE,WIN,tripDay,seaDay,neOf,sig,narrative,dayStatus,dayWind,STATUS,WINDWORD,dn,OFF_BIGWAVE,P_MAX,LYSON,SAKY,MPTS,BF,bft,lvMs,DEF_V,SLOTS,DAY,DET,TZ,DAYS,tms,vnToday,phi,qtl,urls,windyFetch,build,dayTable};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 if(typeof globalThis!=='undefined')globalThis.LysonModel=api;
 })();
