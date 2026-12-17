@@ -96,9 +96,9 @@ a{color:inherit}
 
 <style>
 .days{display:grid;gap:8px}
-.day{display:grid;grid-template-columns:8.5em 9.5em minmax(0,1fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.day{display:grid;grid-template-columns:8.5em 12em minmax(0,1fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
 .day .d b{display:block}.day .d span{font-size:13px;color:var(--mut)}
-.day .x{font-size:15px;display:flex;flex-wrap:wrap;gap:4px 14px}.day .x span{display:inline-flex;align-items:center;gap:5px}.day .tag{display:inline-flex;align-items:center;gap:6px}
+.day .x{font-size:15px;display:flex;flex-wrap:wrap;gap:4px 14px}.day .x span{display:inline-flex;align-items:center;gap:5px}.day .tag{display:inline-flex;align-items:center;gap:6px;white-space:normal;line-height:1.2;border-radius:12px;padding:5px 10px}
 .day.far{opacity:.85}
 @media(max-width:560px){.day{grid-template-columns:1fr auto}.day .x{grid-column:1/-1}}
 </style>
