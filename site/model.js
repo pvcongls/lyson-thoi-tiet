@@ -120,12 +120,13 @@ function tripDay(D,date,O,now=Date.now(),C=COEF0){
   const m=wM??wA,a=wA??m,pr=Math.max(wN??m,wE??wN??m);
   /* mô hình đơn: cộng thêm sai số dự báo theo số ngày */
   const blur=z=>sc.det?z/Math.sqrt(1+Math.PI*Math.pow(.86*.3*lead,2)/8):z;
-  const hs=hsD??1;
+  /* không có số liệu sóng (ngày xa): ước theo gió */
+  const hs=hsD??(.4+.12*Math.max(m,a));
   const zDay=C.b0+C.wM*m+C.wA*a+C.wP*pr+C.hs*hs+C.ne*Math.max(neM,neA);
   /* Chuyến sáng: gió sáng là chính, gió chiều mạnh lên vẫn khiến cảng vụ dè dặt (tính một nửa) */
-  const zM=C.b0+C.wM*m+C.wA*Math.max(m,(m+a)/2)+C.wP*pr+C.hs*(hsM??hs)+C.ne*neM;
+  const zM=C.b0+C.wM*m+C.wA*Math.max(m,(m+a)/2)+C.wP*pr+C.hs*(hsM??(.4+.12*m))+C.ne*neM;
   /* Chuyến chiều: nếu sáng gió mạnh thì chiều phải dịu hẳn mới cho chạy lại */
-  const zA=C.b0+C.wM*Math.max(a,(m+a)/2)+C.wA*a+C.wP*Math.max(pr,m)+C.hs*(hsA??hs)+C.ne*neA;
+  const zA=C.b0+C.wM*Math.max(a,(m+a)/2)+C.wA*a+C.wP*Math.max(pr,m)+C.hs*(hsA??(.4+.12*a))+C.ne*neA;
   const qM=sig(blur(zM)),qA=sig(blur(zA)),qD=sig(blur(zDay));
   pM+=sc.w*qM;pA+=sc.w*qA;pY+=sc.w*Math.max(qD,qM,qA);W+=sc.w;ws.push([m,a,sc.w]);
  }
@@ -214,6 +215,8 @@ function dayStatus(r){
  if((a??0)>=.6&&(b??1)<.4)return {k:'w',t:'CHỈ CÓ TÀU SÁNG',s:'chỉ có chuyến sáng'};
  if((b??0)>=.6&&(a??1)<.4)return {k:'w',t:'CHỈ CÓ TÀU CHIỀU',s:'chỉ có chuyến chiều'};
  if(y>=.7)return {k:'w',t:'CÓ TÀU, CÓ THỂ BỚT CHUYẾN',s:'có thể bớt chuyến'};
+ if((b??0)<.3&&(a??0)>=.3&&(a??0)-(b??0)>=.15)return {k:'w',t:'CHIỀU NGHỈ, SÁNG CHƯA CHẮC',s:'chiều nghỉ, sáng chưa chắc'};
+ if((a??0)<.3&&(b??0)>=.3&&(b??0)-(a??0)>=.15)return {k:'w',t:'SÁNG NGHỈ, CHIỀU CHƯA CHẮC',s:'sáng nghỉ, chiều chưa chắc'};
  return {k:'w',t:'CÓ THỂ NGHỈ',s:'có thể nghỉ'};
 }
 const dn=d=>{const x=new Date(d+'T12:00:00Z');return ['Chủ nhật','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'][x.getUTCDay()]+' '+x.getUTCDate()+'/'+(x.getUTCMonth()+1)};
