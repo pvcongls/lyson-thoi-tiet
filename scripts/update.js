@@ -5,6 +5,7 @@
 const fs=require('fs'),path=require('path');
 const M=require('../site/model.js');
 const P=require('./parse.js');
+const LRN=require('./learn.js');
 const pdfParse=require('pdf-parse/lib/pdf-parse.js');
 
 const ROOT=path.join(__dirname,'..'),OUT=path.join(ROOT,'site','data'),ST=path.join(ROOT,'state');
@@ -84,23 +85,41 @@ async function reports(){
 async function main(){
  fs.mkdirSync(OUT,{recursive:true});fs.mkdirSync(ST,{recursive:true});
  const U=M.urls({omKey:ENV.OM_KEY||''});
- const [f,m,e,dm,w,off,rep]=await Promise.all([
+ const dTr=[addDays(today,-1),today,addDays(today,1),addDays(today,2)];
+ const [f,m,e,dm,sea,trips,w,off,rep]=await Promise.all([
   safe('Dự báo điểm',()=>get(U.forecast)),safe('Sóng biển',()=>get(U.marine)),safe('Tổ hợp gió',()=>get(U.ensemble)),safe('Các mô hình gió',()=>get(U.models)),
+  safe('Thủy triều, nhiệt độ nước',()=>get(U.sea)),safe('Lịch tàu cảng',()=>LRN.portTrips(dTr)),
   ENV.WINDY_KEY?safe('Windy API',()=>M.windyFetch(ENV.WINDY_KEY,(u,o)=>fetch(u,{...o,signal:AbortSignal.timeout(45000)}))):null,
   official(),safe('Sổ thực tế',reports)]);
  if(!f){const prev=readJ(path.join(OUT,'latest.json'),null);if(prev){prev.errors=errors;prev.stale=true;fs.writeFileSync(path.join(OUT,'latest.json'),JSON.stringify(prev));}throw new Error('Không lấy được dự báo điểm: '+errors.join('; '))}
 
- const D=M.build(f,m,e,w,dm),DT=M.dayTable(D,M.DEF_V,off.O,now);
+ // Lịch tàu thật và lịch sử xuất cảng
+ const TS=readJ(path.join(ST,'trips.json'),{start:'2025-12-02',code:'',days:{}});
+ if(trips){off.O.trips={};for(const d in trips){off.O.trips[d]=trips[d];
+   if(d<today||(d===today&&hourVN>=17)){LRN.setCode(TS,d,LRN.dayCode(trips[d].sk));TS.days[d]=trips[d]}}
+  for(const d of Object.keys(TS.days))if(d<addDays(today,-60))delete TS.days[d];
+  fs.writeFileSync(path.join(ST,'trips.json'),JSON.stringify(TS))}
+ // Tự học lại hệ số mỗi tuần (Chủ nhật, 3h sáng) hoặc khi chưa có
+ let coef=readJ(path.join(ST,'coef.json'),null);
+ if(!coef||(vnNow.getUTCDay()===0&&hourVN===3&&Date.parse(coef.at||0)<now-5*864e5)||ENV.FORCE_LEARN){
+  const c=await safe('Tự học nguyên lý',()=>LRN.relearn(TS,u=>get(u,{},'json',2)));
+  if(c){coef=c;fs.writeFileSync(path.join(ST,'coef.json'),JSON.stringify(c,null,1));log('Đã học lại:',JSON.stringify(c))}}
+ if(coef)off.O.coef=coef;
+ const D=M.build(f,m,e,w,dm,sea),DT=M.dayTable(D,M.DEF_V,off.O,now);
  const summary=DT.map(d=>({date:d.date,wind:d.wind,v:Object.fromEntries(d.vs.map(r=>[r.v.id,{p:r.p,why:r.why,slots:r.sl.map(s=>({n:s.n,p:s.p}))}]))}));
- const latest={generatedAt:new Date(now).toISOString(),raw:{f,m,e,w,dm},official:off,summary,errors};
+ const C=LRN.codes(TS);const port=Object.fromEntries(Object.keys(C).sort().slice(-30).map(d=>[d,C[d]]));
+ const latest={generatedAt:new Date(now).toISOString(),raw:{f,m,e,w,dm,sea},official:off,summary,errors,
+  trips:trips?{at:new Date(now).toISOString(),byDate:trips}:null,port,coef:coef||null,
+  telegram:ENV.TELEGRAM_URL||null};
  fs.writeFileSync(path.join(OUT,'latest.json'),JSON.stringify(latest));
 
  // Lịch sử để kiểm chứng và hiệu chỉnh: lưu dự báo cho từng ngày ở các mốc 5h sáng cùng ngày và 17h hôm trước
  const H=readJ(path.join(ST,'history.json'),{});
  const tag=hourVN>=4&&hourVN<7?'d0_morning':hourVN>=16&&hourVN<19?'dm1_evening':null;
- if(tag)summary.slice(0,2).forEach((s,k)=>{if((tag==='d0_morning'&&k===0)||(tag==='dm1_evening'&&k===1)){const h=H[s.date]||(H[s.date]={});h[tag]=Object.fromEntries(Object.entries(s.v).map(([id,x])=>[id,x.p]))}});
+ if(tag)summary.slice(0,2).forEach((s,k)=>{if((tag==='d0_morning'&&k===0)||(tag==='dm1_evening'&&k===1)){const h=H[s.date]||(H[s.date]={});h[tag]=Object.fromEntries(Object.entries(s.v).map(([id,x])=>[id,x.p]));h[tag+'_sl']=s.v.vrsb.slots.map(x=>x.p)}});
  const tdy=H[today]||(H[today]={});tdy.official=off.O.byDate[today]||null;if(off.O.byDate[today]?.stop)tdy.newsStop=true;
  if(rep&&rep.byDate)for(const d in rep.byDate){const h=H[d]||(H[d]={});h.actual=rep.byDate[d]}
+ for(const d in port){if(d<addDays(today,-21))continue;const h=H[d]||(H[d]={});h.port=port[d]}
  if(rep)fs.writeFileSync(path.join(OUT,'reports.json'),JSON.stringify(rep.recent));
  for(const d of Object.keys(H))if(d<addDays(today,-400))delete H[d];
  fs.writeFileSync(path.join(ST,'history.json'),JSON.stringify(H,null,1));
@@ -114,10 +133,12 @@ async function main(){
 async function notify(summary,off,narr=[]){
  const tok=ENV.TELEGRAM_TOKEN,chat=ENV.TELEGRAM_CHAT_ID;
  const S=readJ(path.join(ST,'state.json'),{});
- const dst=s=>M.dayStatus({sl:s.v.vrsb.slots}).k;
+ const dst=s=>M.dayStatus({p:s.v.vrsb.p,sl:s.v.vrsb.slots}).k;
   const cur={d0:summary[0]&&summary[0].date+':'+dst(summary[0]),d1:summary[1]&&summary[1].date+':'+dst(summary[1]),news:!!off.src.news?.stop};
   const msgs=[];
- if(S.d0&&(S.d0!==cur.d0||S.d1!==cur.d1))msgs.push('Thay đổi tình hình tàu Sa Kỳ – Lý Sơn');
+ const wd=x=>x&&x.split(':')[1];const nm={g:'CÓ TÀU',w:'CÓ THỂ NGHỈ / BỚT CHUYẾN',s:'TÀU NGHỈ'};
+ if(S.d0&&S.d0.split(':')[0]===cur.d0.split(':')[0]&&wd(S.d0)!==wd(cur.d0))msgs.push('Hôm nay chuyển sang: '+nm[wd(cur.d0)]);
+ if(S.d1&&S.d1.split(':')[0]===cur.d1.split(':')[0]&&wd(S.d1)!==wd(cur.d1))msgs.push('Ngày mai chuyển sang: '+nm[wd(cur.d1)]);
  if(S.news!==undefined&&S.news!==cur.news)msgs.push(cur.news?'Có tin tạm dừng tuyến: '+off.src.news.lastStop.title:'Có tin tuyến hoạt động trở lại');
  const brief=(hourVN===5||hourVN===17)&&S.brief!==today+hourVN;
  if(brief){msgs.push('Thời tiết biển Lý Sơn – bản tin '+(hourVN===5?'sáng':'chiều'));S.brief=today+hourVN}
