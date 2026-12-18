@@ -3,36 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thời tiết biển Lý Sơn</title>
-<meta name="claude:search" content="Trang xem nhanh hôm nay và 14 ngày tới có tàu Sa Kỳ – Lý Sơn hay không, gió mạnh cỡ nào, có mưa không. Có lời khuyên cho nhà nông, người chở hàng, du khách và chỗ để ghi lại thực tế tàu chạy, gió, mưa mỗi ngày.">
+<title>Thời tiết biển Lý Sơn – Có tàu Sa Kỳ – Lý Sơn không?</title>
+<meta name="claude:search" content="Trang xem nhanh hôm nay và 14 ngày tới có tàu Sa Kỳ – Lý Sơn hay không, gió, sóng, mưa, lịch tàu, thủy triều, lời khuyên cho du khách, người chở hàng, nhà nông. Đặc sản DORI Lý Sơn thực hiện.">
 <meta name="description" content="Hôm nay, ngày mai có tàu Sa Kỳ – Lý Sơn không? Gió, sóng, mưa, lịch tàu, thủy triều 14 ngày tới. Đặc sản DORI Lý Sơn thực hiện và tài trợ.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Thời tiết biển Lý Sơn – Có tàu Sa Kỳ – Lý Sơn không?">
-<meta property="og:description" content="Gió, sóng, mưa, lịch tàu, thủy triều 14 ngày tới. Cập nhật tự động. Đặc sản DORI Lý Sơn thực hiện và tài trợ.">
+<meta property="og:description" content="Gió, sóng, mưa, lịch tàu, thủy triều 14 ngày tới. Cập nhật mỗi 30 phút. Đặc sản DORI Lý Sơn thực hiện và tài trợ.">
 <meta property="og:image" content="https://pvcongls.github.io/lyson-thoi-tiet/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://pvcongls.github.io/lyson-thoi-tiet/">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d4a63">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#eef4f6,#0b1419);--card:light-dark(#fff,#142229);--ink:light-dark(#0c1d26,#e8f0f3);--mut:light-dark(#4b606b,#a3b6bf);--sea:#0d4a63;--sea2:light-dark(#d7e8ee,#1b3a48);--go:#11795f;--warn:#c27c00;--stop:#cc3520;--line:light-dark(#d5e0e5,#263a44)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:light-dark(#eef4f6,#0b1419);--card:light-dark(#fff,#142229);--ink:light-dark(#0c1d26,#e8f0f3);--mut:light-dark(#4b606b,#a3b6bf);--sea:#0d4a63;--sea2:light-dark(#d7e8ee,#1b3a48);--go:#11795f;--warn:#b86f00;--stop:#cc3520;--line:light-dark(#d5e0e5,#263a44);--dori:#b3261e}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.15;margin:0}h2{font-size:clamp(22px,4vw,28px);margin-bottom:12px}
-.wrap{max-width:1000px;margin:0 auto;padding:0 14px}section{padding:26px 0}
+h1,h2,h3{line-height:1.15;margin:0}h2{font-size:clamp(22px,4vw,28px);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 14px}section{padding:24px 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-.mut{color:var(--mut)}.small{font-size:14px;color:var(--mut)}
+.small{font-size:14px;color:var(--mut)}
 button,select,input,textarea{font:inherit}button{min-height:48px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:600}
-button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
-.tag{display:inline-block;padding:3px 12px;border-radius:999px;font-weight:800;color:#fff;font-size:15px;white-space:nowrap}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-weight:800;color:#fff;font-size:15px}
 .g{background:var(--go)}.w{background:var(--warn)}.s{background:var(--stop)}.n{background:#7d8b92}
 .tg{color:var(--go)}.tw{color:var(--warn)}.ts{color:var(--stop)}
 a{color:inherit}
 .ic{width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .ic.b{width:1.6em;height:1.6em}.ic.xl{width:2.2em;height:2.2em}
 .iw{display:inline-flex;align-items:center;gap:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border-radius:12px;text-decoration:none;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.btn.pri{background:var(--dori);border-color:var(--dori);color:#fff}
+.btn.go{background:var(--go);border-color:var(--go);color:#fff}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -57,149 +60,220 @@ a{color:inherit}
  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol>
  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+ <symbol id="i-reload" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></symbol>
+ <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+ <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 1 0 4v2h18v-2a2 2 0 0 1 0-4 2 2 0 0 1 0-4V6H3z"/><path d="M14 6v12" stroke-dasharray="2 2"/></symbol>
+ <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></symbol>
+ <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+ <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+ <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+ <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></symbol>
+ <symbol id="i-sunrise" viewBox="0 0 24 24"><path d="M3 18h18M6 14a6 6 0 0 1 12 0"/><path d="M12 3v5M9 6l3-3 3 3"/></symbol>
+ <symbol id="i-sunset" viewBox="0 0 24 24"><path d="M3 18h18M6 14a6 6 0 0 1 12 0"/><path d="M12 3v5M9 5l3 3 3-3"/></symbol>
+ <symbol id="i-w1" viewBox="0 0 24 24"><path d="M3 10h9a2.5 2.5 0 1 0-2.5-2.5"/><path d="M3 14h6"/></symbol>
+ <symbol id="i-w2" viewBox="0 0 24 24"><path d="M3 9h10a3 3 0 1 0-3-3"/><path d="M3 13h13a3 3 0 1 1-3 3"/></symbol>
+ <symbol id="i-storm" viewBox="0 0 24 24"><path d="M7 14a4 4 0 1 1 .9-7.9A5.5 5.5 0 0 1 18.5 8 3 3 0 0 1 18 14z"/><path d="M12 14l-2 4h3l-2 4"/></symbol>
+ <symbol id="i-calm" viewBox="0 0 24 24"><path d="M3 12h18M3 16h18" /></symbol>
+ <symbol id="i-wave1" viewBox="0 0 24 24"><path d="M2 12c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"/><path d="M2 17h20"/></symbol>
+ <symbol id="i-drizzle" viewBox="0 0 24 24"><path d="M7 15a4 4 0 1 1 .9-7.9A5.5 5.5 0 0 1 18.5 9 3 3 0 0 1 18 15z"/><path d="M9 18v1M13 18v1M17 18v1"/></symbol>
+ <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+ <symbol id="i-news" viewBox="0 0 24 24"><rect x="3" y="5" width="15" height="15" rx="2"/><path d="M18 9h3v9a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 16h4"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></symbol>
+ <symbol id="i-basket" viewBox="0 0 24 24"><path d="M3 10h18l-2 10H5z"/><path d="M8 10l4-6 4 6M9 14v3M15 14v3"/></symbol>
+ <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+ <symbol id="i-swim" viewBox="0 0 24 24"><circle cx="17" cy="6" r="2"/><path d="M4 13l5-3 4 2 3-2"/><path d="M2 18c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/></symbol>
+ <symbol id="i-sup" viewBox="0 0 24 24"><path d="M3 18h18"/><path d="M5 18l3-1h8l3 1"/><circle cx="12" cy="6" r="2"/><path d="M12 8v6M9 11h6M17 4l-3 14"/></symbol>
+ <symbol id="i-mask" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="8" rx="4"/><path d="M12 9v4M19 7V4"/></symbol>
+ <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></symbol>
+ <symbol id="i-spray" viewBox="0 0 24 24"><rect x="6" y="9" width="8" height="12" rx="2"/><path d="M8 9V6h4v3M14 6h2M18 4l2-1M18 6h3M18 8l2 1"/></symbol>
+ <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></symbol>
 </svg>
 
 <style>
-.top{background:var(--sea);color:#fff;padding:18px 0 22px}
-.top .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.top{background:linear-gradient(180deg,#0b3f56 0%,#0d4a63 55%,#145e7a 100%);color:#fff;padding:18px 0 0;position:relative;overflow:hidden}
+.top .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;position:relative}
 .top h1{font-size:clamp(28px,6vw,44px);font-weight:800}
+.top .by{font-size:14px;opacity:.92;margin-top:4px}.top .by a{color:#fff;font-weight:700}
 .top .upd{opacity:.85;font-size:15px}
-.top .by{font-size:14px;opacity:.9;margin-top:4px}.top .by a{color:#fff;font-weight:700}
 .top .acts{display:flex;gap:8px;flex-wrap:wrap}
-.top button{background:#fff;color:var(--sea);border:0}
+.top .acts button{background:#fff;color:var(--sea);border:0}
+.top .acts button.hot{background:#ffd166;color:#0c1d26}
+.art{display:block;width:100%;height:86px;margin-top:6px}
 #alert{margin-top:14px;display:none;background:#fff;color:#7a1d10;border-left:8px solid var(--stop);border-radius:12px;padding:12px 14px;font-weight:700}
-.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:16px}
-.big{background:#fff;color:#0c1d26;border-radius:18px;padding:16px}
+.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:16px;position:relative}
+.big{background:#fff;color:#0c1d26;border-radius:18px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 .big .when{font-size:16px;color:#4b606b;font-weight:600}
-.big .st{font-size:clamp(34px,8vw,48px);font-weight:800;line-height:1.05;margin:6px 0 2px}
+.big .st{font-size:clamp(30px,7vw,44px);font-weight:800;line-height:1.05;margin:6px 0 2px;display:flex;align-items:center;gap:10px}
 .big .pc{font-size:15px;color:#4b606b}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
 .fact{background:#eef4f6;border-radius:12px;padding:8px;text-align:center}
-.fact b{display:block;font-size:22px}.fact span{font-size:13px;color:#4b606b}
-.slots{display:grid;gap:6px;grid-template-columns:1fr 1fr}.slot{border-radius:12px;padding:8px 10px;color:#fff;font-size:15px;line-height:1.3}.slot b{display:block;font-size:17px}
-.big .st{display:flex;align-items:center;gap:10px}
 .fact .ic{display:block;margin:0 auto 2px;color:#0d4a63}
+.fact b{display:block;font-size:20px;line-height:1.2}.fact span{font-size:13px;color:#4b606b}
+.slots{display:grid;gap:6px;grid-template-columns:1fr 1fr}.slot{border-radius:12px;padding:8px 10px;color:#fff;font-size:15px;line-height:1.3}.slot b{display:flex;align-items:center;gap:6px;font-size:17px}
 .others{margin-top:10px;font-size:15px;border-top:1px solid #d5e0e5;padding-top:8px;display:grid;gap:4px}.others div{display:flex;align-items:center;gap:8px}
-#say{margin-top:14px;font-size:17px;max-width:70ch}#say p{margin:4px 0}
+#say{margin-top:14px;font-size:17px;max-width:70ch;position:relative}#say p{margin:4px 0}
+.cta{position:relative;margin:14px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:10px 14px}
+.cta b{font-size:16px}.cta a{color:#fff}
+.cta .btn{background:#fff;color:var(--dori);border:0;min-height:44px}
 </style>
 <header class="top">
 <div class="wrap">
  <div class="row">
   <div><h1>Thời tiết biển Lý Sơn</h1><div class="by">Thực hiện và tài trợ bởi <a href="https://dori.com.vn" target="_blank" rel="noopener">Đặc sản DORI Lý Sơn</a> · Thông tin để tham khảo, giúp bà con và du khách lên kế hoạch trước</div><div class="upd" id="upd">Đang tải…</div></div>
-  <div class="acts"><button id="share" class="iw"><svg class="ic"><use href="#i-share"/></svg>Chia sẻ</button><button id="reload">Tải lại</button></div>
+  <div class="acts"><button id="share" class="iw hot"><svg class="ic"><use href="#i-share"/></svg>Chia sẻ</button><button id="reload" class="iw"><svg class="ic"><use href="#i-reload"/></svg>Tải lại</button></div>
  </div>
- <div id="alert"></div>
+ <div id="alert" role="alert"></div>
  <div class="two" id="hero"></div>
  <div id="say"></div>
+ <div class="cta" id="cta"></div>
 </div>
+<svg class="art" viewBox="0 0 1200 86" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+ <path d="M430 70 C470 66 490 52 520 50 C548 48 560 60 590 60 C640 60 690 56 740 50 C770 46 790 30 815 26 L830 25 C840 31 855 32 868 30 L880 26 C900 30 920 46 950 56 C980 64 1010 68 1040 72 Z" fill="rgba(255,255,255,.18)"/>
+ <path d="M893 28 v-12 M889 16 h8 l-1 -5 h-6 z" stroke="rgba(255,255,255,.55)" stroke-width="2" fill="none"/>
+ <path d="M1085 74 C1095 66 1110 62 1125 64 C1138 66 1146 70 1152 74 Z" fill="rgba(255,255,255,.16)"/>
+ <path d="M210 70 h46 l-7 7 h-34 z M224 70 v-8 h16 l4 8" fill="rgba(255,255,255,.4)"/>
+ <path d="M0 74 C60 68 120 80 180 74 S300 68 360 74 S480 80 540 74 S660 68 720 74 S840 80 900 74 S1020 68 1080 74 S1160 80 1200 74 V86 H0 Z" fill="rgba(255,255,255,.14)"/>
+ <path d="M0 80 C70 76 130 86 200 80 S330 76 400 80 S530 86 600 80 S730 76 800 80 S930 86 1000 80 S1130 76 1200 80 V86 H0 Z" fill="var(--bg)"/>
+</svg>
 </header>
 
 <style>
-.days{display:grid;gap:8px}
-.day{display:grid;grid-template-columns:8.5em 12em minmax(0,1fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
-.day .d b{display:block}.day .d span{font-size:13px;color:var(--mut)}
-.day .x{font-size:15px;display:flex;flex-wrap:wrap;gap:4px 14px}.day .x span{display:inline-flex;align-items:center;gap:5px}.day .tag{display:inline-flex;align-items:center;gap:6px;white-space:normal;line-height:1.2;border-radius:12px;padding:5px 10px}
-.day.far{opacity:.85}
-@media(max-width:560px){.day{grid-template-columns:1fr auto}.day .x{grid-column:1/-1}}
+.tbl{overflow-x:auto;border-radius:16px;border:1px solid var(--line);background:var(--card)}
+.tbl table{border-collapse:separate;border-spacing:0;width:100%;min-width:760px;font-size:15px}
+.tbl th{position:sticky;top:0;background:var(--sea2);font-size:13px;font-weight:700;color:var(--ink);text-align:left;padding:10px 8px;white-space:nowrap}
+.tbl th .ic{margin-right:4px}
+.tbl td{padding:10px 8px;border-top:1px solid var(--line);vertical-align:middle}
+.tbl td:first-child,.tbl th:first-child{position:sticky;left:0;background:var(--card);z-index:1;min-width:6.6em}
+.tbl th:first-child{background:var(--sea2)}
+.tbl td b.d{display:block;font-size:16px}.tbl td .sub{display:block;font-size:12.5px;color:var(--mut);line-height:1.25}
+.tbl tr.far td{background:light-dark(#fafcfd,#111d23)}.tbl tr.far td:first-child{background:light-dark(#fafcfd,#111d23)}
+.tbl .tag{font-size:14px;padding:4px 10px;white-space:nowrap}
+.cell{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.note{font-size:14px;color:var(--mut);margin:8px 2px 0}
 </style>
-<section><div class="wrap">
- <h2>14 ngày tới</h2>
- <div class="days" id="days"></div>
- <p class="small">Từ ngày thứ 8 trở đi chỉ để tham khảo, sẽ còn thay đổi.</p>
+<section id="ngay"><div class="wrap">
+ <h2><svg class="ic b"><use href="#i-cal"/></svg>14 ngày tới</h2>
+ <div class="tbl"><table id="days"></table></div>
+ <p class="note">Số phần trăm là khả năng có tàu khách chạy trong ngày. Càng gần ngày đi, dự báo càng chính xác. Từ ngày thứ 8 trở đi chỉ để tham khảo.</p>
 </div></section>
 
 <style>
 .sched{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .trip{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
-.trip:first-of-type{border-top:0}.trip .t{font-size:20px;font-weight:800}.trip .sh{font-size:15px}.trip .sh span{display:block;font-size:13px;color:var(--mut)}
-.phones{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.phones a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;border-radius:12px;background:var(--go);color:#fff;text-decoration:none;font-weight:700}
-.phones a.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
-.warnbox{border-left:6px solid var(--warn);padding:8px 12px;background:var(--sea2);border-radius:10px;margin-top:10px;font-size:15px}
+.trip:first-of-type{border-top:0}.trip .t{font-size:20px;font-weight:800}.trip .sh{font-size:15px}
+.book{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:12px}
+.book .card{display:grid;gap:10px;align-content:start}
+.book .card.dori{border:2px solid var(--dori)}
+.row-b{display:flex;flex-wrap:wrap;gap:8px}
 </style>
 <section id="lich"><div class="wrap">
- <h2 class="iw"><svg class="ic b"><use href="#i-clock"/></svg>Lịch tàu và đặt vé</h2>
+ <h2><svg class="ic b"><use href="#i-ticket"/></svg>Lịch tàu và đặt vé</h2>
  <div class="sched" id="sched"></div>
- <div class="card" style="margin-top:12px">
-  <b>Đặt vé chính thức: Ban Quản lý cảng tỉnh Quảng Ngãi</b>
-  <div class="phones">
-   <a href="tel:1900571586"><svg class="ic"><use href="#i-phone"/></svg>1900 571 586</a>
-   <a href="tel:0941626431"><svg class="ic"><use href="#i-phone"/></svg>Cảng Sa Kỳ 0941 626 431</a>
-   <a href="tel:0946984279"><svg class="ic"><use href="#i-phone"/></svg>Cảng Lý Sơn 0946 984 279</a>
-   <a href="tel:0944334437" class="alt"><svg class="ic"><use href="#i-phone"/></svg>Tuyến Đảo Bé 0944 334 437</a>
-   <a href="https://cangsaky.com.vn/" target="_blank" rel="noopener" class="alt">Mua vé trên cangsaky.com.vn</a>
+ <div class="book">
+  <div class="card dori">
+   <b style="font-size:18px" class="iw"><svg class="ic b" style="color:var(--dori)"><use href="#i-ticket"/></svg>Đặt vé tàu: DORI Travel</b>
+   <div class="row-b">
+    <a class="btn pri" href="tel:0766722788"><svg class="ic"><use href="#i-phone"/></svg>0766 722 788</a>
+    <a class="btn" href="https://zalo.me/0766722788" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg>Nhắn Zalo</a>
+    <a class="btn" href="mailto:tour@dori.com.vn"><svg class="ic"><use href="#i-mail"/></svg>tour@dori.com.vn</a>
+   </div>
   </div>
-  <div class="warnbox">Ban Quản lý cảng là đơn vị duy nhất bán vé tuyến Sa Kỳ – Lý Sơn. Cẩn thận các trang mạng giả mạo bán vé.</div>
-  <p class="small" style="margin-bottom:0">Lịch tàu lấy từ trang của Ban Quản lý cảng, cập nhật 30 phút một lần. Giờ tàu có thể thay đổi theo thời tiết.</p>
+  <div class="card">
+   <b class="iw"><svg class="ic b"><use href="#i-phone"/></svg>Hỏi giờ tàu, tình hình cảng</b>
+   <div class="row-b">
+    <a class="btn" href="tel:1900571586"><svg class="ic"><use href="#i-phone"/></svg>Ban Quản lý cảng 1900 571 586</a>
+    <a class="btn" href="tel:0944334437"><svg class="ic"><use href="#i-island"/></svg>Tuyến Đảo Bé 0944 334 437</a>
+   </div>
+  </div>
  </div>
 </div></section>
 
 <style>
-.bars{display:flex;align-items:flex-end;gap:3px;height:190px;padding-top:22px;overflow-x:auto;position:relative}
-.bar{flex:1 0 18px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}
+.bars{display:flex;align-items:flex-end;gap:3px;height:200px;padding-top:24px;overflow-x:auto}
+.bar{flex:1 0 20px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
 .bar i{display:block;width:100%;border-radius:5px 5px 0 0}
-.bar em{font-style:normal;font-size:12px;font-weight:700;margin-bottom:2px}
-.bar small{font-size:11px;color:var(--mut);height:16px}
+.bar em{font-style:normal;font-size:13px;font-weight:800;margin-bottom:2px}
+.bar small{font-size:11px;color:var(--mut);height:16px;white-space:nowrap}
+.bar.day0 small{color:var(--ink);font-weight:700}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:8px}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
 </style>
 <section><div class="wrap">
- <h2>Gió 3 ngày tới</h2>
+ <h2><svg class="ic b"><use href="#i-wind"/></svg>Gió 3 ngày tới</h2>
  <div class="card">
   <div class="bars" id="bars"></div>
-  <div class="legend"><span><i class="g"></i>Gió nhẹ, vừa</span><span><i class="w"></i>Cấp 5, khá mạnh</span><span><i class="s"></i>Từ cấp 6: tàu nghỉ</span><span>Chuyến sáng (8h) xét gió 6h–9h, chuyến chiều (15h) xét gió 13h–16h, cùng gió đêm trước, sóng và hướng gió</span><span>Số trên cột là cấp gió</span></div>
+  <div class="legend"><span><i class="g"></i>Cấp 4 trở xuống: êm</span><span><i class="w"></i>Cấp 5: khá mạnh</span><span><i class="s"></i>Từ cấp 6: tàu nghỉ</span></div>
  </div>
 </div></section>
 
 <style>
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .tabs button[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
-.tip{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.tip{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--line)}
 .tip:first-child{border-top:0}
-.tip .t{display:flex;flex-wrap:wrap;gap:6px 14px}
+.tip .t{display:flex;flex-wrap:wrap;gap:8px 16px}
+.tip .t span{display:inline-flex;align-items:center;gap:6px}
+@media(max-width:560px){.tip{grid-template-columns:1fr}}
 </style>
 <section><div class="wrap">
- <h2>Lời khuyên</h2>
+ <h2><svg class="ic b"><use href="#i-bulb"/></svg>Lời khuyên</h2>
  <div class="tabs" id="tabs"><button data-t="khach" aria-pressed="true" class="iw"><svg class="ic"><use href="#i-pin"/></svg>Du khách</button><button data-t="hang" aria-pressed="false" class="iw"><svg class="ic"><use href="#i-truck"/></svg>Chở hàng</button><button data-t="nong" aria-pressed="false" class="iw"><svg class="ic"><use href="#i-leaf"/></svg>Nhà nông</button></div>
  <div class="card" id="tipbox"></div>
 </div></section>
 
 <style>
 .ask{display:grid;gap:14px}
-.q b{display:block;margin-bottom:6px}
+.q>b{display:flex;align-items:center;gap:8px;margin-bottom:6px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{display:inline-flex;align-items:center;gap:6px}
 .opts button[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
 .two2{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
 input{min-height:48px}
 textarea,select,input{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card);color:var(--ink);font-size:16px}
-#send,.sendbtn{background:var(--go);color:#fff;border:0;font-size:18px;min-height:54px}
-#sent{font-weight:700}
+.sendbtn{background:var(--go);color:#fff;border:0;font-size:18px;min-height:54px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.ok{font-weight:700}
 </style>
-<section id="ghi"><div class="wrap">
- <h2>Ghi lại thực tế</h2>
+<section id="nhantin"><div class="wrap">
+ <h2><svg class="ic b"><use href="#i-bell"/></svg>Nhận tin báo trước khi tàu nghỉ</h2>
  <div class="card ask">
-  <div class="q"><b>Ngày</b><select id="rDay"></select></div>
-  <div class="q"><b>Tàu khách Sa Kỳ – Lý Sơn</b><div class="opts" data-k="tau"><button>Chạy cả ngày</button><button>Chỉ chạy buổi sáng</button><button>Chỉ chạy buổi chiều</button><button>Nghỉ cả ngày</button></div></div>
-  <div class="q"><b>Gió</b><div class="opts" data-k="gio"><button>Nhẹ</button><button>Vừa</button><button>Mạnh</button><button>Rất mạnh</button></div></div>
-  <div class="q"><b>Sóng biển</b><div class="opts" data-k="song"><button>Êm</button><button>Vừa</button><button>Lớn</button><button>Rất lớn</button></div></div>
-  <div class="q"><b>Mưa</b><div class="opts" data-k="mua"><button>Không mưa</button><button>Mưa ít</button><button>Mưa nhiều</button></div></div>
-  <div class="q"><b>Bạn đang ở đâu</b><div class="opts" data-k="noi"><button>Cảng Sa Kỳ</button><button>Cảng Lý Sơn</button><button>Đảo Bé</button><button>Trên tàu</button><button>Nơi khác</button></div></div>
-  <div class="q"><b>Ghi chú (nếu có, sẽ hiện cho mọi người xem)</b><textarea id="rNote" rows="2" placeholder="Ví dụ: chuyến 13h nghỉ, sóng lớn ở cảng Lý Sơn"></textarea></div>
-  <div class="q two2"><div><b>Họ tên (không bắt buộc)</b><input id="rName" autocomplete="name"></div><div><b>Số điện thoại (không bắt buộc)</b><input id="rPhone" type="tel" inputmode="tel" autocomplete="tel"></div></div>
+  <p style="margin:0">Để lại số điện thoại, chúng tôi sẽ nhắn báo cho bạn khi dự báo chuyển sang tàu nghỉ, để bạn kịp đổi kế hoạch.</p>
+  <div class="q two2"><div><b><svg class="ic"><use href="#i-user"/></svg>Họ tên</b><input id="sName" autocomplete="name"></div><div><b><svg class="ic"><use href="#i-phone"/></svg>Số điện thoại (Zalo)</b><input id="sPhone" type="tel" inputmode="tel" autocomplete="tel"></div></div>
+  <div class="q"><b><svg class="ic"><use href="#i-chat"/></svg>Nhận tin qua</b><div class="opts" data-k="kenh" data-f="s"><button><svg class="ic"><use href="#i-chat"/></svg>Zalo</button><button><svg class="ic"><use href="#i-phone"/></svg>Tin nhắn điện thoại</button><button><svg class="ic"><use href="#i-mail"/></svg>Email</button></div></div>
+  <div class="q" id="sMailBox" hidden><b><svg class="ic"><use href="#i-mail"/></svg>Email</b><input id="sMail" type="email" autocomplete="email"></div>
+  <div class="q"><b><svg class="ic"><use href="#i-pin"/></svg>Bạn cần tin cho việc gì</b><div class="opts multi" data-k="can" data-f="s"><button><svg class="ic"><use href="#i-boat"/></svg>Đi tàu khách</button><button><svg class="ic"><use href="#i-truck"/></svg>Chở hàng</button><button><svg class="ic"><use href="#i-sun"/></svg>Du lịch</button><button><svg class="ic"><use href="#i-leaf"/></svg>Làm nông</button></div></div>
+  <p class="small" style="margin:0">Số điện thoại và email chỉ DORI dùng để báo tin thời tiết, không công khai.</p>
+  <button id="sSend" class="sendbtn"><svg class="ic"><use href="#i-bell"/></svg>Đăng ký nhận tin</button>
+  <div id="sSent" class="ok" role="status"></div>
+  <div id="tgBox"></div>
+ </div>
+</div></section>
+
+<section id="ghi"><div class="wrap">
+ <h2><svg class="ic b"><use href="#i-pen"/></svg>Ghi lại thực tế</h2>
+ <div class="card ask">
+  <p style="margin:0">Bạn đang ở cảng, trên tàu hay trên đảo? Ghi lại vài chạm để mọi người cùng biết.</p>
+  <div class="q"><b><svg class="ic"><use href="#i-cal"/></svg>Ngày</b><select id="rDay"></select></div>
+  <div class="q"><b><svg class="ic"><use href="#i-boat"/></svg>Tàu khách Sa Kỳ – Lý Sơn</b><div class="opts" data-k="tau" data-f="r"><button><svg class="ic tg"><use href="#i-ok"/></svg>Chạy cả ngày</button><button><svg class="ic tw"><use href="#i-sunrise"/></svg>Chỉ chạy buổi sáng</button><button><svg class="ic tw"><use href="#i-sunset"/></svg>Chỉ chạy buổi chiều</button><button><svg class="ic ts"><use href="#i-no"/></svg>Nghỉ cả ngày</button></div></div>
+  <div class="q"><b><svg class="ic"><use href="#i-wind"/></svg>Gió</b><div class="opts" data-k="gio" data-f="r"><button><svg class="ic"><use href="#i-w1"/></svg>Nhẹ</button><button><svg class="ic"><use href="#i-w2"/></svg>Vừa</button><button><svg class="ic"><use href="#i-wind"/></svg>Mạnh</button><button><svg class="ic ts"><use href="#i-storm"/></svg>Rất mạnh</button></div></div>
+  <div class="q"><b><svg class="ic"><use href="#i-wave"/></svg>Sóng biển</b><div class="opts" data-k="song" data-f="r"><button><svg class="ic"><use href="#i-calm"/></svg>Êm</button><button><svg class="ic"><use href="#i-wave1"/></svg>Vừa</button><button><svg class="ic"><use href="#i-wave"/></svg>Lớn</button><button><svg class="ic ts"><use href="#i-wave"/></svg>Rất lớn</button></div></div>
+  <div class="q"><b><svg class="ic"><use href="#i-rain"/></svg>Mưa</b><div class="opts" data-k="mua" data-f="r"><button><svg class="ic"><use href="#i-sun"/></svg>Không mưa</button><button><svg class="ic"><use href="#i-drizzle"/></svg>Mưa ít</button><button><svg class="ic"><use href="#i-rain"/></svg>Mưa nhiều</button></div></div>
+  <div class="q"><b><svg class="ic"><use href="#i-pin"/></svg>Bạn đang ở đâu</b><div class="opts" data-k="noi" data-f="r"><button><svg class="ic"><use href="#i-pin"/></svg>Cảng Sa Kỳ</button><button><svg class="ic"><use href="#i-pin"/></svg>Cảng Lý Sơn</button><button><svg class="ic"><use href="#i-island"/></svg>Đảo Bé</button><button><svg class="ic"><use href="#i-boat"/></svg>Trên tàu</button><button><svg class="ic"><use href="#i-map"/></svg>Nơi khác</button></div></div>
+  <div class="q"><b><svg class="ic"><use href="#i-pen"/></svg>Ghi chú (nếu có, sẽ hiện cho mọi người xem)</b><textarea id="rNote" rows="2" placeholder="Ví dụ: chuyến 15h nghỉ, sóng lớn ở cảng Lý Sơn"></textarea></div>
+  <div class="q two2"><div><b><svg class="ic"><use href="#i-user"/></svg>Họ tên (không bắt buộc)</b><input id="rName" autocomplete="name"></div><div><b><svg class="ic"><use href="#i-phone"/></svg>Số điện thoại (không bắt buộc)</b><input id="rPhone" type="tel" inputmode="tel" autocomplete="tel"></div></div>
   <p class="small" style="margin:0">Họ tên và số điện thoại chỉ DORI xem, không hiện trên trang.</p>
-  <button id="send">Gửi</button>
-  <div id="sent"></div>
+  <button id="send" class="sendbtn"><svg class="ic"><use href="#i-check"/></svg>Gửi</button>
+  <div id="sent" class="ok" role="status"></div>
  </div>
 </div></section>
 
 <style>
-table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:13px;color:var(--mut);font-weight:600}
+table.hist{border-collapse:collapse;width:100%;font-size:15px}table.hist th,table.hist td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}table.hist th{font-size:13px;color:var(--mut);font-weight:600}
 .scroll{overflow-x:auto}
 </style>
 <section><div class="wrap">
- <h2>Dự báo và thực tế các ngày qua</h2>
- <div class="card" id="how" style="margin-bottom:12px"></div>
- <div class="card scroll"><table id="hist"></table></div>
+ <h2><svg class="ic b"><use href="#i-check"/></svg>Dự báo và thực tế các ngày qua</h2>
+ <div class="card scroll"><table class="hist" id="hist"></table></div>
 </div></section>
 
 <style>
@@ -207,7 +281,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px;borde
 .offg .card h3{font-size:16px;margin-bottom:4px}.offg .card b.v{font-size:20px;display:block;margin:2px 0}
 </style>
 <section><div class="wrap">
- <h2>Bản tin của cơ quan khí tượng</h2>
+ <h2><svg class="ic b"><use href="#i-news"/></svg>Bản tin của cơ quan khí tượng</h2>
  <div class="offg" id="offg"></div>
 </div></section>
 
@@ -217,67 +291,113 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px;borde
 #windy{width:100%;height:min(70vh,520px);border:0;border-radius:16px;background:var(--sea2)}
 </style>
 <section><div class="wrap">
- <h2>Bản đồ gió và sóng</h2>
+ <h2><svg class="ic b"><use href="#i-map"/></svg>Bản đồ gió và sóng</h2>
  <div class="wbtn" id="wbtn"></div>
  <iframe id="windy" title="Bản đồ gió và sóng quanh Lý Sơn" loading="lazy"></iframe>
 </div></section>
 
+<style>
+.dori{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.dori .card{display:grid;gap:6px;align-content:start}
+.dori .card .ic.xl{color:var(--dori)}
+.dori .card b{font-size:18px}
+.dbox{background:linear-gradient(135deg,#fff7ef,#fff);color:#0c1d26;border:1px solid #f1d9c6}
+@media (prefers-color-scheme:dark){.dbox{background:linear-gradient(135deg,#2a1d16,#142229);color:var(--ink);border-color:#3b2a20}}
+</style>
+<section id="dori"><div class="wrap">
+ <h2><svg class="ic b"><use href="#i-heart"/></svg>Đi Lý Sơn cùng DORI</h2>
+ <div class="dori">
+  <div class="card dbox"><svg class="ic xl"><use href="#i-ticket"/></svg><b>Vé tàu Sa Kỳ – Lý Sơn</b><span>Đặt vé, hỏi giờ tàu, đổi ngày khi biển động.</span></div>
+  <div class="card dbox"><svg class="ic xl"><use href="#i-map"/></svg><b>Tour và trải nghiệm</b><span>Tham quan đảo Lớn, đảo Bé, lặn ngắm san hô, chèo SUP khi biển êm.</span></div>
+  <div class="card dbox"><svg class="ic xl"><use href="#i-basket"/></svg><b>Đặc sản Lý Sơn</b><span>Hành, tỏi Lý Sơn và các sản phẩm của DORI, mua tại đảo hoặc gửi về nhà.</span></div>
+ </div>
+ <div class="row-b" style="margin-top:12px">
+  <a class="btn pri" href="tel:0766722788"><svg class="ic"><use href="#i-phone"/></svg>DORI Travel 0766 722 788</a>
+  <a class="btn" href="https://zalo.me/0766722788" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg>Nhắn Zalo</a>
+  <a class="btn" href="mailto:tour@dori.com.vn"><svg class="ic"><use href="#i-mail"/></svg>tour@dori.com.vn</a>
+  <a class="btn" href="https://dori.com.vn" target="_blank" rel="noopener"><svg class="ic"><use href="#i-basket"/></svg>dori.com.vn</a>
+ </div>
+</div></section>
+
 <section id="gopy"><div class="wrap">
- <h2>Góp ý</h2>
+ <h2><svg class="ic b"><use href="#i-chat"/></svg>Góp ý</h2>
  <div class="card ask">
-  <div class="q"><b>Bạn muốn trang này có thêm gì, hay thấy chỗ nào chưa đúng?</b><textarea id="gText" rows="3"></textarea></div>
-  <div class="q two2"><div><b>Họ tên (không bắt buộc)</b><input id="gName" autocomplete="name"></div><div><b>Số điện thoại (không bắt buộc)</b><input id="gPhone" type="tel" inputmode="tel" autocomplete="tel"></div></div>
-  <button id="gSend" class="sendbtn">Gửi góp ý</button>
-  <div id="gSent" style="font-weight:700"></div>
+  <div class="q"><b><svg class="ic"><use href="#i-pen"/></svg>Bạn muốn trang có thêm gì, hay thấy chỗ nào chưa đúng?</b><textarea id="gText" rows="3"></textarea></div>
+  <div class="q two2"><div><b><svg class="ic"><use href="#i-user"/></svg>Họ tên (không bắt buộc)</b><input id="gName" autocomplete="name"></div><div><b><svg class="ic"><use href="#i-phone"/></svg>Số điện thoại (không bắt buộc)</b><input id="gPhone" type="tel" inputmode="tel" autocomplete="tel"></div></div>
+  <button id="gSend" class="sendbtn"><svg class="ic"><use href="#i-chat"/></svg>Gửi góp ý</button>
+  <div id="gSent" class="ok" role="status"></div>
  </div>
 </div></section>
 
 <style>
-#sheet{border:0;border-radius:20px 20px 0 0;padding:18px 16px 26px;width:min(100%,560px);margin:auto auto 0;background:var(--card);color:var(--ink)}
-#sheet::backdrop{background:rgba(0,0,0,.45)}
+#sheet{border:0;border-radius:20px 20px 0 0;padding:18px 16px 26px;width:min(100%,560px);max-width:100%;margin:auto auto 0;background:var(--card);color:var(--ink)}
+#sheet::backdrop{background:rgba(0,0,0,.5)}
+.shimg{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--dori);color:#fff;border:0;font-size:17px;min-height:56px;margin-top:10px}
 .shg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
 .shg button{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:84px;padding:8px 4px;font-size:14px;border-radius:14px}
 .shg .lg{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px}
 #shmsg{min-height:1.4em;font-weight:700;color:var(--go)}
+#shprev{width:100%;border-radius:12px;margin-top:10px;display:none}
+footer{background:#0b3f56;color:#dce9ee;margin-top:20px;padding:22px 0 34px;font-size:15px}
+footer a{color:#fff}
+footer .fd{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:10px 0}
 </style>
 <dialog id="sheet" aria-labelledby="shT">
- <h3 id="shT" style="font-size:20px">Chia sẻ trang này</h3>
+ <h3 id="shT" style="font-size:20px">Chia sẻ cho người thân, bạn bè</h3>
+ <button class="shimg" data-sh="img"><svg class="ic b"><use href="#i-image"/></svg>Gửi ảnh dự báo 3 ngày</button>
+ <img id="shprev" alt="Ảnh dự báo 3 ngày tới">
  <div class="shg">
   <button data-sh="zalo"><span class="lg" style="background:#0068ff">Zalo</span>Zalo</button>
   <button data-sh="mess"><span class="lg" style="background:#a033ff">M</span>Messenger</button>
   <button data-sh="fb"><span class="lg" style="background:#1877f2">f</span>Facebook</button>
   <button data-sh="tiktok"><span class="lg" style="background:#111">TT</span>TikTok</button>
   <button data-sh="sms"><span class="lg" style="background:#11795f">SMS</span>Tin nhắn</button>
-  <button data-sh="copy"><span class="lg" style="background:#4b606b">⧉</span>Chép nội dung</button>
+  <button data-sh="copy"><span class="lg" style="background:#4b606b"><svg class="ic"><use href="#i-copy"/></svg></span>Chép nội dung</button>
   <button data-sh="native"><span class="lg" style="background:#0d4a63"><svg class="ic"><use href="#i-share"/></svg></span>Ứng dụng khác</button>
   <button data-sh="close"><span class="lg" style="background:#c9d4d9;color:#0c1d26">✕</span>Đóng</button>
  </div>
  <div id="shmsg" role="status"></div>
 </dialog>
 
-<footer class="wrap small" style="padding:10px 14px 40px">
- <p>Thông tin để tham khảo. Việc cho tàu chạy hay nghỉ do Cảng vụ Hàng hải và Ban Quản lý cảng tỉnh Quảng Ngãi quyết định. Theo quy định của tỉnh, tàu khách tuyến Sa Kỳ – Lý Sơn và Đảo Lớn – Đảo Bé phải nghỉ khi gió từ cấp 6 hoặc có bão, áp thấp nhiệt đới.</p>
- <p>Số liệu: Trung tâm Dự báo khí tượng thủy văn quốc gia, Đài Khí tượng thủy văn Quảng Ngãi, các mô hình thời tiết ECMWF, GFS, ICON (qua Open-Meteo), Windy. Thực hiện: DORI Lý Sơn.</p>
+<footer>
+<div class="wrap">
+ <b style="font-size:17px;color:#fff">Thời tiết biển Lý Sơn</b>
+ <p style="margin:6px 0">Thông tin để tham khảo. Việc cho tàu chạy hay nghỉ do Cảng vụ Hàng hải và Ban Quản lý cảng tỉnh Quảng Ngãi quyết định.</p>
+ <p style="margin:6px 0">Số liệu: Trung tâm Dự báo khí tượng thủy văn quốc gia, Đài Khí tượng thủy văn Quảng Ngãi, Ban Quản lý cảng tỉnh Quảng Ngãi, các mô hình thời tiết ECMWF, GFS, ICON, Windy.</p>
+ <div class="fd">
+  <span>Một món quà nhỏ từ <a href="https://dori.com.vn" target="_blank" rel="noopener"><b>Đặc sản DORI Lý Sơn</b></a>. Cần vé tàu, tour hay đặc sản, cứ gọi DORI Travel:</span>
+  <a class="iw" href="tel:0766722788"><svg class="ic"><use href="#i-phone"/></svg>0766 722 788</a>
+  <a class="iw" href="mailto:tour@dori.com.vn"><svg class="ic"><use href="#i-mail"/></svg>tour@dori.com.vn</a>
+ </div>
+</div>
 </footer>
 
-<script src="model.js?v=5"></script>
+<script src="model.js?v=6"></script>
 <script>
 {
 const LM=window.LysonModel;
 const {bft,DEF_V,STATUS,WINDWORD}=LM;
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLScGggmcD120dboe8LwW7INRooA34EukcSXdaYSwJhYhGPXoIA/formResponse',ENTRY='entry.1280173476',E_NAME='entry.1162918209',E_PHONE='entry.1560565741',E_GOPY='entry.1984426420';
+const DORI_TEL='0766 722 788';
 const SKY={0:'Nắng',1:'Nắng',2:'Mây rải rác',3:'Nhiều mây',45:'Sương mù',48:'Sương mù',51:'Mưa phùn',53:'Mưa phùn',55:'Mưa phùn',61:'Mưa nhỏ',63:'Mưa vừa',65:'Mưa to',80:'Mưa rào',81:'Mưa rào',82:'Mưa rất to',95:'Dông',96:'Dông',99:'Dông mạnh'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const f1=v=>v==null||isNaN(v)?'–':(+v).toFixed(1).replace('.',',');
 const pct=p=>p==null?'–':Math.round(p*100)+'%';
 const dn=LM.dn,short=d=>{const x=new Date(d+'T12:00:00Z');return x.getUTCDate()+'/'+(x.getUTCMonth()+1)};
+const dshort=d=>{const x=new Date(d+'T12:00:00Z');return ['CN','T2','T3','T4','T5','T6','T7'][x.getUTCDay()]+' '+short(d)};
 const tstr=t=>new Date(t).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'});
-const boatW=(id,t,main)=>id==='vrsi'&&main.k==='s'?'không có tàu, cano':t.k==='g'?'chạy':t.k==='s'?'nghỉ':t.s;
 const rainTxt=(pp,mm)=>pp==null?'–':pp<30?'Không mưa':mm>=20?'Mưa to':pp<60?'Có thể mưa':'Có mưa';
-let D=null,DT=null,OFF=null,O={byDate:{}},HIST=null,REP=[],GEN=null,J=null;
+const rainIc=(pp,code)=>code>=95?'storm':pp>=60?'rain':pp>=30?'drizzle':'sun';
+let D=null,DT=null,OFF=null,O={byDate:{}},HIST=null,REP=[],GEN=null,J=null,WH=null;
 const ic=(n,c='')=>'<svg class="ic '+c+'" aria-hidden="true"><use href="#i-'+n+'"/></svg>';
 const stIc=k=>k==='g'?'ok':k==='s'?'no':'half';
+const g=(d,id)=>d.vs.find(x=>x.v.id===id);
+const dayName=d=>d.k===0?'Hôm nay':d.k===1?'Ngày mai':dn(d.date);
+/* Chữ cho tàu hàng, cano Đảo Bé: ngày tàu khách nghỉ thì cả hai cũng nghỉ */
+const boatW=t=>t.k==='g'?'chạy':t.k==='s'?'nghỉ':t.s;
+/* Gió: lấy mức nhiều khả năng nhất; nếu có lúc mạnh hơn hẳn thì ghi thêm */
+const windTxt=d=>{const lv=bft(d.wind),hi=bft(d.windHi);return {lv,more:hi!=null&&lv!=null&&hi>lv&&hi>=5?'có lúc cấp '+hi:''}};
 async function getJ(u){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
 
 async function load(){
@@ -292,69 +412,87 @@ async function load(){
   if(!f){$('upd').textContent='Chưa tải được số liệu. Vui lòng kiểm tra mạng rồi bấm Tải lại.';return}
   J=null;D=LM.build(f,m,en,null,dm,sea);OFF=null;O={byDate:{}};GEN=Date.now();
  }
- DT=LM.dayTable(D,DEF_V,O);render();
+ DT=LM.dayTable(D,DEF_V,O);WH=LM.windHourly(D);render();
 }
 
 function render(){
- $('upd').textContent='Cập nhật lúc '+tstr(GEN)+(Date.now()-GEN>3*36e5?' (số liệu đã cũ, đang chờ cập nhật)':'');
- const g=(d,id)=>d.vs.find(x=>x.v.id===id);
- // cảnh báo
- const al=[];const t0=DT[0];const o0=O.byDate[t0.date];
+ $('upd').textContent='Cập nhật lúc '+tstr(GEN)+(Date.now()-GEN>3*36e5?' (đang chờ số liệu mới)':'');
+ const al=[];const o0=O.byDate[DT[0].date];
  if(OFF&&OFF.warning&&OFF.warning.storm&&OFF.warning.affectsQN)al.push('Có bão hoặc áp thấp nhiệt đới ảnh hưởng vùng biển Quảng Ngãi.');
  if(o0&&o0.stop)al.push(o0.why||'Có thông báo tàu nghỉ hôm nay.');
  $('alert').style.display=al.length?'block':'none';$('alert').textContent=al.join(' ');
- // hôm nay, ngày mai
+ hero();days();bars();tips();renderHist();renderOff();renderSched();dayOpts();
+ const tg=J&&J.telegram;$('tgBox').innerHTML=tg?'<a class="btn" href="'+esc(tg)+'" target="_blank" rel="noopener">'+ic('bell')+'Hoặc theo dõi kênh Telegram</a>':'';
+}
+
+function hero(){
  const tt=(d,k)=>{const L=O.trips&&O.trips[d.date]&&O.trips[d.date].sk;const h=t=>+t.slice(0,2)+(+t.slice(3,5))/60;if(L&&L.length){const x=L.filter(t=>k?h(t.t)>=12.9:h(t.t)<12.9);if(x.length)return x.map(t=>t.t.replace(':','h')).join(', ')}return k?'15h00':'8h00'};
- const slotHtml=(d,s)=>s.sl.map((x,k)=>{const t=STATUS(x.p);const act=k?d.actualA:d.actualM;const word=act===true?'Đã xuất cảng':act===false?'Không chạy':t.k==='g'?'Có tàu':t.k==='w'?'Có thể nghỉ':'Nghỉ';
-   const cls=act===true?'g':act===false?'s':t.k;return '<div class="slot '+cls+'"><b class="iw">'+ic(act===true?'check':stIc(cls))+word+'</b>Chuyến '+(k?'chiều':'sáng')+' '+tt(d,k)+(act==null&&x.p!=null?' · '+pct(x.p):'')+'</div>'}).join('');
- $('hero').innerHTML=DT.slice(0,2).map((d,k)=>{const s=g(d,'vrsb'),st=LM.dayStatus(s),dl=D.L.daily,di=d.di;const lv=bft(d.wind);
-  const pp=dl.precipitation_probability_max[di],mm=dl.precipitation_sum[di];
+ const slotHtml=(d,s)=>s.sl.map((x,k)=>{const t=STATUS(x.p);const act=k?d.actualA:d.actualM;const word=act===true?'Đã xuất cảng':act===false?'Không chạy':t.k==='g'?'Có tàu':t.k==='w'?'Chưa chắc':'Nghỉ';
+   const cls=act===true?'g':act===false?'s':t.k;return '<div class="slot '+cls+'"><b>'+ic(act===true?'check':stIc(cls))+word+'</b>Chuyến '+(k?'chiều':'sáng')+' '+tt(d,k)+(act==null&&x.p!=null?' · '+pct(x.p):'')+'</div>'}).join('');
+ $('hero').innerHTML=DT.slice(0,2).map((d,k)=>{const s=g(d,'vrsb'),st=LM.dayStatus(s),dl=D.L.daily,di=d.di;const w=windTxt(d);
+  const pp=dl.precipitation_probability_max[di],mm=dl.precipitation_sum[di],code=dl.weather_code[di];
   return '<div class="big"><div class="when">'+(k?'Ngày mai':'Hôm nay')+', '+dn(d.date)+'</div><div class="st t'+st.k+'">'+ic(stIc(st.k),'xl')+'<span>'+st.t+'</span></div><div class="pc">Khả năng có tàu khách trong ngày: <b>'+pct(s.p)+'</b></div>'+(st.k!=='g'&&s.why&&s.why.length?'<div class="pc">Vì '+esc(s.why.slice(0,2).join(', '))+'</div>':'')+
-  '<div class="facts"><div class="fact">'+ic('wind','b')+'<b>Cấp '+(lv??'–')+'</b><span>'+WINDWORD(lv)+'</span></div><div class="fact">'+ic('wave','b')+'<b>'+(d.hs?f1(d.hs[0])+'–'+f1(d.hs[1])+' m':'–')+'</b><span>sóng</span></div><div class="fact">'+ic(pp>=30?'rain':'sun','b')+'<b>'+esc(rainTxt(pp,mm))+'</b><span>'+esc(SKY[dl.weather_code[di]]||'')+'</span></div></div>'+
+  '<div class="facts"><div class="fact">'+ic('wind','b')+'<b>Cấp '+(w.lv??'–')+'</b><span>'+(w.more||WINDWORD(w.lv))+'</span></div><div class="fact">'+ic('wave','b')+'<b>'+(d.hs?f1(d.hs[1])+' m':'–')+'</b><span>sóng cao nhất</span></div><div class="fact">'+ic(rainIc(pp,code),'b')+'<b>'+esc(rainTxt(pp,mm))+'</b><span>'+esc(SKY[code]||'')+'</span></div></div>'+
   '<div class="slots">'+slotHtml(d,s)+'</div>'+
-  '<div class="others">'+[['hc3','truck'],['vrsi','island']].map(([id,n])=>{const r=g(d,id),t=LM.dayStatus(r);return '<div>'+ic(n)+esc(r.v.n)+': <b class="t'+t.k+'">'+boatW(id,t,st)+'</b>'+(r.p!=null?' <span class="small">('+pct(r.p)+')</span>':'')+'</div>'}).join('')+'</div></div>'}).join('');
+  '<div class="others">'+[['hc3','truck'],['vrsi','island']].map(([id,n])=>{const r=g(d,id),t=LM.dayStatus(r);return '<div>'+ic(n)+esc(r.v.n)+': <b class="t'+t.k+'">'+boatW(t)+'</b></div>'}).join('')+'</div></div>'}).join('');
  $('say').innerHTML=LM.narrative(D,DT,O,OFF).slice(-1).filter(x=>x.startsWith('Sắp')).map(x=>'<p><b>'+esc(x)+'</b></p>').join('');
- // 14 ngày
- $('days').innerHTML=DT.map(d=>{const s=g(d,'vrsb'),st=LM.dayStatus(s),dl=D.L.daily,di=d.di;const lv=bft(d.wind),lo=bft(d.windLo),hi=bft(d.windHi);
-  const pp=dl.precipitation_probability_max[di];
-  return '<div class="day'+(d.far?' far':'')+'"><div class="d"><b>'+(d.k===0?'Hôm nay':d.k===1?'Ngày mai':dn(d.date))+'</b><span>'+(s.p!=null?'Có tàu '+pct(s.p):'')+'</span></div><div><span class="tag '+st.k+'">'+ic(stIc(st.k))+st.t+'</span></div>'+
-  '<div class="x"><span>'+ic('wind')+'Cấp '+(d.far&&lo!=null&&hi!=null&&lo!==hi?lo+'–'+hi:(lv??'–'))+'</span><span>'+ic('wave')+(d.hs?f1(d.hs[1])+' m':'–')+'</span><span>'+ic(pp>=30?'rain':'sun')+esc(rainTxt(pp,dl.precipitation_sum[di]))+'</span><span>'+ic('truck')+'Tàu hàng: '+boatW('hc3',LM.dayStatus(g(d,'hc3')),st)+'</span><span>'+ic('island')+'Đảo Bé: '+boatW('vrsi',LM.dayStatus(g(d,'vrsi')),st)+'</span></div></div>'}).join('');
- bars();tips();renderHist();renderOff();renderSched();renderHow();dayOpts();
+ const bad=DT.slice(0,2).some(d=>LM.dayStatus(g(d,'vrsb')).k!=='g');
+ $('cta').innerHTML=bad?'<b class="iw">'+ic('ticket')+'Lịch đi lại bị ảnh hưởng? DORI Travel hỗ trợ đổi ngày, tư vấn lịch tàu.</b><a class="btn" href="tel:0766722788">'+ic('phone')+DORI_TEL+'</a>'
+  :'<b class="iw">'+ic('ticket')+'Đặt vé tàu, tour Lý Sơn: DORI Travel</b><a class="btn" href="tel:0766722788">'+ic('phone')+DORI_TEL+'</a><a href="https://zalo.me/0766722788" target="_blank" rel="noopener" class="iw">'+ic('chat')+'Nhắn Zalo</a>';
+}
+
+function days(){
+ const head='<thead><tr><th>Ngày</th><th>'+ic('boat')+'Tàu khách</th><th>'+ic('wind')+'Gió</th><th>'+ic('wave')+'Sóng</th><th>'+ic('rain')+'Mưa</th><th>'+ic('truck')+'Tàu hàng</th><th>'+ic('island')+'Cano Đảo Bé</th></tr></thead>';
+ const col=t=>t.k==='g'?'tg':t.k==='s'?'ts':'tw';
+ $('days').innerHTML=head+'<tbody>'+DT.map(d=>{const s=g(d,'vrsb'),st=LM.dayStatus(s),dl=D.L.daily,di=d.di;const w=windTxt(d);
+  const pp=dl.precipitation_probability_max[di],code=dl.weather_code[di];const h=LM.dayStatus(g(d,'hc3')),b=LM.dayStatus(g(d,'vrsi'));
+  return '<tr'+(d.far?' class="far"':'')+'><td><b class="d">'+(d.k===0?'Hôm nay':d.k===1?'Ngày mai':dshort(d.date))+'</b>'+(d.k<2?'<span class="sub">'+dshort(d.date)+'</span>':d.far?'<span class="sub">còn xa</span>':'')+'</td>'+
+  '<td><span class="tag '+st.k+'">'+ic(stIc(st.k))+st.sh+'</span><span class="sub">'+(s.p!=null?'khả năng có tàu '+pct(s.p):'')+'</span></td>'+
+  '<td><span class="cell">Cấp '+(w.lv??'–')+'</span>'+(w.more?'<span class="sub">'+w.more+'</span>':'')+'</td>'+
+  '<td><span class="cell">'+(d.hs?f1(d.hs[1])+' m':'–')+'</span></td>'+
+  '<td><span class="cell">'+ic(rainIc(pp,code))+esc(rainTxt(pp,dl.precipitation_sum[di]))+'</span></td>'+
+  '<td><span class="cell '+col(h)+'">'+boatW(h)+'</span></td>'+
+  '<td><span class="cell '+col(b)+'">'+boatW(b)+'</span></td></tr>'}).join('')+'</tbody>';
 }
 
 function bars(){
  const now=Date.now()-36e5,ix=D.T.map((t,i)=>i).filter(i=>{const t=LM.tms(D.T[i]);return t>=now&&t<=now+72*36e5&&+D.T[i].slice(11,13)%3===0});
- const val=i=>Math.max(D.wind.ec[i]??0,D.wind.med[i]??0);
- const mx=Math.max(14,...ix.map(val))*1.08;
- $('bars').innerHTML=ix.map(i=>{const v=val(i),l=bft(v),c=l>=6?'s':l===5?'w':'g';const h=D.T[i].slice(11,13);
-  return '<div class="bar" title="'+esc(dn(D.T[i].slice(0,10))+' '+h+'h: cấp '+l)+'"><em>'+l+'</em><i class="'+c+'" style="height:'+(v/mx*100).toFixed(1)+'%"></i><small>'+(h==='00'?short(D.T[i].slice(0,10)):h+'h')+'</small></div>'}).join('');
+ /* Chiều cao cột theo cấp gió: cùng cấp thì cao bằng nhau */
+ $('bars').innerHTML=ix.map(i=>{const v=WH[i]??D.wind.med[i]??0,l=bft(v),c=l>=6?'s':l===5?'w':'g';const h=D.T[i].slice(11,13);
+  return '<div class="bar'+(h==='00'?' day0':'')+'" title="'+esc(dn(D.T[i].slice(0,10))+' '+h+'h: gió cấp '+l)+'"><em>'+l+'</em><i class="'+c+'" style="height:'+(Math.max(1,l)/8*100).toFixed(0)+'%"></i><small>'+(h==='00'?dshort(D.T[i].slice(0,10)):h+'h')+'</small></div>'}).join('');
 }
 
 let TAB='khach';
 function tips(){
- const dl=D.L.daily,H=D.L.hourly,g=(d,id)=>d.vs.find(x=>x.v.id===id);const rows=DT.slice(0,7);let h='';
+ const dl=D.L.daily,H=D.L.hourly;const rows=DT.slice(0,7);let h='';
  if(TAB==='nong')h=rows.map(d=>{const di=d.di,pp=dl.precipitation_probability_max[di]??0,mm=dl.precipitation_sum[di]??0,et=dl.et0_fao_evapotranspiration[di]??0,sw=dl.shortwave_radiation_sum[di]??0,gm=dl.wind_gusts_10m_max[di]??0;
   const day=d.hi.filter(i=>{const x=+D.T[i].slice(11,13);return x>=8&&x<=17});const rh=day.length?day.reduce((a,i)=>a+(H.relative_humidity_2m[i]??0),0)/day.length:100;
   const dry=pp<25&&mm<.5&&rh<80&&sw>=14;const need=et-mm;
   const sp=d.hi.filter(i=>{const x=+D.T[i].slice(11,13);if(x<6||x>17)return false;if((H.wind_speed_10m[i]??99)>=4)return false;for(let j=i;j<i+4&&j<D.N;j++)if((H.precipitation_probability[j]??0)>=30)return false;return true}).map(i=>+D.T[i].slice(11,13));
-  const t=[(dry?'<b class="tg">Phơi hành tỏi được</b>':pp>=60?'<b class="ts">Không phơi, cất vào</b>':'<b class="tw">Phơi phải có che</b>'),(need>3?'Nên tưới':need>0?'Tưới nhẹ':'Không cần tưới'),(sp.length?'Phun thuốc tốt: '+sp[0]+'h–'+(sp[sp.length-1]+1)+'h':'Không nên phun thuốc')];
-  if(mm>=50)t.push('<b class="ts">Mưa lớn: khơi rãnh thoát nước</b>');if(gm>=13.9)t.push('<b class="ts">Gió giật mạnh: chằng chống giàn phơi</b>');
-  return '<div class="tip"><div><b>'+(d.k===0?'Hôm nay':d.k===1?'Ngày mai':dn(d.date))+'</b></div><div class="t">'+t.map(x=>'<span>'+x+'</span>').join('')+'</div></div>'}).join('');
+  const t=[ic(dry?'sun':'rain')+(dry?'<b class="tg">Phơi hành tỏi được</b>':pp>=60?'<b class="ts">Không phơi, cất vào</b>':'<b class="tw">Phơi phải có che</b>'),ic('drop')+(need>3?'Nên tưới':need>0?'Tưới nhẹ':'Không cần tưới'),ic('spray')+(sp.length?'Phun thuốc tốt: '+sp[0]+'h–'+(sp[sp.length-1]+1)+'h':'Không nên phun thuốc')];
+  if(mm>=50)t.push(ic('rain')+'<b class="ts">Mưa lớn: khơi rãnh thoát nước</b>');if(gm>=13.9)t.push(ic('wind')+'<b class="ts">Gió giật mạnh: chằng chống giàn phơi</b>');
+  return '<div class="tip"><div><b>'+dayName(d)+'</b></div><div class="t">'+t.map(x=>'<span>'+x+'</span>').join('')+'</div></div>'}).join('');
  if(TAB==='hang'){const all=DT.map(d=>({d,p:g(d,'hc3').p}));const bad=all.filter(x=>x.p!=null&&x.p<.4);const good=all.filter(x=>x.p!=null&&x.p>=.7).slice(0,6);
-  h='<p style="margin-top:0"><b>'+(bad.length?'Tàu hàng khó chạy: '+bad.map(x=>dn(x.d.date)).join(', ')+'. Nên chở hàng ra đảo trước '+dn(bad[0].d.date)+'.':'14 ngày tới chưa thấy ngày nào tàu hàng phải nghỉ.')+'</b></p><p>Ngày thuận lợi để chở hàng: '+(good.length?good.map(x=>dn(x.d.date)).join(', '):'chưa có')+'.</p>';}
- if(TAB==='khach')h=rows.map((d,k)=>{const s=g(d,'vrsb'),st=LM.dayStatus(s),b=LM.dayStatus(g(d,'vrsi'));const pp=dl.precipitation_probability_max[d.di]??0;
-  const calm=d.hs&&d.hs[1]<1&&(bft(d.wind)??9)<=3;
+  h='<div class="tip"><div><b>'+ic('truck')+' Tàu hàng</b></div><div class="t"><span><b class="'+(bad.length?'ts':'tg')+'">'+(bad.length?'Khó chạy: '+bad.map(x=>dn(x.d.date)).join(', ')+'. Nên chở hàng ra đảo trước '+dn(bad[0].d.date)+'.':'14 ngày tới chưa thấy ngày nào tàu hàng phải nghỉ.')+'</b></span></div></div>'+
+   '<div class="tip"><div><b>'+ic('ok')+' Ngày thuận lợi</b></div><div class="t"><span>'+(good.length?good.map(x=>dn(x.d.date)).join(', '):'Chưa có ngày chắc chắn.')+'</span></div></div>'}
+ if(TAB==='khach')h=rows.map((d,k)=>{const s=g(d,'vrsb'),st=LM.dayStatus(s),b=LM.dayStatus(g(d,'vrsi'));const pp=dl.precipitation_probability_max[d.di]??0,code=dl.weather_code[d.di];
+  const hs=d.hs?d.hs[1]:9,lv=bft(d.wind)??9;
   const back=DT.slice(k+1).find(x=>LM.dayStatus(g(x,'vrsb')).k==='g');const nx=DT[k+1]?LM.dayStatus(g(DT[k+1],'vrsb')):null;
-  const t=[st.k==='g'?'<b class="tg">Có tàu ra đảo</b>':st.k==='s'?'<b class="ts">Không có tàu ra đảo</b>':'<b class="tw">Tàu '+st.s+'</b>',
-   st.k==='s'?'Không có tàu, cano ra Đảo Bé':b.k==='g'?'Ra Đảo Bé được':b.k==='s'?'Không ra Đảo Bé được':'Đảo Bé: '+b.s,
-   calm?ic('wave')+'Biển êm, lặn ngắm san hô được':ic('wave')+'Không nên lặn biển',pp>=60?ic('rain')+'Có mưa, mang áo mưa':ic('sun')+'Ít mưa'];
+  const t=[ic('boat')+(st.k==='g'?'<b class="tg">Có tàu ra đảo</b>':st.k==='s'?'<b class="ts">Không có tàu ra đảo</b>':'<b class="tw">Tàu '+st.s+'</b>'),
+   ic('island')+(st.k==='s'||b.k==='s'?'<span class="ts">Không có cano ra Đảo Bé</span>':b.k==='g'?'Ra Đảo Bé được':'Cano Đảo Bé '+b.s)];
+  /* Hoạt động dưới nước */
+  t.push(ic('swim')+(hs<1&&lv<=3?'<span class="tg">Tắm biển được</span>':hs<1.5&&lv<=4?'<span class="tw">Chỉ tắm gần bờ, chỗ kín gió</span>':'<span class="ts">Không nên tắm biển</span>'));
+  t.push(ic('sup')+(hs<.8&&lv<=2?'<span class="tg">Chèo SUP, kayak được</span>':hs<1&&lv<=3?'<span class="tw">Chèo SUP sát bờ, sáng sớm</span>':'<span class="ts">Không nên chèo SUP</span>'));
+  t.push(ic('mask')+(hs<.8&&lv<=3&&pp<60?'<span class="tg">Lặn ngắm san hô được</span>':'<span class="ts">Không nên lặn</span>'));
+  if(code>=95)t.push(ic('storm')+'<b class="ts">Có dông, lên bờ khi trời tối sầm</b>');
+  else t.push(ic(rainIc(pp,code))+(pp>=60?'Có mưa, mang áo mưa':pp>=30?'Có thể mưa':'Ít mưa'));
   const sea=LM.seaDay(D.sea,d.date),uv=dl.uv_index_max?dl.uv_index_max[d.di]:null;
-  if(uv!=null)t.push(ic('sun')+'Nắng (UV) '+Math.round(uv)+': '+(uv<3?'thấp':uv<6?'vừa':uv<8?'cao, nên che nắng':uv<11?'rất cao, tránh nắng 10h–15h':'cực cao, tránh nắng 10h–15h'));
-  if(sea&&sea.sst!=null)t.push(ic('temp')+'Nước biển khoảng '+Math.round(sea.sst)+'°C');
-  if(sea&&(sea.hi.length||sea.lo.length))t.push(ic('tide')+(sea.hi.length?'Nước lớn '+sea.hi.map(h=>h+'h').join(', '):'')+(sea.hi.length&&sea.lo.length?'; ':'')+(sea.lo.length?'nước ròng '+sea.lo.map(h=>h+'h').join(', '):''));
-  if(st.k!=='s'&&nx&&nx.k==='s')t.push('<b class="ts">Hôm sau có thể không có tàu về đất liền'+(back?'; ngày về sớm nhất chắc có tàu: '+dn(back.date):'')+'</b>');
-  else if(st.k!=='s'&&nx&&nx.k==='w')t.push('<b class="tw">Hôm sau tàu '+nx.s+', nên hỏi cảng trước khi về</b>');
-  return '<div class="tip"><div><b>'+(d.k===0?'Hôm nay':d.k===1?'Ngày mai':dn(d.date))+'</b>'+(dl.sunrise&&dl.sunrise[d.di]?'<div class="small">Mặt trời mọc '+dl.sunrise[d.di].slice(11)+', lặn '+dl.sunset[d.di].slice(11)+'</div>':'')+'</div><div class="t">'+t.map(x=>'<span class="iw">'+x+'</span>').join('')+'</div></div>'}).join('')+'<p class="small">Thủy triều và nhiệt độ nước là số liệu mô hình, chỉ để tham khảo.</p>';
+  if(uv!=null)t.push(ic('sun')+'Nắng '+(uv<3?'nhẹ':uv<6?'vừa':uv<8?'gắt, nên che nắng':'rất gắt, tránh nắng 10h–15h'));
+  if(sea&&sea.sst!=null){const c=Math.round(sea.sst);t.push(ic('temp')+(c>=26?'Nước ấm':c>=23?'Nước mát':'Nước lạnh')+', khoảng '+c+'°C')}
+  if(sea&&(sea.hi.length||sea.lo.length))t.push(ic('tide')+(sea.hi.length?'Nước lớn khoảng '+sea.hi.map(h=>h+'h').join(', '):'')+(sea.hi.length&&sea.lo.length?', ':'')+(sea.lo.length?'nước ròng khoảng '+sea.lo.map(h=>h+'h').join(', '):''));
+  if(st.k!=='s'&&nx&&nx.k==='s')t.push(ic('alert')+'<b class="ts">Hôm sau có thể không có tàu về đất liền'+(back?'. Ngày về sớm nhất chắc có tàu: '+dn(back.date):'')+'</b>');
+  else if(st.k!=='s'&&nx&&nx.k==='w')t.push(ic('alert')+'<b class="tw">Hôm sau tàu '+nx.s+', nên hỏi lịch trước khi về</b>');
+  return '<div class="tip"><div><b>'+dayName(d)+'</b>'+(dl.sunrise&&dl.sunrise[d.di]?'<div class="small iw">'+ic('sunrise')+dl.sunrise[d.di].slice(11)+' '+ic('sunset')+dl.sunset[d.di].slice(11)+'</div>':'')+'</div><div class="t">'+t.map(x=>'<span>'+x+'</span>').join('')+'</div></div>'}).join('');
  $('tipbox').innerHTML=h;
 }
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;TAB=b.dataset.t;[...$('tabs').children].forEach(x=>x.setAttribute('aria-pressed',x===b));if(D)tips()});
@@ -363,89 +501,126 @@ const PORTW=c=>c==null?'–':c===0?'Nghỉ cả ngày':(c&4)&&(c&1)?'Chạy sán
 const PORTK=c=>c==null?'n':c===0?'s':(c&4)&&(c&1)?'g':'w';
 function renderHist(){
  const loc=(()=>{try{return JSON.parse(localStorage.getItem('lyson-sent')||'[]')}catch(e){return []}})();
- const act={};for(const r of [...(REP||[]),...loc])if(!act[r.d])act[r.d]=r;
- const port=(J&&J.port)||{};
- const ds=[...new Set([...Object.keys(HIST||{}),...Object.keys(act),...Object.keys(port)])].filter(d=>d<LM.vnToday()||(d===LM.vnToday()&&port[d]!=null)).sort().reverse().slice(0,21);
- if(!ds.length){$('hist').innerHTML='<tr><td>Chưa có số liệu.</td></tr>';return}
- $('hist').innerHTML='<thead><tr><th>Ngày</th><th>Trang này đoán (chiều hôm trước)</th><th>Thực tế theo lịch cảng</th><th>Bà con ghi lại</th></tr></thead><tbody>'+ds.map(d=>{const h=(HIST||{})[d]||{},a=act[d]||h.actual||{};const p=h.dm1_evening?.vrsb??h.d0_morning?.vrsb;const st=STATUS(p);const c=port[d]??h.port;
-  return '<tr><td>'+dn(d)+'</td><td>'+(p==null?'–':'<span class="tag '+st.k+'">'+st.t+' '+pct(p)+'</span>')+'</td><td>'+(c==null?'–':'<span class="t'+PORTK(c)+'"><b>'+PORTW(c)+'</b></span>')+'</td><td>'+esc([a.tau,a.gio&&'gió '+a.gio.toLowerCase(),a.song&&'sóng '+a.song.toLowerCase(),a.mua&&a.mua.toLowerCase()].filter(Boolean).join(', ')||'–')+(a.note?'<div class="small">'+esc(a.note)+'</div>':'')+'</td></tr>'}).join('')+'</tbody>';
-}
-
-function renderHow(){
- const c=(J&&J.coef)||LM.COEF0;
- const acc=c.acc!=null?c:{acc:.968,hardAcc:.895,hardN:95,caught:20,cancel:28,n:380,from:'2025-12-02',to:'2026-12-16'};
- const tg=J&&J.telegram;
- $('how').innerHTML='<h3 style="font-size:18px;margin-bottom:6px">Trang này đoán tàu chạy hay nghỉ thế nào?</h3>'+
- '<p style="margin:0 0 6px">Trang đã đối chiếu <b>'+acc.n+' ngày</b> thực tế (từ '+short(acc.from)+'/'+acc.from.slice(0,4)+' đến '+short(acc.to)+'/'+acc.to.slice(0,4)+') giữa lịch "Đã xuất cảng" của Ban Quản lý cảng với gió, sóng từng giờ. Từ đó thấy cảng vụ xét cùng lúc:</p>'+
- '<ul style="margin:0 0 6px;padding-left:20px"><li>gió buổi sáng (6h–9h) và gió buổi chiều (13h–16h)</li><li>gió đêm hôm trước: đêm gió mạnh thì sáng hôm sau thường chưa cho chạy</li><li>độ cao sóng</li><li>hướng gió: gió mùa Đông Bắc làm tàu nghỉ nhiều hơn hẳn gió Tây Nam cùng cấp</li></ul>'+
- '<p style="margin:0 0 6px">Thử lại trên chính những ngày đó (không cho trang biết trước kết quả): đoán đúng <b>'+Math.round(acc.acc*100)+'%</b> số ngày; riêng '+(acc.hardN||'')+' ngày gió từ cấp 5 trở lên đúng <b>'+Math.round((acc.hardAcc||0)*100)+'%</b>; báo trước được '+acc.caught+'/'+acc.cancel+' ngày tàu nghỉ. Những ngày đoán sai thường là sau bão hoặc khi có lệnh riêng của tỉnh.</p>'+
- '<p class="small" style="margin:0">Mỗi tuần trang tự học lại từ những ngày mới nhất để sát thực tế hơn.</p>'+
- (tg?'<p style="margin:8px 0 0"><a class="iw" href="'+esc(tg)+'" target="_blank" rel="noopener"><svg class="ic"><use href="#i-bell"/></svg><b>Nhận tin báo tàu nghỉ qua Telegram</b></a></p>':'');
+ const act={};for(const r of [...(REP||[]),...loc])if(r&&r.d&&!act[r.d])act[r.d]=r;
+ const port=(J&&J.port)||{};const H=HIST||{};const pOf=d=>{const h=H[d]||{};return h.dm1_evening?.vrsb??h.d0_morning?.vrsb};
+ const ds=Object.keys(H).filter(d=>d<LM.vnToday()&&pOf(d)!=null).sort().reverse().slice(0,21);
+ if(!ds.length){$('hist').innerHTML='<tr><td>Bảng sẽ có số liệu sau vài ngày.</td></tr>';return}
+ $('hist').innerHTML='<thead><tr><th>Ngày</th><th>Chúng tôi dự đoán (chiều hôm trước)</th><th>Thực tế theo lịch cảng</th><th>Kết quả</th><th>Bà con ghi lại</th></tr></thead><tbody>'+ds.map(d=>{const h=H[d],a=act[d]||h.actual||{};const p=pOf(d);const st=STATUS(p);const c=port[d]??h.port;
+  const ok=c==null||st.k==='w'?null:(st.k==='g'&&c>0)||(st.k==='s'&&c===0);
+  return '<tr><td>'+dn(d)+'</td><td><span class="tag '+st.k+'">'+st.t+' '+pct(p)+'</span></td><td>'+(c==null?'–':'<b class="t'+PORTK(c)+'">'+PORTW(c)+'</b>')+'</td><td>'+(ok==null?'–':ok?'<b class="tg iw">'+ic('check')+'Đúng</b>':'<b class="ts iw">'+ic('no')+'Chưa đúng</b>')+'</td><td>'+esc([a.tau,a.gio&&'gió '+a.gio.toLowerCase(),a.song&&'sóng '+a.song.toLowerCase(),a.mua&&a.mua.toLowerCase()].filter(Boolean).join(', ')||'–')+(a.note?'<div class="small">'+esc(a.note)+'</div>':'')+'</td></tr>'}).join('')+'</tbody>';
 }
 
 function renderSched(){
  const tr=O.trips||{};const ds=[LM.vnToday(),...DT.slice(1,3).map(d=>d.date)];
- const card=(d,k,label)=>{const L=(tr[d]&&tr[d][k])||null;
-  const rows=L==null?'<p class="small">Chưa lấy được lịch từ cảng.</p>':!L.length?'<p><b class="ts">Không có chuyến nào trên lịch cảng.</b></p>':L.map(x=>{const w=x.st==='gone'?'<b class="tg">Đã xuất cảng</b>':x.st==='cancel'?'<b class="ts">Hủy</b>':x.st==='open'?'Còn vé'+(x.seat!=null?' ('+x.seat+' ghế)':''):esc(x.btn||'');return '<div class="trip"><div class="t">'+esc(x.t.replace(':','h'))+'</div><div class="sh">'+esc(x.ship)+'</div><div>'+w+'</div></div>'}).join('');
-  return '<div class="card"><h3 style="font-size:17px">'+label+'</h3>'+rows+'</div>'};
- $('sched').innerHTML=ds.map((d,i)=>card(d,'sk',(i===0?'Hôm nay':i===1?'Ngày mai':dn(d))+' · Sa Kỳ đi Lý Sơn')+card(d,'ls',(i===0?'Hôm nay':i===1?'Ngày mai':dn(d))+' · Lý Sơn về Sa Kỳ')).slice(0,4).join('')+
-  card(ds[0],'db','Hôm nay · Lý Sơn ra Đảo Bé').replace('Không có chuyến nào trên lịch cảng.','Hôm nay chưa có chuyến cano Đảo Bé trên lịch cảng (mùa gió thường không đăng ký chuyến). Hỏi tại cảng Lý Sơn.');
+ const card=(d,k,label,emptyMsg)=>{const L=(tr[d]&&tr[d][k])||null;
+  const rows=L==null?'<p class="small">Đang cập nhật lịch tàu.</p>':!L.length?'<p>'+(emptyMsg||'<b class="ts">Không có chuyến nào trên lịch cảng.</b>')+'</p>':L.map(x=>{const w=x.st==='gone'?'<b class="tg iw">'+ic('check')+'Đã xuất cảng</b>':x.st==='cancel'?'<b class="ts">Hủy</b>':x.st==='open'?'Còn vé'+(x.seat!=null?' ('+x.seat+' ghế)':''):esc(x.btn||'');return '<div class="trip"><div class="t">'+esc(x.t.replace(':','h'))+'</div><div class="sh">'+esc(x.ship)+'</div><div>'+w+'</div></div>'}).join('');
+  return '<div class="card"><h3 style="font-size:17px" class="iw">'+ic(k==='db'?'island':'boat')+label+'</h3>'+rows+'</div>'};
+ $('sched').innerHTML=ds.slice(0,2).map((d,i)=>card(d,'sk',(i===0?'Hôm nay':'Ngày mai')+' · Sa Kỳ đi Lý Sơn')+card(d,'ls',(i===0?'Hôm nay':'Ngày mai')+' · Lý Sơn về Sa Kỳ')).join('')+
+  card(ds[0],'db','Hôm nay · Lý Sơn ra Đảo Bé','Mùa gió, cano Đảo Bé thường không bán vé trên mạng. Gọi tuyến Đảo Bé <a href="tel:0944334437">0944 334 437</a> hoặc DORI Travel <a href="tel:0766722788">'+DORI_TEL+'</a> để hỏi chuyến.');
 }
 
 function renderOff(){
  if(!OFF){$('offg').innerHTML='<div class="card small">Đang chờ bản tin.</div>';return}
  const card=(h,v,t,link)=>'<div class="card"><h3>'+h+'</h3>'+(v?'<b class="v">'+v+'</b>':'')+'<div class="small">'+t+'</div>'+(link?'<div class="small"><a href="'+esc(link)+'" target="_blank" rel="noopener">Xem bản tin gốc</a></div>':'')+'</div>';
  const a=OFF.sea24h,w=OFF.warning,n=OFF.news,out=[];
- out.push(card('Dự báo biển vùng Quảng Trị – Quảng Ngãi',a&&a.ok?'Gió cấp '+(a.wind??'–')+(a.gust?', giật cấp '+a.gust:'')+', sóng '+(a.hsLow!=null?f1(a.hsLow)+'–':'')+f1(a.hs)+' m':'',a&&a.ok?esc(a.text):'Chưa có bản tin.',a&&a.url));
+ out.push(card(ic('wave')+' Dự báo biển vùng Quảng Trị – Quảng Ngãi',a&&a.ok?'Gió cấp '+(a.wind??'–')+(a.gust?', giật cấp '+a.gust:'')+', sóng '+(a.hsLow!=null?f1(a.hsLow)+'–':'')+f1(a.hs)+' m':'',a&&a.ok?esc(a.text):'Chưa có bản tin.',a&&a.url));
  const wq=w&&w.byDate?Object.entries(w.byDate).sort():[];
- out.push(card('Tin gió mạnh, sóng lớn trên biển',w&&w.ok?(wq.length?wq.map(([d,c])=>short(d)+': gió cấp '+(c.wind??'–')+(c.gust?', giật '+c.gust:'')).join('<br>'):'Vùng biển Quảng Ngãi không có gió mạnh'):'',w&&w.issued?'Tin phát lúc '+tstr(w.issued)+'.':'Không có tin.',w&&w.url));
- if(n&&n.local)out.push(card('Đài Khí tượng thủy văn Quảng Ngãi','Gió cấp '+(n.local.wind??'–')+(n.local.gust?', giật '+n.local.gust:''),esc(n.local.title)+' · '+tstr(n.local.t),n.local.link));
- if(O.obs)out.push(card('Gió đo được tại trạm Lý Sơn','Cấp '+O.obs.wind+(O.obs.gust?', giật cấp '+O.obs.gust:''),'Lúc '+tstr(O.obs.t)+'.'));
- out.push(card('Tin tức về tuyến tàu',n?(n.stop?'Có tin tàu tạm nghỉ':'Không có tin tàu nghỉ'):'',n&&n.stop?esc(n.lastStop.title)+' · '+tstr(n.lastStop.t):n&&n.lastGo?esc(n.lastGo.title):'Trong 2 ngày qua.',n&&(n.stop?n.lastStop.link:n.lastGo&&n.lastGo.link)));
+ out.push(card(ic('alert')+' Tin gió mạnh, sóng lớn trên biển',w&&w.ok?(wq.length?wq.map(([d,c])=>short(d)+': gió cấp '+(c.wind??'–')+(c.gust?', giật '+c.gust:'')).join('<br>'):'Vùng biển Quảng Ngãi không có gió mạnh'):'',w&&w.issued?'Tin phát lúc '+tstr(w.issued)+'.':'Không có tin.',w&&w.url));
+ if(n&&n.local)out.push(card(ic('news')+' Đài Khí tượng thủy văn Quảng Ngãi','Gió cấp '+(n.local.wind??'–')+(n.local.gust?', giật '+n.local.gust:''),esc(n.local.title)+' · '+tstr(n.local.t),n.local.link));
+ if(O.obs)out.push(card(ic('wind')+' Gió đo được tại trạm Lý Sơn','Cấp '+O.obs.wind+(O.obs.gust?', giật cấp '+O.obs.gust:''),'Lúc '+tstr(O.obs.t)+'.'));
+ out.push(card(ic('boat')+' Tin tức về tuyến tàu',n?(n.stop?'Có tin tàu tạm nghỉ':'Không có tin tàu nghỉ'):'',n&&n.stop?esc(n.lastStop.title)+' · '+tstr(n.lastStop.t):n&&n.lastGo?esc(n.lastGo.title):'Trong 2 ngày qua.',n&&(n.stop?n.lastStop.link:n.lastGo&&n.lastGo.link)));
  $('offg').innerHTML=out.join('');
 }
 
-// ghi thực tế
-const pick={};
-document.querySelectorAll('.opts').forEach(box=>{[...box.children].forEach(b=>b.setAttribute('aria-pressed','false'));box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=box.dataset.k;const on=b.getAttribute('aria-pressed')!=='true';[...box.children].forEach(x=>x.setAttribute('aria-pressed','false'));if(on){b.setAttribute('aria-pressed','true');pick[k]=b.textContent}else delete pick[k]})});
+// chọn mục trong các biểu mẫu
+const pick={r:{},s:{}};
+document.querySelectorAll('.opts').forEach(box=>{const multi=box.classList.contains('multi'),f=box.dataset.f,k=box.dataset.k;[...box.children].forEach(b=>b.setAttribute('aria-pressed','false'));
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';
+  if(!multi)[...box.children].forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed',String(on));
+  const sel=[...box.children].filter(x=>x.getAttribute('aria-pressed')==='true').map(x=>x.textContent.trim());
+  if(sel.length)pick[f][k]=multi?sel:sel[0];else delete pick[f][k];
+  if(k==='kenh')$('sMailBox').hidden=pick.s.kenh!=='Email'})});
+const resetOpts=f=>{document.querySelectorAll('.opts[data-f="'+f+'"] button').forEach(b=>b.setAttribute('aria-pressed','false'));for(const k in pick[f])delete pick[f][k]};
 function dayOpts(){const t=LM.vnToday(),y=new Date(Date.parse(t+'T12:00:00Z')-864e5).toISOString().slice(0,10),y2=new Date(Date.parse(t+'T12:00:00Z')-2*864e5).toISOString().slice(0,10);
  const cur=$('rDay').value;$('rDay').innerHTML=[[t,'Hôm nay'],[y,'Hôm qua'],[y2,'Hôm kia']].map(([d,n])=>'<option value="'+d+'">'+n+' ('+dn(d)+')</option>').join('');if(cur)$('rDay').value=cur}
-$('send').onclick=async()=>{
- if(!pick.tau&&!pick.gio&&!pick.song&&!pick.mua){$('sent').textContent='Hãy chọn ít nhất một mục.';return}
- const rec={d:$('rDay').value,tau:pick.tau||null,gio:pick.gio||null,song:pick.song||null,mua:pick.mua||null,noi:pick.noi||null,note:$('rNote').value.trim().slice(0,300),v:1};
+const post=body=>fetch(FORM,{method:'POST',mode:'no-cors',body:new URLSearchParams(body)});
+$('send').onclick=async()=>{const p=pick.r;
+ if(!p.tau&&!p.gio&&!p.song&&!p.mua){$('sent').textContent='Hãy chọn ít nhất một mục.';return}
+ const rec={d:$('rDay').value,tau:p.tau||null,gio:p.gio||null,song:p.song||null,mua:p.mua||null,noi:p.noi||null,note:$('rNote').value.trim().slice(0,300),v:1};
  $('send').disabled=true;$('sent').textContent='Đang gửi…';
- try{await fetch(FORM,{method:'POST',mode:'no-cors',body:new URLSearchParams({[ENTRY]:JSON.stringify(rec),[E_NAME]:$('rName').value.trim(),[E_PHONE]:$('rPhone').value.trim()})});
+ try{await post({[ENTRY]:JSON.stringify(rec),[E_NAME]:$('rName').value.trim(),[E_PHONE]:$('rPhone').value.trim()});
   try{const l=JSON.parse(localStorage.getItem('lyson-sent')||'[]');l.unshift(rec);localStorage.setItem('lyson-sent',JSON.stringify(l.slice(0,30)))}catch(e){}
-  $('sent').textContent='Đã ghi. Cảm ơn bạn!';$('rNote').value='';document.querySelectorAll('.opts button').forEach(b=>b.setAttribute('aria-pressed','false'));for(const k in pick)delete pick[k];if(D)renderHist();
+  $('sent').textContent='Đã ghi. Cảm ơn bạn!';$('rNote').value='';resetOpts('r');if(D)renderHist();
  }catch(e){$('sent').textContent='Chưa gửi được, vui lòng thử lại.'}
- $('send').disabled=false;
-};
-
+ $('send').disabled=false};
+$('sSend').onclick=async()=>{const ph=$('sPhone').value.replace(/[^\d+]/g,''),mail=$('sMail').value.trim(),kenh=pick.s.kenh||'Zalo';
+ if(ph.length<9&&!(kenh==='Email'&&mail.includes('@'))){$('sSent').textContent='Hãy nhập số điện thoại'+(kenh==='Email'?' hoặc email':'')+'.';return}
+ $('sSend').disabled=true;$('sSent').textContent='Đang gửi…';
+ try{await post({[ENTRY]:JSON.stringify({type:'dangky',kenh,can:pick.s.can||[],v:1}),[E_NAME]:$('sName').value.trim(),[E_PHONE]:ph,[E_GOPY]:mail?'Email nhận tin: '+mail:''});
+  $('sSent').textContent='Đã đăng ký. Chúng tôi sẽ báo cho bạn khi tàu có khả năng nghỉ.';resetOpts('s');$('sMailBox').hidden=true}
+ catch(e){$('sSent').textContent='Chưa gửi được, vui lòng thử lại.'}
+ $('sSend').disabled=false};
 $('gSend').onclick=async()=>{const t=$('gText').value.trim();if(!t){$('gSent').textContent='Hãy viết góp ý trước khi gửi.';return}
  $('gSend').disabled=true;
- try{await fetch(FORM,{method:'POST',mode:'no-cors',body:new URLSearchParams({[ENTRY]:JSON.stringify({type:'gopy',v:1}),[E_GOPY]:t.slice(0,2000),[E_NAME]:$('gName').value.trim(),[E_PHONE]:$('gPhone').value.trim()})});$('gSent').textContent='Đã gửi. Cảm ơn bạn!';$('gText').value=''}catch(e){$('gSent').textContent='Chưa gửi được, vui lòng thử lại.'}
+ try{await post({[ENTRY]:JSON.stringify({type:'gopy',v:1}),[E_GOPY]:t.slice(0,2000),[E_NAME]:$('gName').value.trim(),[E_PHONE]:$('gPhone').value.trim()});$('gSent').textContent='Đã gửi. Cảm ơn bạn!';$('gText').value=''}catch(e){$('gSent').textContent='Chưa gửi được, vui lòng thử lại.'}
  $('gSend').disabled=false};
-const shareText=()=>{const g=(d,id)=>d.vs.find(x=>x.v.id===id);return 'Thời tiết biển Lý Sơn (Đặc sản DORI Lý Sơn tài trợ)\n'+DT.slice(0,3).map(d=>(d.k===0?'Hôm nay':d.k===1?'Ngày mai':dn(d.date))+': '+LM.dayStatus(g(d,'vrsb')).t.toLowerCase()+', gió cấp '+(bft(d.wind)??'–')).join('\n')+'\nXem chi tiết: '+SITE};
+
+// chia sẻ
 const SITE=location.origin+location.pathname;
+const shareText=()=>'Thời tiết biển Lý Sơn\n'+DT.slice(0,3).map(d=>dayName(d)+': '+LM.dayStatus(g(d,'vrsb')).t.toLowerCase()+', gió cấp '+(bft(d.wind)??'–')).join('\n')+'\nXem chi tiết: '+SITE;
 const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 const shmsg=t=>{$('shmsg').textContent=t};
 const copyT=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e2){}a.remove();return ok}};
-$('share').onclick=()=>{if(!DT)return;shmsg('');const d=$('sheet');if(d.showModal)d.showModal();else d.setAttribute('open','')};
+
+/* Ảnh dự báo 3 ngày để gửi Zalo, đăng Facebook */
+const PATHS={};document.querySelectorAll('symbol').forEach(s=>{PATHS[s.id.slice(2)]=s.innerHTML});
+function drawIcon(cx,name,x,y,size,color){const img=new Image();return new Promise(res=>{img.onload=()=>{cx.drawImage(img,x,y,size,size);res()};img.onerror=res;
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="'+color+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(PATHS[name]||'')+'</svg>')})}
+async function makeImage(){
+ const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ await (document.fonts?document.fonts.ready:Promise.resolve());
+ const F=(w,s)=>w+' '+s+'px "Be Vietnam Pro",system-ui,sans-serif';
+ const gr=x.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#0b3f56');gr.addColorStop(1,'#145e7a');x.fillStyle=gr;x.fillRect(0,0,W,H);
+ x.fillStyle='rgba(255,255,255,.12)';x.beginPath();x.moveTo(0,1180);for(let i=0;i<=W;i+=20)x.lineTo(i,1180+14*Math.sin(i/60));x.lineTo(W,H);x.lineTo(0,H);x.fill();
+ x.fillStyle='rgba(255,255,255,.16)';x.beginPath();x.moveTo(380,1180);x.bezierCurveTo(470,1150,520,1130,600,1132);x.bezierCurveTo(680,1135,720,1090,760,1084);x.lineTo(800,1084);x.bezierCurveTo(840,1100,900,1150,980,1180);x.fill();
+ x.fillStyle='#fff';x.font=F(800,76);x.fillText('Thời tiết biển Lý Sơn',60,130);
+ x.font=F(500,34);x.fillStyle='#d6e7ee';x.fillText('Tàu Sa Kỳ – Lý Sơn 3 ngày tới · cập nhật '+tstr(GEN),60,185);
+ const col={g:'#11795f',w:'#b86f00',s:'#cc3520',n:'#7d8b92'};
+ let y=230;for(const d of DT.slice(0,3)){const s=g(d,'vrsb'),st=LM.dayStatus(s),dl=D.L.daily;const w=windTxt(d);
+  x.fillStyle='#fff';x.beginPath();x.roundRect(50,y,W-100,270,28);x.fill();
+  x.fillStyle='#4b606b';x.font=F(700,34);x.fillText(dayName(d)+(d.k<2?', '+dn(d.date):''),90,y+60);
+  await drawIcon(x,stIc(st.k),90,y+85,86,col[st.k]);
+  x.fillStyle=col[st.k];x.font=F(800,st.t.length>14?44:60);x.fillText(st.t,195,y+150);
+  x.fillStyle='#4b606b';x.font=F(500,30);x.fillText('Khả năng có tàu khách: '+pct(s.p),195,y+195);
+  await drawIcon(x,'wind',90,y+212,40,'#0d4a63');x.fillStyle='#0c1d26';x.font=F(700,32);x.fillText('Gió cấp '+(w.lv??'–')+(w.more?' ('+w.more+')':''),140,y+244);
+  const pp=dl.precipitation_probability_max[d.di];await drawIcon(x,'wave',560,y+212,40,'#0d4a63');x.fillText('Sóng '+(d.hs?f1(d.hs[1])+' m':'–'),610,y+244);
+  await drawIcon(x,rainIc(pp,dl.weather_code[d.di]),830,y+212,40,'#0d4a63');x.font=F(700,28);x.fillText(rainTxt(pp,dl.precipitation_sum[d.di]),878,y+244);
+  y+=300}
+ x.fillStyle='#fff';x.font=F(700,34);x.fillText('Xem 14 ngày tới, lịch tàu, thủy triều:',60,y+50);
+ x.fillStyle='#ffd166';x.font=F(700,34);x.fillText(SITE.replace(/^https?:\/\//,'').replace(/\/$/,''),60,y+100);
+ x.fillStyle='#fff';x.font=F(500,30);x.fillText('Đặc sản DORI Lý Sơn · Vé tàu, tour: DORI Travel '+DORI_TEL,60,H-60);
+ return new Promise(r=>c.toBlob(r,'image/png'));
+}
+$('share').onclick=()=>{if(!DT)return;shmsg('');$('shprev').style.display='none';const d=$('sheet');if(d.showModal)d.showModal();else d.setAttribute('open','')};
 $('sheet').addEventListener('click',async e=>{const b=e.target.closest('[data-sh]');if(e.target===$('sheet')){$('sheet').close();return}if(!b)return;const k=b.dataset.sh,t=shareText(),u=encodeURIComponent(SITE);
  if(k==='close'){$('sheet').close();return}
+ if(k==='img'){shmsg('Đang tạo ảnh…');const blob=await makeImage();const file=new File([blob],'thoi-tiet-bien-ly-son.png',{type:'image/png'});
+  $('shprev').src=URL.createObjectURL(blob);$('shprev').style.display='block';
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:t});shmsg('');return}}catch(e2){shmsg('');return}
+  const a=document.createElement('a');a.href=$('shprev').src;a.download=file.name;document.body.appendChild(a);a.click();a.remove();shmsg('Đã tải ảnh về máy. Mở Zalo hoặc Facebook rồi gửi ảnh này.');return}
  if(k==='fb'){window.open('https://www.facebook.com/sharer/sharer.php?u='+u,'_blank','noopener');return}
  if(k==='mess'){if(mobile){location.href='fb-messenger://share/?link='+u;return}await copyT(t);shmsg('Đã chép nội dung. Dán vào Messenger.');window.open('https://www.messenger.com/','_blank','noopener');return}
  if(k==='zalo'){await copyT(t);shmsg('Đã chép nội dung. Mở Zalo, chọn người nhận rồi dán vào.');if(mobile)setTimeout(()=>{location.href='zalo://'},400);else window.open('https://chat.zalo.me/','_blank','noopener');return}
  if(k==='tiktok'){await copyT(t);shmsg('Đã chép nội dung. Mở TikTok, dán vào tin nhắn hoặc phần mô tả.');if(mobile)setTimeout(()=>{location.href='snssdk1233://'},400);else window.open('https://www.tiktok.com/messages','_blank','noopener');return}
  if(k==='sms'){location.href='sms:?&body='+encodeURIComponent(t);return}
  if(k==='copy'){shmsg(await copyT(t)?'Đã chép nội dung, dán vào nơi bạn muốn gửi.':'Không chép được.');return}
- if(k==='native'){try{if(navigator.share){await navigator.share({title:'Thời tiết biển Lý Sơn',text:t,url:SITE});return}}catch(e2){return}shmsg(await copyT(t)?'Máy này không có bảng chia sẻ. Đã chép nội dung.':'Không chia sẻ được.')}
+ if(k==='native'){try{if(navigator.share){await navigator.share({title:'Thời tiết biển Lý Sơn',text:t.replace(/\nXem chi tiết: .*$/,''),url:SITE});return}}catch(e2){return}shmsg(await copyT(t)?'Máy này không có bảng chia sẻ. Đã chép nội dung.':'Không chia sẻ được.')}
 });
 
 // bản đồ Windy
 const OV=[['wind','Gió'],['gust','Gió giật'],['waves','Sóng'],['rain','Mưa']];let ov='wind';
 const setWindy=()=>{$('windy').src='https://embed.windy.com/embed2.html?lat=15.32&lon=109.02&detailLat=15.38&detailLon=109.12&zoom=8&level=surface&overlay='+ov+'&product=ecmwf&marker=true&calendar=now&type=map&location=coordinates&detail=true&metricWind=bft&metricTemp=%C2%B0C&radarRange=-1';
- $('wbtn').innerHTML=OV.map(([k,n])=>'<button data-ov="'+k+'" aria-pressed="'+(k===ov)+'">'+n+'</button>').join('')+'<a href="https://www.windy.com/15.380/109.120?'+ov+',15.32,109.02,9" target="_blank" rel="noopener"><button>Mở Windy</button></a>'};
+ $('wbtn').innerHTML=OV.map(([k,n])=>'<button data-ov="'+k+'" aria-pressed="'+(k===ov)+'">'+n+'</button>').join('')+'<a class="btn" href="https://www.windy.com/15.380/109.120?'+ov+',15.32,109.02,9" target="_blank" rel="noopener">Mở Windy</a>'};
 $('wbtn').addEventListener('click',e=>{const b=e.target.closest('[data-ov]');if(b){ov=b.dataset.ov;setWindy()}});
 setWindy();
 
