@@ -31,6 +31,7 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm test
       - name: Lấy dữ liệu và tính dự báo
+        id: upd
         env:
           OM_KEY: ${{ secrets.OM_KEY }}
           WINDY_KEY: ${{ secrets.WINDY_KEY }}
@@ -45,12 +46,24 @@ jobs:
           git config user.name "lyson-bot"
           git config user.email "lyson-bot@users.noreply.github.com"
           git add state/
-          git diff --cached --quiet || git commit -m "Cập nhật lịch sử dự báo" && git push || true
+          git diff --cached --quiet || (git commit -m "Cập nhật lịch sử dự báo" && (git push || (git pull --rebase && git push))) || true
       - name: Ảnh xem trước khi chia sẻ
+        if: steps.upd.outputs.ok == 'true'
         run: (python3 -c "import PIL" 2>/dev/null || pip install --quiet pillow) && python3 scripts/og.py || echo "Không vẽ được ảnh xem trước"
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - if: steps.upd.outputs.ok == 'true'
+        uses: actions/configure-pages@v5
+      - if: steps.upd.outputs.ok == 'true'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: site
+      # GitHub đôi khi đăng trang lỗi tạm thời: thử lại sau 1 phút
       - id: deploy
+        if: steps.upd.outputs.ok == 'true'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - if: steps.upd.outputs.ok == 'true' && steps.deploy.outcome == 'failure'
+        run: sleep 60
+      - id: deploy2
+        if: steps.upd.outputs.ok == 'true' && steps.deploy.outcome == 'failure'
+        continue-on-error: true
         uses: actions/deploy-pages@v4
