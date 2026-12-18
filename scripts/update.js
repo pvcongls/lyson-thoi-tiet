@@ -18,9 +18,11 @@ async function get(url,opt={},kind='json',tries=3){
  for(let k=1;k<=tries;k++){
   try{const r=await fetch(url,{...opt,headers:{...UA,...(opt.headers||{})},signal:AbortSignal.timeout(45000)});
    if(r.status===404)return null;
-   if(!r.ok)throw new Error('HTTP '+r.status);
+   if(!r.ok){const e=new Error('HTTP '+r.status);e.status=r.status;throw e}
    return kind==='json'?await r.json():kind==='buf'?Buffer.from(await r.arrayBuffer()):await r.text();
-  }catch(e){if(k===tries)throw new Error(url.split('?')[0]+': '+e.message);await new Promise(s=>setTimeout(s,3000*k))}
+  }catch(e){if(k===tries)throw new Error(url.split('?')[0]+': '+e.message);
+   /* 429 = nguồn đang quá tải: chờ lâu hơn rồi thử lại */
+   await new Promise(s=>setTimeout(s,e.status===429?20000*k:3000*k))}
  }
 }
 const safe=async(name,fn)=>{try{return await fn()}catch(e){errors.push(name+': '+e.message);log('LỖI',name,e.message);return null}};
@@ -82,16 +84,19 @@ async function reports(){
  return {byDate,recent:rows.slice(-60).reverse().map(x=>({d:x.d,tau:x.tau,gio:x.gio,song:x.song,mua:x.mua,noi:x.noi||null,note:(x.note||'').slice(0,200),at:x.at}))};
 }
 
+const setOut=(k,v)=>{if(ENV.GITHUB_OUTPUT)fs.appendFileSync(ENV.GITHUB_OUTPUT,k+'='+v+'\n')};
 async function main(){
  fs.mkdirSync(OUT,{recursive:true});fs.mkdirSync(ST,{recursive:true});
  const U=M.urls({omKey:ENV.OM_KEY||''});
  const dTr=[addDays(today,-1),today,addDays(today,1),addDays(today,2)];
  const [f,m,e,dm,sea,trips,w,off,rep]=await Promise.all([
-  safe('Dự báo điểm',()=>get(U.forecast)),safe('Sóng biển',()=>get(U.marine)),safe('Tổ hợp gió',()=>get(U.ensemble)),safe('Các mô hình gió',()=>get(U.models)),
+  safe('Dự báo điểm',()=>get(U.forecast,{},'json',4)),safe('Sóng biển',()=>get(U.marine)),safe('Tổ hợp gió',()=>get(U.ensemble)),safe('Các mô hình gió',()=>get(U.models,{},'json',4)),
   safe('Thủy triều, nhiệt độ nước',()=>get(U.sea)),safe('Lịch tàu cảng',()=>LRN.portTrips(dTr)),
   ENV.WINDY_KEY?safe('Windy API',()=>M.windyFetch(ENV.WINDY_KEY,(u,o)=>fetch(u,{...o,signal:AbortSignal.timeout(45000)}))):null,
   official(),safe('Sổ thực tế',reports)]);
- if(!f){const prev=readJ(path.join(OUT,'latest.json'),null);if(prev){prev.errors=errors;prev.stale=true;fs.writeFileSync(path.join(OUT,'latest.json'),JSON.stringify(prev));}throw new Error('Không lấy được dự báo điểm: '+errors.join('; '))}
+ if(!f){
+  /* Nguồn tạm hỏng: giữ nguyên trang đang chạy, không đăng bản mới, không báo lỗi */
+  log('Tạm bỏ qua lần này, giữ trang cũ:',errors.join('; '));setOut('ok','false');return}
 
  // Lịch tàu thật và lịch sử xuất cảng
  const TS=readJ(path.join(ST,'trips.json'),{start:'2025-12-02',code:'',days:{}});
@@ -127,6 +132,7 @@ async function main(){
 
  latest.narrative=M.narrative(D,DT,off.O,off.src);fs.writeFileSync(path.join(OUT,'latest.json'),JSON.stringify(latest));
  await notify(summary,off,latest.narrative);
+ setOut('ok','true');
  log('Xong.',summary.slice(0,2).map(s=>s.date+' VR-SB '+Math.round((s.v.vrsb.p??0)*100)+'%').join(' | '),errors.length?'Lỗi: '+errors.join('; '):'');
 }
 
