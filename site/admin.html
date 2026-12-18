@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Quản trị · Thời tiết biển Lý Sơn</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef4f6,#0b1419);--card:light-dark(#fff,#142229);--ink:light-dark(#0c1d26,#e8f0f3);--mut:light-dark(#4b606b,#a3b6bf);--line:light-dark(#d5e0e5,#263a44)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:18px 14px 40px}h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+textarea{width:100%;min-height:190px;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button,a.b{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;margin:4px 6px 0 0}
+button.p{background:#b3261e;color:#fff;border-color:#b3261e}.m{color:var(--mut);font-size:14px}
+.ok{color:#11795f;font-weight:700}.bad{color:#cc3520;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <h1>Quản trị</h1>
+ <div class="m">Trang dành cho DORI. Không có thông tin riêng của người dùng ở đây.</div>
+
+ <div class="card"><h2>Tình trạng số liệu</h2><div id="st">Đang tải…</div></div>
+
+ <div class="card">
+  <h2>Tin nhắn soạn sẵn</h2>
+  <div class="m">Gửi cho người đã đăng ký nhận tin (danh sách nằm trong Google Trang tính), hoặc đăng lên nhóm Zalo, Fanpage.</div>
+  <textarea id="msg"></textarea>
+  <button class="p" id="cp">Chép tin nhắn</button><span id="cpm" class="m"></span>
+ </div>
+
+ <div class="card">
+  <h2>Lối tắt</h2>
+  <a class="b" href="https://docs.google.com/spreadsheets/d/1vlkD7HKY6Wsxb8STARcXc811hrk2L6PhWs0S8IzXs8w/edit" target="_blank" rel="noopener">Danh sách đăng ký, thực tế, góp ý</a>
+  <a class="b" href="https://docs.google.com/forms/d/1kefJu0ZMedYMRnAjVAxkgDez18WsinEqqB-anfqKJm4/edit" target="_blank" rel="noopener">Biểu mẫu Google</a>
+  <a class="b" href="https://github.com/pvcongls/lyson-thoi-tiet/actions" target="_blank" rel="noopener">Các lần cập nhật tự động</a>
+  <a class="b" href="https://github.com/pvcongls/lyson-thoi-tiet/settings/pages" target="_blank" rel="noopener">Cài đặt tên miền</a>
+  <a class="b" href="https://github.com/pvcongls/lyson-thoi-tiet/settings/secrets/actions" target="_blank" rel="noopener">Khóa Telegram, Windy</a>
+  <a class="b" href="./">Xem trang chính</a>
+ </div>
+</div>
+<script src="model.js?v=6"></script>
+<script>
+(async()=>{
+ const LM=window.LysonModel,$=id=>document.getElementById(id);
+ const t=x=>new Date(x).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'});
+ try{
+  const j=await (await fetch('data/latest.json',{cache:'no-store'})).json();
+  const D=LM.build(j.raw.f,j.raw.m,j.raw.e,j.raw.w,j.raw.dm,j.raw.sea);const O=j.official.O||{byDate:{}};if(j.trips)O.trips=j.trips.byDate;if(j.coef)O.coef=j.coef;
+  const DT=LM.dayTable(D,LM.DEF_V,O);const g=(d,id)=>d.vs.find(x=>x.v.id===id);
+  const age=(Date.now()-Date.parse(j.generatedAt))/36e5;
+  $('st').innerHTML='Cập nhật lúc <b>'+t(j.generatedAt)+'</b> '+(age>2?'<span class="bad">(đã cũ '+age.toFixed(1)+' giờ)</span>':'<span class="ok">(mới)</span>')+
+   '<br>Nguồn lỗi: '+(j.errors&&j.errors.length?'<span class="bad">'+j.errors.join('; ')+'</span>':'<span class="ok">không có</span>')+
+   '<br>Lịch tàu cảng: '+(j.trips?'<span class="ok">lấy được</span>':'<span class="bad">chưa lấy được</span>')+
+   (j.coef?'<br>Nguyên lý học từ '+j.coef.n+' ngày thực tế, đúng '+Math.round(j.coef.acc*100)+'%, học lúc '+t(j.coef.at):'');
+  const lines=DT.slice(0,3).map(d=>{const s=g(d,'vrsb'),st=LM.dayStatus(s);return (d.k===0?'Hôm nay':d.k===1?'Ngày mai':LM.dn(d.date))+' ('+LM.dn(d.date).split(' ').pop()+'): '+st.t.toLowerCase()+(s.p!=null?' (khả năng có tàu '+Math.round(s.p*100)+'%)':'')+', gió cấp '+(LM.bft(d.wind)??'–')});
+  const site=location.origin+location.pathname.replace(/admin\.html$/,'');
+  $('msg').value='THỜI TIẾT BIỂN LÝ SƠN\n'+lines.join('\n')+'\n\n'+(LM.narrative(D,DT,O,j.official.src).filter(x=>x.startsWith('Sắp')).join('\n')||'')+'\nXem chi tiết: '+site+'\nĐặt vé tàu, tour: DORI Travel 0766 722 788';
+ }catch(e){$('st').textContent='Chưa tải được số liệu: '+e.message}
+ $('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').value);$('cpm').textContent=' Đã chép.'}catch(e){$('msg').select();document.execCommand('copy');$('cpm').textContent=' Đã chép.'}};
+})();
+</script>
+</body>
+</html>
