@@ -9,7 +9,7 @@ const lvMs=l=>l<=0?0:BF[Math.min(l,12)-1];
 const DEF_V=[
  {id:'vrsb',n:'Tàu khách',wind:6,gust:9,hs:3.0},
  {id:'hc3',n:'Tàu hàng',wind:6,gust:9,hs:3.5},
- {id:'vrsi',n:'Tàu ra Đảo Bé',wind:6,gust:8,hs:2.0}];
+ {id:'vrsi',n:'Cano Đảo Bé',wind:6,gust:8,hs:2.0}];
 const OFF_BIGWAVE=3.5, OFF_BIGWAVE_CAP=.3, P_MAX=.97;
 /* Khung giờ theo lịch tàu: chuyến sáng xuất bến 7h30–8h (xét gió từ 6h đến 10h),
    chuyến chiều muộn nhất 15h, cập bến khoảng 16h (xét gió từ 12h đến 16h) */
@@ -160,6 +160,12 @@ function tripDay(D,date,O,now=Date.now(),C=COEF0){
  return r;
 }
 
+/* Gió đại diện từng giờ (trung vị có trọng số của mọi kịch bản) để vẽ biểu đồ */
+function windHourly(D){
+ const sc=scenarios(D);
+ return D.T.map((_,i)=>{const pts=[];for(const x of sc){const v=x.s[i];if(v!=null)pts.push([v*x.k,x.w])}
+  if(!pts.length)return null;pts.sort((a,b)=>a[0]-b[0]);const tot=pts.reduce((s,x)=>s+x[1],0);let c=0;for(const [v,w] of pts){c+=w;if(c>=tot/2)return v}return pts[pts.length-1][0]});
+}
 /* Gió đại diện của một ngày: gộp tất cả kịch bản (một nửa trọng số cho tổ hợp, một nửa cho các mô hình đơn) */
 function dayWind(D,date,a,b){
  const ix=hoursOf(D,date,a,b);
@@ -209,15 +215,15 @@ const STATUS=p=>p==null?{k:'n',t:'Chưa rõ'}:p>=.7?{k:'g',t:'CÓ TÀU'}:p>=.4?{
 /* Trạng thái của cả ngày dựa trên chuyến sáng, chuyến chiều và khả năng có ít nhất một chuyến */
 function dayStatus(r){
  const a=r.sl[0].p,b=r.sl[1].p,y=r.p??Math.max(a??0,b??0);
- if(a==null&&b==null)return {k:'n',t:'CHƯA RÕ',s:'chưa rõ'};
- if((a??0)>=.7&&(b??0)>=.7)return {k:'g',t:'CÓ TÀU',s:'có tàu'};
- if(y<.3)return {k:'s',t:'TÀU NGHỈ',s:'nghỉ'};
- if((a??0)>=.6&&(b??1)<.4)return {k:'w',t:'CHỈ CÓ TÀU SÁNG',s:'chỉ có chuyến sáng'};
- if((b??0)>=.6&&(a??1)<.4)return {k:'w',t:'CHỈ CÓ TÀU CHIỀU',s:'chỉ có chuyến chiều'};
- if(y>=.7)return {k:'w',t:'CÓ TÀU, CÓ THỂ BỚT CHUYẾN',s:'có thể bớt chuyến'};
- if((b??0)<.3&&(a??0)>=.3&&(a??0)-(b??0)>=.15)return {k:'w',t:'CHIỀU NGHỈ, SÁNG CHƯA CHẮC',s:'chiều nghỉ, sáng chưa chắc'};
- if((a??0)<.3&&(b??0)>=.3&&(b??0)-(a??0)>=.15)return {k:'w',t:'SÁNG NGHỈ, CHIỀU CHƯA CHẮC',s:'sáng nghỉ, chiều chưa chắc'};
- return {k:'w',t:'CÓ THỂ NGHỈ',s:'có thể nghỉ'};
+ if(a==null&&b==null)return {k:'n',t:'CHƯA RÕ',s:'chưa rõ',sh:'Chưa rõ'};
+ if((a??0)>=.7&&(b??0)>=.7)return {k:'g',t:'CÓ TÀU',s:'có tàu',sh:'Có tàu'};
+ if(y<.3)return {k:'s',t:'TÀU NGHỈ',s:'nghỉ',sh:'Tàu nghỉ'};
+ if((a??0)>=.6&&(b??1)<.4)return {k:'w',t:'CHỈ CÓ TÀU SÁNG',s:'chỉ có chuyến sáng',sh:'Chỉ chuyến sáng'};
+ if((b??0)>=.6&&(a??1)<.4)return {k:'w',t:'CHỈ CÓ TÀU CHIỀU',s:'chỉ có chuyến chiều',sh:'Chỉ chuyến chiều'};
+ if(y>=.7)return {k:'w',t:'CÓ TÀU, CÓ THỂ BỚT CHUYẾN',s:'có thể bớt chuyến',sh:'Có thể bớt chuyến'};
+ if((b??0)<.3&&(a??0)>=.3&&(a??0)-(b??0)>=.15)return {k:'w',t:'CHIỀU NGHỈ, SÁNG CHƯA CHẮC',s:'chiều nghỉ, sáng chưa chắc',sh:'Chiều nghỉ'};
+ if((a??0)<.3&&(b??0)>=.3&&(b??0)-(a??0)>=.15)return {k:'w',t:'SÁNG NGHỈ, CHIỀU CHƯA CHẮC',s:'sáng nghỉ, chiều chưa chắc',sh:'Sáng nghỉ'};
+ return {k:'w',t:'CÓ THỂ NGHỈ',s:'có thể nghỉ',sh:'Có thể nghỉ'};
 }
 const dn=d=>{const x=new Date(d+'T12:00:00Z');return ['Chủ nhật','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'][x.getUTCDay()]+' '+x.getUTCDate()+'/'+(x.getUTCMonth()+1)};
 
@@ -237,7 +243,7 @@ function narrative(D,DT,O,src){
  return lines;
 }
 
-const api={COEF0,SCALE,WIN,tripDay,seaDay,neOf,sig,narrative,dayStatus,dayWind,STATUS,WINDWORD,dn,OFF_BIGWAVE,P_MAX,LYSON,SAKY,MPTS,BF,bft,lvMs,DEF_V,SLOTS,DAY,DET,TZ,DAYS,tms,vnToday,phi,qtl,urls,windyFetch,build,dayTable};
+const api={windHourly,COEF0,SCALE,WIN,tripDay,seaDay,neOf,sig,narrative,dayStatus,dayWind,STATUS,WINDWORD,dn,OFF_BIGWAVE,P_MAX,LYSON,SAKY,MPTS,BF,bft,lvMs,DEF_V,SLOTS,DAY,DET,TZ,DAYS,tms,vnToday,phi,qtl,urls,windyFetch,build,dayTable};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 if(typeof globalThis!=='undefined')globalThis.LysonModel=api;
 })();
