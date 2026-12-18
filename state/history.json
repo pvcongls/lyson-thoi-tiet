@@ -109,15 +109,24 @@
    0.97,
    0.97
   ],
-  "official": null,
+  "official": {
+   "wind": 7,
+   "gust": 9,
+   "hs": 2.5,
+   "hsLow": 1.5,
+   "stop": false,
+   "src": [
+    "Bản tin biển 24h"
+   ]
+  },
   "d0_morning": {
-   "vrsb": 0.97,
-   "hc3": 0.9409,
-   "vrsi": 0.8245
+   "vrsb": 0.2,
+   "hc3": 0.194,
+   "vrsi": 0.1275
   },
   "d0_morning_sl": [
-   0.97,
-   0.97
+   0.15,
+   0.15
   ]
  }
 }
