@@ -3,6 +3,7 @@ name: Cập nhật thời tiết Lý Sơn
 on:
   schedule:
     - cron: "*/30 * * * *"   # 30 phút một lần (giờ UTC; GitHub có thể chạy trễ vài phút)
+    - cron: "10,20,40 1,8 * * *"   # thêm quanh giờ tàu 8h và 15h (giờ Việt Nam) để thấy sớm tàu đã xuất cảng chưa
   workflow_dispatch: {}       # cho phép bấm chạy tay
   push:
     branches: [main]
