@@ -110,13 +110,14 @@
    0.97
   ],
   "official": {
-   "wind": 5,
-   "gust": null,
-   "hs": 1.5,
-   "hsLow": 1.5,
+   "wind": 8,
+   "gust": 9,
+   "hs": 5,
+   "hsLow": 3,
    "stop": false,
    "src": [
-    "Bản tin biển 24h"
+    "Bản tin biển 24h",
+    "Tin gió mạnh sóng lớn"
    ]
   },
   "d0_morning": {
