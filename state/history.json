@@ -139,6 +139,16 @@
   "dm1_evening_sl": [
    0.003338299153399528,
    0.00006422333390627776
-  ]
+  ],
+  "official": {
+   "wind": 7,
+   "gust": 9,
+   "hs": 5,
+   "hsLow": 3,
+   "stop": false,
+   "src": [
+    "Tin gió mạnh sóng lớn"
+   ]
+  }
  }
 }
