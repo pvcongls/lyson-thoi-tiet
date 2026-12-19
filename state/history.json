@@ -110,9 +110,9 @@
    0.97
   ],
   "official": {
-   "wind": 7,
-   "gust": 9,
-   "hs": 2.5,
+   "wind": 5,
+   "gust": null,
+   "hs": 1.5,
    "hsLow": 1.5,
    "stop": false,
    "src": [
