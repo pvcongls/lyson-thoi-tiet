@@ -454,7 +454,7 @@ footer .fd{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:10
 </div>
 </footer>
 
-<script src="model.js?v=7"></script>
+<script src="model.js?v=8"></script>
 <script>
 {
 const LM=window.LysonModel;
@@ -808,7 +808,7 @@ function plan(){
  const n=ib-io;let best=null;for(let o=0;o+n<DD.length&&o<8;o++){const q=n===0?P(DD[o],'M')*P(DD[o],'A'):P(DD[o])*P(DD[o+n]);if(!best||q>best.q)best={o,q}}
  if(best&&best.o!==io&&best.q-all>=.15)h+='<div class="iw">'+ic('route','tg')+'Gợi ý: ra đảo <b>'+dayLow(DD[best.o])+'</b>, về <b>'+dayLow(DD[best.o+n])+'</b> (khả năng đi về đúng lịch '+pct(best.q)+'). <button class="btn" id="pUse" style="min-height:40px">Chọn lịch này</button></div>';
  if(!same&&pB<.4){const early=DD.slice(io+1,ib).filter(d=>P(d)>=.7).pop(),late=DD.slice(ib+1).find(d=>P(d)>=.7);
-  h+='<div class="iw">'+ic('alert','ts')+'<span>Ngày về có thể không có tàu.'+(early?' Về sớm hơn vào <b>'+dayLow(early)+'</b>':'')+(early&&late?', hoặc':'')+(late?' chuẩn bị ở thêm đến <b>'+dayLow(late)+'</b>':'')+'.</span></div>'}
+  h+='<div class="iw">'+ic('alert','ts')+'<span>Ngày về có thể không có tàu.'+(early?' Về sớm hơn vào <b>'+dayLow(early)+'</b>':'')+(early&&late?', hoặc chuẩn bị':late?' Chuẩn bị':'')+(late?' ở thêm đến <b>'+dayLow(late)+'</b>':'')+(early||late?'.':'')+'</span></div>'}
  const msg='Chào DORI Travel, tôi muốn đặt vé tàu Sa Kỳ – Lý Sơn: ra đảo '+dn(DD[io].date)+', về '+dn(DD[ib].date)+'. Số người: ';
  h+='<div class="row-b"><a class="btn pri" href="sms:0766722788'+(iOS?'&':'?')+'body='+encodeURIComponent(msg)+'">'+ic('ticket')+'Nhắn tin giữ vé lịch này</a><a class="btn" href="https://zalo.me/0766722788" target="_blank" rel="noopener" id="pZalo">'+ic('chat')+'Gửi qua Zalo</a></div><div class="small" id="pMsg"></div>';
  $('pRes').innerHTML=h;
