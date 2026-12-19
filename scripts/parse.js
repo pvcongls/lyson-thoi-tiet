@@ -53,8 +53,19 @@ function parseSea24h(html){
  let seg=text.slice(zm.index,zm.index+700);
  const end=seg.search(/Sóng\s+cao[^.\n]*[.\n]/i);
  if(end>=0){const m=seg.slice(end).match(/Sóng\s+cao[^.\n]*/i);seg=seg.slice(0,end+m[0].length)}
- const c=parseConditions(seg.replace(/\(.*?\)/g,' ').replace(/trong mưa dông[^.]*\./gi,'.'));
- return {ok:c.wind!=null||c.hs!=null,date,...c,text:flat(seg).slice(0,400)};
+ const clean=flat(seg.replace(/\(.*?\)/g,' ').replace(/trong mưa dông[^.]*\./gi,'.'));
+ /* "Từ chiều…", "Từ đêm…": phần sau chỉ áp cho chuyến chiều, hoặc cho đêm nay (ảnh hưởng ngày mai) */
+ const sp=clean.match(/(?:\bTừ\s+|(?:^|[.;]\s*))(chiều tối|chiều|trưa|tối|đêm)(?:\s+nay|\s+mai)?\s+(?:gió|có|biển|sóng|tăng|chuyển|mạnh|vùng)/i);
+ let c=parseConditions(clean),later=null;
+ if(sp&&sp.index>0){
+  const before=parseConditions(clean.slice(0,sp.index)),after=parseConditions(clean.slice(sp.index));
+  if(before.wind!=null&&after.wind!=null){
+   const when=sp[1].toLowerCase(),night=/tối|đêm/.test(when);
+   if(before.hs==null&&after.hs!=null){before.hs=after.hsLow;before.hsLow=after.hsLow}
+   later={when,night,...after};c={...before,storm:before.storm||after.storm};
+  }
+ }
+ return {ok:c.wind!=null||c.hs!=null,date,...c,later,text:flat(seg).slice(0,400)};
 }
 
 /* PDF "Tin dự báo gió mạnh, sóng lớn và mưa dông trên biển" (đã chuyển thành văn bản) */
@@ -97,6 +108,20 @@ function parseWarningHtml(html,year){
   if(/^(📍\s*)?(Cảnh báo|Ngoài ra)/i.test(line)||/Cảnh báo:|Ngoài ra:/.test(line)){
    const d=dOf(line.split(/[,;]/)[0]+' '+(line.match(/ngày và đêm \d{1,2}\/\d{1,2}|đêm \d{1,2}\/\d{1,2}|ngày \d{1,2}\/\d{1,2}/i)||[''])[0])||cur;
    for(const cl of stripStorms(line).split(/;|\.\s/)){const zm=cl.match(/vùng biển[^,]*?(?=\s+có\s)|khu vực[^,]*?(?=\s+có\s)/i);if(zm&&coversQN(zm[0])&&/cấp\s*\d/i.test(cl))add(d,zm[0],parseConditions(cl),'cảnh báo')}}
+ }
+ /* Dạng bảng: "Ngày và đêm 19/12 …", "Đêm 19/12 Từ Nam Quảng Trị đến Quảng Ngãi … cấp 6-7" */
+ if(!Object.keys(byDate).length){
+  const fc=body.search(/Dự báo diễn biến/i);const tb=fc>=0?body.slice(fc):body;
+  const cut=tb.search(/Ngoài ra/i);const tbl=flat(cut>0?tb.slice(0,cut):tb);
+  const hd=[...tbl.matchAll(/(Ngày và đêm|Ngày|Đêm)\s+(\d{1,2})\/(\d{1,2})/g)];
+  hd.forEach((h,i)=>{const chunk=tbl.slice(h.index+h[0].length,i+1<hd.length?hd[i+1].index:undefined);
+   const d0=`${y}-${h[3].padStart(2,'0')}-${h[2].padStart(2,'0')}`,d1=new Date(Date.parse(d0+'T00:00:00Z')+864e5).toISOString().slice(0,10);
+   const zm=chunk.match(/(?:Từ\s+)?(?:Nam\s+|Bắc\s+)?[A-ZĐ][a-zà-ỹđ]+(?:\s+[A-ZĐ][a-zà-ỹđ]+)*\s+đến\s+(?:Nam\s+|Bắc\s+)?[A-ZĐ][a-zà-ỹđ]+(?:\s+[A-ZĐ][a-zà-ỹđ]+)*|đặc khu Lý Sơn|Quảng Ngãi/);
+   if(!zm||!coversQN(zm[0]))return;
+   let s=chunk.slice(zm.index+zm[0].length);const wv=s.match(/\d+[,.]\d+\s*[-–]\s*\d+[,.]\d+/);if(wv)s=s.slice(0,wv.index+wv[0].length);else s=s.slice(0,220);
+   if(!/cấp\s*\d/i.test(s))return;const c=parseConditions(stripStorms(s));
+   if(/^Đêm/.test(h[1]))add(d1,zm[0],c,'bảng (đêm '+h[2]+'/'+h[3]+')');else{add(d0,zm[0],c,'bảng');if(/đêm/.test(h[1]))add(d1,zm[0],c,'bảng (đêm)')}
+  });
  }
  const obs=[...body.matchAll(/trạm\s+Lý\s+Sơn[^.;]*?cấp\s*(\d{1,2})(?:[^.;]*?giật\s+cấp\s*(\d{1,2}))?/gi)].map(x=>({wind:+x[1],gust:x[2]?+x[2]:null}));
  const risk=body.match(/Cấp độ rủi ro thiên tai[^.\n]*?cấp\s*(\d)/i);
