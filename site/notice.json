@@ -1,0 +1,8 @@
+{
+ "huong_dan": "Thông báo nhanh hiện trên đầu trang. Viết vào text. kind: info (trắng) hoặc warn (đỏ). until: ngày hết hiện, dạng 2026-12-31. Để trống text thì không hiện.",
+ "text": "",
+ "kind": "info",
+ "link": "",
+ "linkText": "",
+ "until": ""
+}
