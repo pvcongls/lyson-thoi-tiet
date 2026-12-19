@@ -238,7 +238,7 @@ function narrative(D,DT,O,src){
   else if(st.k!=='g'&&r0==='sóng')t+=' Lý do: sóng lớn.';
   if(lv!=null)t+=' Gió mạnh nhất ban ngày khoảng cấp '+lv+'.';
   lines.push(t)});
- const bad=DT.filter(d=>d.k>=2&&g(d,'vrsb').p!=null&&g(d,'vrsb').p<.4);
+ const bad=DT.filter(d=>d.k>=1&&g(d,'vrsb').p!=null&&g(d,'vrsb').p<.4);
  if(bad.length){const f=bad[0];const run=[];for(const x of DT){if(x.date<f.date)continue;const q=g(x,'vrsb').p;if(q!=null&&q<.4)run.push(x.date);else break}
   lines.push('Sắp có đợt gió mạnh: '+(run.length>1?'từ '+dn(run[0])+' đến '+dn(run[run.length-1]):dn(f.date))+' tàu nhiều khả năng nghỉ. Nên đi lại, chở hàng trước '+dn(f.date)+'.');}
  return lines;
