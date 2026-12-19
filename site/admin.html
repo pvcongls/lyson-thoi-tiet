@@ -23,6 +23,15 @@ button.p{background:#b3261e;color:#fff;border-color:#b3261e}.m{color:var(--mut);
 
  <div class="card"><h2>Tình trạng số liệu</h2><div id="st">Đang tải…</div></div>
 
+ <div class="card"><h2>Dự đoán đúng bao nhiêu (30 ngày qua)</h2><div id="acc">Đang tính…</div></div>
+
+ <div class="card">
+  <h2>Thông báo nhanh trên đầu trang</h2>
+  <div class="m">Dùng khi cảng báo đột xuất, có khuyến mãi vé, tour. Bấm "Sửa thông báo", viết vào dòng "text", rồi bấm "Commit changes". Trang chính tự hiện sau khoảng 2 phút. Xóa chữ trong "text" để tắt.</div>
+  <div id="nt" style="margin-top:8px"></div>
+  <a class="b" href="https://github.com/pvcongls/lyson-thoi-tiet/edit/main/site/notice.json" target="_blank" rel="noopener">Sửa thông báo</a>
+ </div>
+
  <div class="card">
   <h2>Tin nhắn soạn sẵn</h2>
   <div class="m">Gửi cho người đã đăng ký nhận tin (danh sách nằm trong Google Trang tính), hoặc đăng lên nhóm Zalo, Fanpage.</div>
@@ -31,7 +40,17 @@ button.p{background:#b3261e;color:#fff;border-color:#b3261e}.m{color:var(--mut);
  </div>
 
  <div class="card">
+  <h2>Mã QR để in</h2>
+  <div class="m">In dán ở quầy vé, cửa hàng DORI, homestay, xe điện. Khách quét là mở trang.</div>
+  <img id="qr" alt="Mã QR mở trang thời tiết biển Lý Sơn" width="220" height="220" style="background:#fff;padding:10px;border-radius:12px;margin-top:8px">
+  <div><a class="b" id="qrd" target="_blank" rel="noopener">Mở ảnh QR cỡ lớn để in</a></div>
+ </div>
+
+ <div class="card"><h2>Từng nguồn số liệu</h2><div id="src">Đang tải…</div></div>
+
+ <div class="card">
   <h2>Lối tắt</h2>
+  <a class="b" href="https://github.com/pvcongls/lyson-thoi-tiet/actions/workflows/update.yml" target="_blank" rel="noopener">Cập nhật ngay (bấm "Run workflow")</a>
   <a class="b" href="https://docs.google.com/spreadsheets/d/1vlkD7HKY6Wsxb8STARcXc811hrk2L6PhWs0S8IzXs8w/edit" target="_blank" rel="noopener">Danh sách đăng ký, thực tế, góp ý</a>
   <a class="b" href="https://docs.google.com/forms/d/1kefJu0ZMedYMRnAjVAxkgDez18WsinEqqB-anfqKJm4/edit" target="_blank" rel="noopener">Biểu mẫu Google</a>
   <a class="b" href="https://github.com/pvcongls/lyson-thoi-tiet/actions" target="_blank" rel="noopener">Các lần cập nhật tự động</a>
@@ -40,7 +59,7 @@ button.p{background:#b3261e;color:#fff;border-color:#b3261e}.m{color:var(--mut);
   <a class="b" href="./">Xem trang chính</a>
  </div>
 </div>
-<script src="model.js?v=6"></script>
+<script src="model.js?v=7"></script>
 <script>
 (async()=>{
  const LM=window.LysonModel,$=id=>document.getElementById(id);
@@ -56,8 +75,19 @@ button.p{background:#b3261e;color:#fff;border-color:#b3261e}.m{color:var(--mut);
    (j.coef?'<br>Nguyên lý học từ '+j.coef.n+' ngày thực tế, đúng '+Math.round(j.coef.acc*100)+'%, học lúc '+t(j.coef.at):'');
   const lines=DT.slice(0,3).map(d=>{const s=g(d,'vrsb'),st=LM.dayStatus(s);return (d.k===0?'Hôm nay':d.k===1?'Ngày mai':LM.dn(d.date))+' ('+LM.dn(d.date).split(' ').pop()+'): '+st.t.toLowerCase()+(s.p!=null?' (khả năng có tàu '+Math.round(s.p*100)+'%)':'')+', gió cấp '+(LM.bft(d.wind)??'–')});
   const site=location.origin+location.pathname.replace(/admin\.html$/,'');
+  /* Độ chính xác 30 ngày */
+  const H=await (await fetch('data/history.json',{cache:'no-store'})).json().catch(()=>({}));const port=j.port||{};
+  const ds=Object.keys(H).filter(d=>d<LM.vnToday()).sort().reverse().slice(0,30);let ok=0,bad=[],unk=0;
+  for(const d of ds){const h=H[d]||{},p=h.dm1_evening?.vrsb??h.d0_morning?.vrsb,c=port[d]??h.port;if(p==null||c==null){unk++;continue}const st=LM.STATUS(p).k;if(st==='w'){unk++;continue}
+   if((st==='g'&&c>0)||(st==='s'&&c===0))ok++;else bad.push(LM.dn(d)+' (đoán '+(st==='g'?'có tàu':'nghỉ')+' '+Math.round(p*100)+'%, thực tế '+(c===0?'nghỉ':'có chạy')+')')}
+  const n=ok+bad.length;$('acc').innerHTML=n?'Đúng <b class="ok">'+ok+'/'+n+'</b> ngày ('+Math.round(ok/n*100)+'%). Ngày "chưa chắc" không tính: '+unk+'.'+(bad.length?'<br>Chưa đúng: <span class="bad">'+bad.join('; ')+'</span>':''):'Chưa đủ số liệu.';
+  /* Từng nguồn */
+  const S=j.official.src||{};const nm={sea24h:'Bản tin biển 24h',warning:'Tin gió mạnh sóng lớn',news:'Tin báo chí',reports:'Bà con ghi lại'};
+  $('src').innerHTML=Object.keys(S).map(k=>{const v=S[k]||{};return (nm[k]||k)+': '+(v.ok===false||v.error?'<span class="bad">'+(v.error||v.reason||v.note||'lỗi')+'</span>':'<span class="ok">tốt</span>'+(v.text?' <span class="m">'+String(v.text).slice(0,140).replace(/</g,'&lt;')+'…</span>':''))}).join('<br>')+'<br>Lịch tàu cảng: '+(j.trips?'<span class="ok">tốt</span>':'<span class="bad">lỗi</span>');
   $('msg').value='THỜI TIẾT BIỂN LÝ SƠN\n'+lines.join('\n')+'\n\n'+(LM.narrative(D,DT,O,j.official.src).filter(x=>x.startsWith('Sắp')).join('\n')||'')+'\nXem chi tiết: '+site+'\nĐặt vé tàu, tour: DORI Travel 0766 722 788';
  }catch(e){$('st').textContent='Chưa tải được số liệu: '+e.message}
+ try{const N=await (await fetch('notice.json?t='+Date.now(),{cache:'no-store'})).json();$('nt').innerHTML=N.text?'Đang hiện: <b>'+N.text.replace(/</g,'&lt;')+'</b>'+(N.until?' (đến '+N.until+')':''):'<span class="m">Đang tắt.</span>'}catch(e){$('nt').textContent='Chưa có tệp thông báo.'}
+ const site=location.origin+location.pathname.replace(/admin\.html$/,'');const qr='https://api.qrserver.com/v1/create-qr-code/?margin=10&size=';$('qr').src=qr+'440x440&data='+encodeURIComponent(site);$('qrd').href=qr+'1200x1200&data='+encodeURIComponent(site);
  $('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').value);$('cpm').textContent=' Đã chép.'}catch(e){$('msg').select();document.execCommand('copy');$('cpm').textContent=' Đã chép.'}};
 })();
 </script>
