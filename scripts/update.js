@@ -33,13 +33,17 @@ const vnNow=new Date(now+7*36e5),today=M.vnToday(now),hourVN=vnNow.getUTCHours()
 async function official(){
  const O={byDate:{},obs:null},src={};
  const merge=(date,c,why)=>{if(!date)return;const o=O.byDate[date]||(O.byDate[date]={wind:null,gust:null,hs:null,hsLow:null,stop:false,src:[]});
-  for(const k of ['wind','gust','hs','hsLow'])if(c[k]!=null)o[k]=Math.max(o[k]??0,c[k]);o.src.push(why)};
+  for(const k of ['wind','gust','hs','hsLow','windA','gustA','hsA'])if(c[k]!=null)o[k]=Math.max(o[k]??0,c[k]);o.src.push(why)};
 
  // 1) Bản tin thời tiết biển 24h (nchmf)
  src.sea24h=await safe('Bản tin biển 24h',async()=>{
   const html=await get('https://www.nchmf.gov.vn/kttv/vi-VN/1/thoi-tiet-bien-24h-s12h3-15.html',{},'text');
   const r=P.parseSea24h(html);if(!r.ok)throw new Error(r.reason||'không đọc được số liệu');
-  if(r.date&&r.date>=addDays(today,-1))merge(r.date,r,'Bản tin biển 24h');
+  if(r.date&&r.date>=addDays(today,-1)){
+   merge(r.date,{wind:r.wind,gust:r.gust,hs:r.hs,hsLow:r.hsLow},'Bản tin biển 24h');
+   const L=r.later;if(L){if(L.night)merge(addDays(r.date,1),{wind:L.wind,gust:L.gust,hs:L.hs,hsLow:L.hsLow},'Bản tin biển 24h (từ '+L.when+' '+r.date.slice(8)+'/'+r.date.slice(5,7)+')');
+    else merge(r.date,{windA:L.wind,gustA:L.gust,hsA:L.hs},'Bản tin biển 24h (từ '+L.when+')')}
+  }
   return {...r,url:'https://www.nchmf.gov.vn/kttv/vi-VN/1/thoi-tiet-bien-24h-s12h3-15.html'};
  });
 
