@@ -141,7 +141,8 @@ function tripDay(D,date,O,now=Date.now(),C=COEF0){
  if(o){
   if(o.stop){r.pM=r.pA=r.pY=0;r.why.unshift(o.why||'có lệnh cấm tàu')}
   else if(o.wind!=null&&o.wind>=6){r.pM=Math.min(r.pM,.15);r.pA=Math.min(r.pA,.15);r.pY=Math.min(r.pY,.2);r.why.unshift('bản tin chính thức: gió cấp '+o.wind)}
-  else if(o.hsLow!=null&&o.hsLow>=OFF_BIGWAVE){r.pM=Math.min(r.pM,OFF_BIGWAVE_CAP);r.pA=Math.min(r.pA,OFF_BIGWAVE_CAP);r.pY=Math.min(r.pY,OFF_BIGWAVE_CAP);r.why.unshift('bản tin chính thức: sóng '+o.hsLow+'–'+o.hs+' m')}}
+  else if(o.windA!=null&&o.windA>=6){r.pA=Math.min(r.pA,.15);r.pY=Math.min(r.pY,Math.max(r.pM,.2));r.why.unshift('bản tin chính thức: chiều gió cấp '+o.windA)}
+  if(!o.stop&&!(o.wind>=6)&&o.hsLow!=null&&o.hsLow>=OFF_BIGWAVE){r.pM=Math.min(r.pM,OFF_BIGWAVE_CAP);r.pA=Math.min(r.pA,OFF_BIGWAVE_CAP);r.pY=Math.min(r.pY,OFF_BIGWAVE_CAP);r.why.unshift('bản tin chính thức: sóng '+o.hsLow+'–'+o.hs+' m')}}
  const ob=O&&O.obs;
  if(ob&&ob.wind!=null&&ob.wind>=6){const t0=tms(date+'T06:00');if(ob.t>=t0-12*36e5&&ob.t<=t0+10*36e5){r.pM=Math.min(r.pM,.1);r.pY=Math.min(r.pY,Math.max(r.pA,.1));r.why.unshift('trạm Lý Sơn đo gió cấp '+ob.wind)}}
  /* Lịch cảng: chuyến đã xuất cảng là chắc chắn; quá giờ mà chưa xuất cảng là đã nghỉ */
