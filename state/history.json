@@ -162,6 +162,15 @@
    0.00006083351775802948,
    0.00017069961625206957
   ],
-  "official": null
+  "official": {
+   "wind": 7,
+   "gust": 9,
+   "hs": 5,
+   "hsLow": 3,
+   "stop": false,
+   "src": [
+    "Bản tin biển 24h"
+   ]
+  }
  }
 }
