@@ -141,13 +141,12 @@
    0.00006422333390627776
   ],
   "official": {
-   "wind": 7,
-   "gust": 9,
-   "hs": 5,
-   "hsLow": 3,
+   "wind": 6,
+   "gust": 8,
+   "hs": 4,
+   "hsLow": 2,
    "stop": false,
    "src": [
-    "Bản tin biển 24h",
     "Tin gió mạnh sóng lớn"
    ]
   },
