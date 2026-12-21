@@ -73,6 +73,21 @@ async function official(){
   if(r.stop){const o=O.byDate[today]||(O.byDate[today]={wind:null,gust:null,hs:null,src:[]});o.stop=true;o.why='Báo chí đưa tin tạm dừng tuyến: '+r.lastStop.title;o.src.push('Báo chí')}
   return r;
  });
+ // 4) Dự báo hằng ngày của Đài KTTV tỉnh Quảng Ngãi (qua baoquangngai.vn), có riêng đặc khu Lý Sơn
+ src.qn=await safe('Đài KTTV Quảng Ngãi',async()=>{
+  const B='https://baoquangngai.vn';
+  const j=await get(B+'/api/post/list?page=1&limit=40&category_id=9');
+  const L=((j&&j.data)||[]).filter(x=>/^Thời tiết ngày\s*\d{1,2}\/\d{1,2}/i.test((x.name||'').normalize('NFC'))).slice(0,2);
+  if(!L.length)throw new Error('chưa thấy bài dự báo');
+  const out=[];
+  for(const x of L){const html=await get(B+'/'+x.namerewrite+'-'+x.id+'.html',{},'text');if(!html)continue;
+   let y=+today.slice(0,4);const mo=+((x.name.match(/\/(\d{1,2})/)||[])[1]||0);if(mo===1&&today.slice(5,7)==='12')y++;if(mo===12&&today.slice(5,7)==='01')y--;
+   const r=P.parseQNDaily(html,x.name.normalize('NFC'),y);r.url=B+'/'+x.namerewrite+'-'+x.id+'.html';r.title=x.name;r.published=x.published_at;out.push(r);
+   if(r.ok&&r.date>=today)merge(r.date,{wind:r.wind,gust:r.gust},'Đài KTTV Quảng Ngãi')}
+  const ok=out.filter(r=>r.ok).sort((a,b)=>a.date<b.date?1:-1);
+  if(!ok.length)throw new Error('không đọc được đoạn Lý Sơn');
+  return {ok:true,items:ok};
+ });
  return {O,src};
 }
 
