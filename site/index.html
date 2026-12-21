@@ -570,13 +570,18 @@ function farm(){
   else add('tw','sprout','<b>Xuống giống tỏi:</b> mấy ngày tới còn mưa, nên chờ trời ráo.');
  }
  /* 2. Bón phân */
- const heavy=W.slice(0,3).find(x=>x.mm>=50),soft=W.slice(0,3).find(x=>x.mm>=3&&x.mm<30&&x.pp>=50);
- if(heavy)add('ts','bag','<b>Chưa nên bón phân</b> trước '+dayLow(heavy.d)+': mưa to dễ làm trôi phân.');
+ /* Chỉ gợi ý bón phân khi cây đang lớn (không phải lúc thu hoạch, nghỉ đất); hôm nay đã quá 14h thì bỏ qua hôm nay */
+ const grow=!crop&&M!==8,W3=W.slice(0,3).filter(x=>!(x.d.k===0&&nowH>=14));
+ const heavy=W3.find(x=>x.mm>=50),soft=W3.find(x=>x.mm>=3&&x.mm<30&&x.pp>=50);
+ if(!grow){}
+ else if(heavy)add('ts','bag','<b>Chưa nên bón phân</b> trước '+dayLow(heavy.d)+': mưa to dễ làm trôi phân.');
  else if(soft)add('tg','bag','<b>Bón phân trước cơn mưa '+(soft.mm<16?'nhỏ':'vừa')+' '+dayLow(soft.d)+':</b> mưa giúp phân tan, ngấm vào đất, đỡ công tưới.');
- else if(W.slice(0,3).every(x=>x.mm<1))add('','bag','<b>Bón phân:</b> 3 ngày tới gần như không mưa, bón xong nhớ tưới cho phân tan.');
+ else if(W3.length&&W3.every(x=>x.mm<1))add('','bag','<b>Bón phân:</b> 3 ngày tới gần như không mưa, bón xong nhớ tưới cho phân tan.');
  /* 3. Tưới */
  const r3=W.slice(0,3).reduce((s,x)=>s+x.mm,0),e3=W.slice(0,3).reduce((s,x)=>s+x.et,0);
- if(r3>=e3&&r3>=5)add('tg','drop','<b>Chưa cần tưới thêm:</b> mưa 3 ngày tới khoảng '+Math.round(r3)+' mm, đủ ẩm cho ruộng.');
+ if(M===8){}
+ else if(crop)add('','drop','<b>Ruộng sắp thu hoạch:</b> hạn chế tưới để củ khô, chắc, dễ bảo quản.');
+ else if(r3>=e3&&r3>=5)add('tg','drop','<b>Chưa cần tưới thêm:</b> mưa 3 ngày tới khoảng '+Math.round(r3)+' mm, đủ ẩm cho ruộng.');
  else if(r3<2)add('tw','drop','<b>Nên tưới:</b> 3 ngày tới gần như không mưa, đất mất khoảng '+Math.round(e3)+' mm nước. Tưới sáng sớm hoặc chiều mát.');
  else add('','drop','<b>Tưới bổ sung nhẹ:</b> có mưa ít, chưa đủ ẩm. Xem đất trước khi tưới.');
  /* 4. Khơi rãnh */
@@ -591,7 +596,7 @@ function farm(){
  const sp=[];for(const d of DT.slice(0,3)){const hs=d.hi.filter(i=>{const x=+D.T[i].slice(11,13);if(x<6||x>16)return false;if(d.k===0&&x<=nowH)return false;if((H.wind_speed_10m[i]??99)>=4)return false;for(let j=i;j<i+4&&j<D.T.length;j++)if((H.precipitation_probability[j]??0)>=30)return false;return true}).map(i=>+D.T[i].slice(11,13));if(hs.length)sp.push('<b>'+dayLow(d)+'</b> '+hs[0]+'h–'+(hs[hs.length-1]+1)+'h')}
  add(sp.length?'':'tw','spray',sp.length?'<b>Phun thuốc:</b> lặng gió, không mưa vào '+sp.join('; ')+'.':'<b>Chưa có giờ tốt để phun thuốc</b> trong 3 ngày tới (gió mạnh hoặc sắp mưa).');
  /* 7. Gió giật */
- const gw=W.slice(0,5).find(x=>x.gm>=13.9);if(gw)add('tw','wind','<b>Gió giật mạnh '+dayLow(gw.d)+':</b> chằng chống giàn phơi, mái che, nhà lưới.');
+ const gw=W.slice(0,5).find(x=>x.gm>=13.9);if(gw)add('tw','wind','<b>Gió giật mạnh '+dayLow(gw.d)+':</b> '+(crop?'chằng chống giàn phơi, mái che chỗ phơi '+crop+'.':'chằng buộc mái che, lưới che, vật dụng ngoài ruộng; sau gió nên thăm ruộng xem cây có bị dập lá không.'));
  return out+'<h3 class="subh">'+ic('sprout','b')+'Việc nên làm</h3><ul class="todo">'+L.join('')+'</ul>';
 }
 /* Bà con đi biển */
