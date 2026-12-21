@@ -144,7 +144,7 @@ function tripDay(D,date,O,now=Date.now(),C=COEF0){
   else if(o.windA!=null&&o.windA>=6){r.pA=Math.min(r.pA,.15);r.pY=Math.min(r.pY,Math.max(r.pM,.2));r.why.unshift('bản tin chính thức: chiều gió cấp '+o.windA)}
   if(!o.stop&&!(o.wind>=6)&&o.hsLow!=null&&o.hsLow>=OFF_BIGWAVE){r.pM=Math.min(r.pM,OFF_BIGWAVE_CAP);r.pA=Math.min(r.pA,OFF_BIGWAVE_CAP);r.pY=Math.min(r.pY,OFF_BIGWAVE_CAP);r.why.unshift('bản tin chính thức: sóng '+o.hsLow+'–'+o.hs+' m')}}
  const ob=O&&O.obs;
- if(ob&&ob.wind!=null&&ob.wind>=6){const t0=tms(date+'T06:00');if(ob.t>=t0-12*36e5&&ob.t<=t0+10*36e5){r.pM=Math.min(r.pM,.1);r.pY=Math.min(r.pY,Math.max(r.pA,.1));r.why.unshift('trạm Lý Sơn đo gió cấp '+ob.wind)}}
+ if(ob&&ob.wind!=null&&ob.wind>=6){const t0=tms(date+'T06:00');if(ob.t>=t0-12*36e5&&ob.t<=t0+10*36e5){r.pM=Math.min(r.pM,.1);r.pY=Math.min(r.pY,Math.max(r.pA,.1));r.why.unshift('gió thực đo ở Lý Sơn cấp '+ob.wind)}}
  /* Lịch cảng: chuyến đã xuất cảng là chắc chắn; quá giờ mà chưa xuất cảng là đã nghỉ */
  const tr=O&&O.trips&&O.trips[date];
  if(tr&&tr.sk){const L=tr.sk,h=t=>+t.slice(0,2)+(+t.slice(3,5))/60,nowH=(now-tms(date+'T00:00'))/36e5;
@@ -227,7 +227,7 @@ function seaDay(S,date){
 
 /* Chữ cho người dùng */
 const WINDWORD=l=>l==null?'':l<=3?'gió nhẹ':l<=4?'gió vừa':l===5?'gió khá mạnh':l===6?'gió mạnh':'gió rất mạnh';
-const STATUS=p=>p==null?{k:'n',t:'Chưa rõ'}:p>=.7?{k:'g',t:'CÓ TÀU'}:p>=.4?{k:'w',t:'CÓ THỂ NGHỈ'}:{k:'s',t:'TÀU NGHỈ'};
+const STATUS=p=>p==null?{k:'n',t:'Chưa rõ'}:p>=.7?{k:'g',t:'CÓ TÀU'}:p>=.4?{k:'w',t:'CHƯA CHẮC'}:{k:'s',t:'TÀU NGHỈ'};
 /* Trạng thái của cả ngày dựa trên chuyến sáng, chuyến chiều và khả năng có ít nhất một chuyến */
 function dayStatus(r){
  const a=r.sl[0].p,b=r.sl[1].p,y=r.p??Math.max(a??0,b??0);
