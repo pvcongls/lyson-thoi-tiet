@@ -91,6 +91,48 @@ async function official(){
  return {O,src};
 }
 
+/* Lưu số liệu để thống kê lâu dài: luôn ghi tệp CSV trong state/so-lieu/ (mở được bằng Excel, Google Trang tính);
+   nếu có bí mật SHEET_HOOK (địa chỉ Apps Script) thì ghi thẳng vào Google Trang tính */
+async function sheetLog(D,DT,off,trips,H){
+ const t=new Date(now+7*36e5),stamp=t.toISOString().slice(0,16).replace('T',' '),mi=t.getUTCMinutes();
+ const r1=x=>x==null||isNaN(x)?'':Math.round(x*10)/10,pc=x=>x==null?'':Math.round(x*100);
+ const tables=[];const dl=D.L.daily;const O=off.O||{byDate:{}};
+ if(mi<30){const all=hourVN===5||hourVN===17;const rows=DT.slice(0,all?DT.length:3).map(d=>{
+   const s=d.vs.find(x=>x.v.id==='vrsb'),h=d.vs.find(x=>x.v.id==='hc3'),b=d.vs.find(x=>x.v.id==='vrsi'),st=M.dayStatus(s),o=O.byDate[d.date]||{};
+   return [stamp,d.date,d.k,pc(s.p),pc(s.sl[0].p),pc(s.sl[1].p),st.s,(s.why||[]).join('; '),pc(h.sl[0].p),pc(h.sl[1].p),pc(b.p),
+    M.bft(d.wind)??'',M.bft(d.windHi)??'',r1(d.wind),r1(dl.wind_gusts_10m_max?dl.wind_gusts_10m_max[d.di]:null),d.hs?r1(d.hs[1]):'',
+    r1(dl.precipitation_sum[d.di]),dl.precipitation_probability_max[d.di]??'',r1(dl.temperature_2m_min[d.di]),r1(dl.temperature_2m_max[d.di]),
+    o.wind??'',o.gust??'',o.hs??'',(o.src||[]).join('; ')]});
+  tables.push({sheet:'Dự báo',mode:'append',header:['Lần cập nhật','Ngày','Còn mấy ngày','Tàu khách (%)','Chuyến sáng (%)','Chuyến chiều (%)','Trạng thái','Lý do','Tàu hàng vào bờ, sáng (%)','Tàu hàng ra đảo (%)','Cano Đảo Bé (%)','Gió (cấp)','Gió mạnh nhất (cấp)','Gió (m/s)','Giật lớn nhất (m/s)','Sóng cao nhất (m)','Mưa (mm)','Khả năng mưa (%)','Nhiệt độ thấp (°C)','Nhiệt độ cao (°C)','Bản tin: gió (cấp)','Bản tin: giật (cấp)','Bản tin: sóng (m)','Nguồn bản tin'],rows})}
+ const src=off.src||{},B=[];
+ const a=src.sea24h;if(a&&a.ok&&a.date)B.push([a.date+'|Bản tin biển 24h',a.date,'Bản tin biển 24h (Trung tâm Dự báo)',a.wind??'',a.gust??'',a.hsLow??'',a.hs??'',(a.text||'').slice(0,500),'',stamp,a.url||'']);
+ const w=src.warning;if(w&&w.ok)for(const [d,c] of Object.entries(w.byDate||{}))B.push([d+'|Tin gió mạnh sóng lớn',d,'Tin gió mạnh, sóng lớn (Trung tâm Dự báo)',c.wind??'',c.gust??'',c.hsLow??'',c.hs??'',(w.text||'').slice(0,500),w.issued?new Date(Date.parse(w.issued)+7*36e5).toISOString().slice(0,16).replace('T',' '):'',stamp,w.url||'']);
+ const q=src.qn;if(q&&q.ok)for(const r of q.items)B.push([r.date+'|Đài KTTV Quảng Ngãi',r.date,'Đài KTTV Quảng Ngãi (Lý Sơn)',r.wind??'',r.gust??'','','',r.text||'',r.published||'',stamp,r.url||'']);
+ if(O.obs)B.push([today+'|Trạm Lý Sơn đo được',today,'Gió đo được tại Lý Sơn',O.obs.wind??'',O.obs.gust??'','','','','',stamp,'']);
+ if(B.length)tables.push({sheet:'Bản tin',mode:'upsert',header:['Khóa','Ngày','Nguồn','Gió (cấp)','Giật (cấp)','Sóng thấp (m)','Sóng cao (m)','Nội dung','Phát lúc','Cập nhật lúc','Liên kết'],rows:B});
+ const T=[],DIR={sk:'Sa Kỳ đi Lý Sơn',ls:'Lý Sơn về Sa Kỳ',db:'Lý Sơn ra Đảo Bé'},STW={gone:'Đã xuất cảng',cancel:'Hủy',open:'Còn vé'};
+ if(trips)for(const [d,o] of Object.entries(trips))for(const k of Object.keys(DIR))for(const x of (o&&o[k])||[])T.push([d+'|'+k+'|'+x.t+'|'+(x.ship||''),d,DIR[k],x.t,x.ship||'',STW[x.st]||x.btn||x.st||'',x.seat??'',stamp]);
+ if(T.length)tables.push({sheet:'Lịch cảng',mode:'upsert',header:['Khóa','Ngày','Chiều đi','Giờ','Tàu','Trạng thái','Ghế trống','Cập nhật lúc'],rows:T});
+ const PW=c=>c==null?'':c===0?'Nghỉ cả ngày':(c&4)&&(c&1)?'Chạy sáng và chiều':(c&4)?'Chỉ chạy sáng':(c&1)?'Chỉ chạy chiều':'Chỉ chạy trưa';
+ const K=Object.keys(H).filter(d=>d>=addDays(today,-21)&&d<=today).sort().map(d=>{const h=H[d]||{};return [d,pc(h.dm1_evening?.vrsb),pc(h.d0_morning?.vrsb),PW(h.port),h.actual?.tau||'',h.official?.wind??'',stamp]});
+ if(K.length)tables.push({sheet:'Kiểm chứng',mode:'upsert',header:['Ngày','Dự báo lúc 17h hôm trước (%)','Dự báo lúc 5h cùng ngày (%)','Thực tế ở cảng','Bà con ghi lại','Bản tin: gió (cấp)','Cập nhật lúc'],rows:K});
+ if(!tables.length)return;
+ const dir=path.join(ST,'so-lieu');fs.mkdirSync(dir,{recursive:true});
+ const cv=v=>{v=v==null?'':String(v);return /[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+ const line=r=>r.map(cv).join(',');
+ for(const tb of tables){
+  if(tb.mode==='append'){const f=path.join(dir,tb.sheet.replace(/\s+/g,'-')+'-'+today.slice(0,7)+'.csv');
+   if(!fs.existsSync(f))fs.writeFileSync(f,'\ufeff'+line(tb.header)+'\n');fs.appendFileSync(f,tb.rows.map(line).join('\n')+'\n')}
+  else{const f=path.join(dir,tb.sheet.replace(/\s+/g,'-')+'.csv');const m=new Map();
+   if(fs.existsSync(f))for(const [i,l] of fs.readFileSync(f,'utf8').replace(/^\ufeff/,'').split('\n').entries())if(i>0&&l)m.set(csvRows(l)[0][0],l);
+   for(const r of tb.rows)m.set(String(r[0]),line(r));
+   fs.writeFileSync(f,'\ufeff'+line(tb.header)+'\n'+[...m.entries()].sort((a,b)=>a[0]<b[0]?-1:1).map(x=>x[1]).join('\n')+'\n')}}
+ if(!ENV.SHEET_HOOK)return;
+ const r=await fetch(ENV.SHEET_HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tables}),redirect:'follow',signal:AbortSignal.timeout(60000)});
+ if(!r.ok)throw new Error('HTTP '+r.status);const tx=await r.text();if(!/"ok":true/.test(tx))throw new Error(tx.slice(0,120));
+ log('Đã ghi Trang tính:',tables.map(x=>x.sheet+' '+x.rows.length).join(', '));
+}
+
 /* Sổ thực tế: người dùng gửi qua biểu mẫu Google, dữ liệu nằm trong Google Trang tính */
 const SHEET_CSV=ENV.SHEET_CSV||'';
 function csvRows(t){const rows=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}else if(ch==='"')q=true;else if(ch===','){r.push(c);c=''}else if(ch==='\n'){r.push(c);rows.push(r);r=[];c=''}else if(ch!=='\r')c+=ch}if(c||r.length){r.push(c);rows.push(r)}return rows}
@@ -150,6 +192,7 @@ async function main(){
  fs.writeFileSync(path.join(OUT,'history.json'),JSON.stringify(H));
 
  latest.narrative=M.narrative(D,DT,off.O,off.src);fs.writeFileSync(path.join(OUT,'latest.json'),JSON.stringify(latest));
+ await safe('Ghi Trang tính',()=>sheetLog(D,DT,off,trips,H));
  await notify(summary,off,latest.narrative);
  setOut('ok','true');
  log('Xong.',summary.slice(0,2).map(s=>s.date+' VR-SB '+Math.round((s.v.vrsb.p??0)*100)+'%').join(' | '),errors.length?'Lỗi: '+errors.join('; '):'');
