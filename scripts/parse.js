@@ -136,7 +136,7 @@ function parseWarningHtml(html,year){
   });
  }
  /* Gió thực đo "Hiện trạng đã qua": lấy cả câu về Lý Sơn, tính cả "có lúc cấp 7" */
- const obs=[...flat(body).matchAll(/(?:trạm|đặc khu)\s+Lý\s+Sơn[^.]*?cấp\s*\d[^.]*/gi)].map(x=>{const c=parseConditions(x[0]);return {wind:c.wind,gust:c.gust,text:x[0].trim()}}).filter(x=>x.wind!=null);
+ const obs=[...flat(body).matchAll(/(?:trạm|đặc khu)\s+Lý\s+Sơn[^.;]*?cấp\s*\d[^.;]*/gi)].map(x=>{const c=parseConditions(x[0]);return {wind:c.wind,gust:c.gust,text:x[0].trim()}}).filter(x=>x.wind!=null);
  const risk=body.match(/Cấp độ rủi ro thiên tai[^.\n]*?cấp\s*(\d)/i);
  const storm=/TIN BÃO|ÁP THẤP NHIỆT ĐỚI|\bbão\b/i.test(body)&&zones.some(z=>/bão/i.test(z.zone+' '))||false;
  return {ok:true,issued,byDate,zones,affectsQN:Object.keys(byDate).length>0,storm,risk:risk?+risk[1]:null,obsLySon:obs[0]||null,text:flat(body).slice(0,900)};
