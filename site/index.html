@@ -149,7 +149,7 @@ section,header{scroll-margin-top:52px}
 <header class="top" id="top">
 <div class="wrap">
  <div class="row">
-  <div><h1>Thời tiết biển Lý Sơn</h1><div class="by"><a href="https://dori.com.vn" target="_blank" rel="noopener">DORI Lý Sơn</a> làm, miễn phí cho bà con và du khách. Số liệu để tham khảo.</div><div class="upd" id="upd">Đang tải…</div></div>
+  <div><h1>Thời tiết biển Lý Sơn</h1><div class="by"><a href="https://dori.com.vn" target="_blank" rel="noopener">DORI Lý Sơn</a> thực hiện, gửi tặng bà con và du khách. Thông tin mang tính tham khảo.</div><div class="upd" id="upd">Đang tải…</div></div>
   <div class="acts"><button id="share" class="iw hot"><svg class="ic"><use href="#i-share"/></svg>Chia sẻ</button><button id="reload" class="iw"><svg class="ic"><use href="#i-reload"/></svg>Tải lại</button></div>
  </div>
  <div id="notice" role="status"></div>
@@ -203,7 +203,7 @@ section,header{scroll-margin-top:52px}
 <section id="ngay"><div class="wrap">
  <h2><svg class="ic b"><use href="#i-cal"/></svg>14 ngày tới</h2>
  <div class="tbl"><table id="days"></table></div>
- <p class="note">Số % là khả năng có tàu khách trong ngày. Ngày càng xa thì càng khó đoán, từ ngày thứ 8 chỉ nên xem cho biết.</p>
+ <p class="note">Số % là khả năng có tàu khách chạy trong ngày. Ngày càng xa, dự báo càng kém chính xác; từ ngày thứ 8 trở đi chỉ nên xem để tham khảo.</p>
 </div></section>
 
 <style>
@@ -301,11 +301,11 @@ textarea,select,input{width:100%;border:1px solid var(--line);border-radius:12px
 <section id="nhantin"><div class="wrap">
  <h2><svg class="ic b"><use href="#i-bell"/></svg>Nhận tin báo trước khi tàu nghỉ</h2>
  <div class="card ask">
-  <p style="margin:0">Để lại số, khi dự báo chuyển sang tàu nghỉ sẽ có tin nhắn báo, kịp đổi vé, đổi lịch.</p>
+  <p style="margin:0">Bà con để lại số điện thoại, khi dự báo chuyển sang tàu nghỉ sẽ có tin nhắn báo trước để kịp đổi vé, đổi lịch.</p>
   <div class="q two2"><div><b><svg class="ic"><use href="#i-user"/></svg>Họ tên</b><input id="sName" autocomplete="name"></div><div><b><svg class="ic"><use href="#i-phone"/></svg>Số điện thoại (Zalo)</b><input id="sPhone" type="tel" inputmode="tel" autocomplete="tel"></div></div>
   <div class="q"><b><svg class="ic"><use href="#i-chat"/></svg>Nhận tin qua</b><div class="opts" data-k="kenh" data-f="s"><button><svg class="ic"><use href="#i-chat"/></svg>Zalo</button><button><svg class="ic"><use href="#i-phone"/></svg>Tin nhắn điện thoại</button><button><svg class="ic"><use href="#i-mail"/></svg>Email</button></div></div>
   <div class="q" id="sMailBox" hidden><b><svg class="ic"><use href="#i-mail"/></svg>Email</b><input id="sMail" type="email" autocomplete="email"></div>
-  <div class="q"><b><svg class="ic"><use href="#i-pin"/></svg>Bạn cần tin cho việc gì</b><div class="opts multi" data-k="can" data-f="s"><button><svg class="ic"><use href="#i-boat"/></svg>Đi tàu khách</button><button><svg class="ic"><use href="#i-truck"/></svg>Chở hàng</button><button><svg class="ic"><use href="#i-sun"/></svg>Du lịch</button><button><svg class="ic"><use href="#i-leaf"/></svg>Làm nông</button></div></div>
+  <div class="q"><b><svg class="ic"><use href="#i-pin"/></svg>Cần tin cho việc gì</b><div class="opts multi" data-k="can" data-f="s"><button><svg class="ic"><use href="#i-boat"/></svg>Đi tàu khách</button><button><svg class="ic"><use href="#i-truck"/></svg>Chở hàng</button><button><svg class="ic"><use href="#i-sun"/></svg>Du lịch</button><button><svg class="ic"><use href="#i-leaf"/></svg>Làm nông</button></div></div>
   <p class="small" style="margin:0">Số điện thoại và email chỉ DORI dùng để báo tin thời tiết, không công khai.</p>
   <button id="sSend" class="sendbtn"><svg class="ic"><use href="#i-bell"/></svg>Đăng ký nhận tin</button>
   <div id="sSent" class="ok" role="status"></div>
@@ -316,13 +316,13 @@ textarea,select,input{width:100%;border:1px solid var(--line);border-radius:12px
 <section id="ghi"><div class="wrap">
  <h2><svg class="ic b"><use href="#i-pen"/></svg>Ghi lại thực tế</h2>
  <div class="card ask">
-  <p style="margin:0">Bạn đang ở cảng, trên tàu hay trên đảo? Bấm vài ô là xong, người đi sau đỡ phải gọi hỏi.</p>
+  <p style="margin:0">Nếu bà con đang ở cảng, trên tàu hay trên đảo, xin ghi lại giúp tình hình thực tế. Chỉ cần chọn vài ô, người đi sau sẽ biết trước.</p>
   <div class="q"><b><svg class="ic"><use href="#i-cal"/></svg>Ngày</b><select id="rDay"></select></div>
   <div class="q"><b><svg class="ic"><use href="#i-boat"/></svg>Tàu khách Sa Kỳ – Lý Sơn</b><div class="opts" data-k="tau" data-f="r"><button><svg class="ic tg"><use href="#i-ok"/></svg>Chạy cả ngày</button><button><svg class="ic tw"><use href="#i-sunrise"/></svg>Chỉ chạy buổi sáng</button><button><svg class="ic tw"><use href="#i-sunset"/></svg>Chỉ chạy buổi chiều</button><button><svg class="ic ts"><use href="#i-no"/></svg>Nghỉ cả ngày</button></div></div>
   <div class="q"><b><svg class="ic"><use href="#i-wind"/></svg>Gió</b><div class="opts" data-k="gio" data-f="r"><button><svg class="ic"><use href="#i-w1"/></svg>Nhẹ</button><button><svg class="ic"><use href="#i-w2"/></svg>Vừa</button><button><svg class="ic"><use href="#i-wind"/></svg>Mạnh</button><button><svg class="ic ts"><use href="#i-storm"/></svg>Rất mạnh</button></div></div>
   <div class="q"><b><svg class="ic"><use href="#i-wave"/></svg>Sóng biển</b><div class="opts" data-k="song" data-f="r"><button><svg class="ic"><use href="#i-calm"/></svg>Êm</button><button><svg class="ic"><use href="#i-wave1"/></svg>Vừa</button><button><svg class="ic"><use href="#i-wave"/></svg>Lớn</button><button><svg class="ic ts"><use href="#i-wave"/></svg>Rất lớn</button></div></div>
   <div class="q"><b><svg class="ic"><use href="#i-rain"/></svg>Mưa</b><div class="opts" data-k="mua" data-f="r"><button><svg class="ic"><use href="#i-sun"/></svg>Không mưa</button><button><svg class="ic"><use href="#i-drizzle"/></svg>Mưa ít</button><button><svg class="ic"><use href="#i-rain"/></svg>Mưa nhiều</button></div></div>
-  <div class="q"><b><svg class="ic"><use href="#i-pin"/></svg>Bạn đang ở đâu</b><div class="opts" data-k="noi" data-f="r"><button><svg class="ic"><use href="#i-pin"/></svg>Cảng Sa Kỳ</button><button><svg class="ic"><use href="#i-pin"/></svg>Cảng Lý Sơn</button><button><svg class="ic"><use href="#i-island"/></svg>Đảo Bé</button><button><svg class="ic"><use href="#i-boat"/></svg>Trên tàu</button><button><svg class="ic"><use href="#i-map"/></svg>Nơi khác</button></div></div>
+  <div class="q"><b><svg class="ic"><use href="#i-pin"/></svg>Đang ở đâu</b><div class="opts" data-k="noi" data-f="r"><button><svg class="ic"><use href="#i-pin"/></svg>Cảng Sa Kỳ</button><button><svg class="ic"><use href="#i-pin"/></svg>Cảng Lý Sơn</button><button><svg class="ic"><use href="#i-island"/></svg>Đảo Bé</button><button><svg class="ic"><use href="#i-boat"/></svg>Trên tàu</button><button><svg class="ic"><use href="#i-map"/></svg>Nơi khác</button></div></div>
   <div class="q"><b><svg class="ic"><use href="#i-pen"/></svg>Ghi chú (nếu có, sẽ hiện cho mọi người xem)</b><textarea id="rNote" rows="2" placeholder="Ví dụ: chuyến 15h nghỉ, sóng lớn ở cảng Lý Sơn"></textarea></div>
   <div class="q two2"><div><b><svg class="ic"><use href="#i-user"/></svg>Họ tên (không bắt buộc)</b><input id="rName" autocomplete="name"></div><div><b><svg class="ic"><use href="#i-phone"/></svg>Số điện thoại (không bắt buộc)</b><input id="rPhone" type="tel" inputmode="tel" autocomplete="tel"></div></div>
   <p class="small" style="margin:0">Họ tên và số điện thoại chỉ DORI xem, không hiện trên trang.</p>
@@ -375,7 +375,7 @@ table.hist{border-collapse:collapse;width:100%;font-size:15px}table.hist th,tabl
 <section id="gopy"><div class="wrap">
  <h2><svg class="ic b"><use href="#i-chat"/></svg>Góp ý</h2>
  <div class="card ask">
-  <div class="q"><b><svg class="ic"><use href="#i-pen"/></svg>Bạn muốn trang có thêm gì, hay thấy chỗ nào chưa đúng?</b><textarea id="gText" rows="3"></textarea></div>
+  <div class="q"><b><svg class="ic"><use href="#i-pen"/></svg>Bà con muốn trang có thêm gì, hoặc thấy chỗ nào chưa đúng?</b><textarea id="gText" rows="3"></textarea></div>
   <div class="q two2"><div><b><svg class="ic"><use href="#i-user"/></svg>Họ tên (không bắt buộc)</b><input id="gName" autocomplete="name"></div><div><b><svg class="ic"><use href="#i-phone"/></svg>Số điện thoại (không bắt buộc)</b><input id="gPhone" type="tel" inputmode="tel" autocomplete="tel"></div></div>
   <button id="gSend" class="sendbtn"><svg class="ic"><use href="#i-chat"/></svg>Gửi góp ý</button>
   <div id="gSent" class="ok" role="status"></div>
@@ -417,10 +417,11 @@ footer .fd{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:10
 <footer>
 <div class="wrap">
  <b style="font-size:17px;color:#fff">Thời tiết biển Lý Sơn</b>
+ <p style="margin:6px 0">Nhiều bà con và du khách thường hỏi tôi “mai có tàu không, mốt có tàu không?”. Tôi không làm nghề dự báo thời tiết, chỉ gom bản tin chính thức, lịch tàu của cảng và các mô hình gió, sóng về một chỗ để mọi người chủ động hơn trong việc đi lại. Trang còn nhiều chỗ chưa hoàn thiện, rất mong được bà con góp ý thêm.<br>Công, DORI Lý Sơn</p>
  <p style="margin:6px 0">Thông tin để tham khảo. Việc cho tàu chạy hay nghỉ do Cảng vụ Hàng hải và Ban Quản lý cảng tỉnh Quảng Ngãi quyết định.</p>
  <p style="margin:6px 0">Số liệu: Trung tâm Dự báo khí tượng thủy văn quốc gia, Đài Khí tượng thủy văn Quảng Ngãi, Ban Quản lý cảng tỉnh Quảng Ngãi, các mô hình thời tiết ECMWF, GFS, ICON, Windy.</p>
  <div class="fd">
-  <span>Trang do <a href="https://dori.com.vn" target="_blank" rel="noopener"><b>DORI Lý Sơn</b></a> làm. Thấy sai chỗ nào, gọi giúp:</span>
+  <span>Trang do <a href="https://dori.com.vn" target="_blank" rel="noopener"><b>DORI Lý Sơn</b></a> thực hiện và cập nhật. Nếu thấy thông tin chưa đúng, rất mong bà con góp ý qua số:</span>
   <a class="iw" href="tel:0766722788"><svg class="ic"><use href="#i-phone"/></svg>0766 722 788</a>
  </div>
 </div>
@@ -441,9 +442,9 @@ const pct=p=>p==null?'–':Math.round(p*100)+'%';
 /* Đợt tàu nghỉ sắp tới: nói ngắn, có ngày chạy lại */
 function warnRun(){const P=d=>g(d,'vrsb').p??1,D8=DT.slice(0,8);const i=D8.findIndex(d=>P(d)<.4);if(i<0||i>3)return '';let e=i;while(e+1<D8.length&&P(D8[e+1])<.4)e++;const j=DT.slice(e+1).find(d=>P(d)>=.7);
  if(i===0)return 'Tàu nghỉ '+(e>0?'đến '+dn(D8[e].date):'hôm nay')+(j?'. Dự kiến chạy lại khoảng '+dn(j.date)+'.':'.');
- return 'Gió mạnh từ '+dn(D8[i].date)+(e>i?' đến '+dn(D8[e].date):'')+', tàu dễ nghỉ. Ai cần đi, chở hàng thì đi trước ngày này.'}
+ return 'Gió mạnh từ '+dn(D8[i].date)+(e>i?' đến '+dn(D8[e].date):'')+', tàu nhiều khả năng nghỉ. Bà con có việc đi lại, chở hàng nên sắp xếp đi trước '+dn(D8[i].date)+'.'}
 /* Lý do tàu nghỉ, nói như người ở cảng */
-const whyTxt=w=>{const m=w.slice(0,2).map(x=>x==='lịch cảng hôm nay không có chuyến'?'cảng không mở chuyến nào':x.replace('bản tin chính thức: ','bản tin báo '));const t=m.join(', ');return t.charAt(0).toUpperCase()+t.slice(1)+'.'};
+const whyTxt=w=>{const m=w.slice(0,2).map(x=>x==='lịch cảng hôm nay không có chuyến'?'cảng không mở bán chuyến nào':x.replace('bản tin chính thức: ','bản tin báo '));const t=m.join(', ');return t.charAt(0).toUpperCase()+t.slice(1)+'.'};
 const dn=LM.dn,short=d=>{const x=new Date(d+'T12:00:00Z');return x.getUTCDate()+'/'+(x.getUTCMonth()+1)};
 const dshort=d=>{const x=new Date(d+'T12:00:00Z');return ['CN','T2','T3','T4','T5','T6','T7'][x.getUTCDay()]+' '+short(d)};
 const tstr=t=>new Date(t).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'});
@@ -621,7 +622,7 @@ function tips(){
   const t=[ic('boat')+(st.k==='g'?'<b class="tg">Có tàu ra đảo</b>':st.k==='s'?'<b class="ts">Tàu nghỉ, cano Đảo Bé cũng nghỉ</b>':'<b class="tw">Tàu '+st.s+'</b>')];
   if(st.k!=='s')t.push(ic('island')+(b.k==='s'?'<span class="ts">Cano Đảo Bé nghỉ</span>':b.k==='g'?'Ra Đảo Bé được':'Cano Đảo Bé '+b.s));
   /* Hoạt động dưới nước */
-  if(hs>=1.5||lv>=5)t.push(ic('no','ts')+'<span class="ts">Biển động, đừng xuống nước</span>');else{
+  if(hs>=1.5||lv>=5)t.push(ic('no','ts')+'<span class="ts">Biển động, không nên xuống nước</span>');else{
   t.push(ic('swim')+(hs<1&&lv<=3?'<span class="tg">Tắm biển được</span>':hs<1.5&&lv<=4?'<span class="tw">Chỉ tắm gần bờ, chỗ kín gió</span>':'<span class="ts">Không nên tắm biển</span>'));
   t.push(ic('sup')+(hs<.8&&lv<=2?'<span class="tg">Chèo SUP, kayak được</span>':hs<1&&lv<=3?'<span class="tw">Chèo SUP sát bờ, sáng sớm</span>':'<span class="ts">Không nên chèo SUP</span>'));
   t.push(ic('mask')+(hs<.8&&lv<=3&&pp<60?'<span class="tg">Lặn ngắm san hô được</span>':'<span class="ts">Chưa nên lặn</span>'))}
@@ -630,7 +631,7 @@ function tips(){
   else t.push(ic(R.ic,R.c)+'<span class="'+R.c+'">'+R.t+(pp>=60?', mang áo mưa':'')+'</span>');
   const sea=LM.seaDay(D.sea,d.date),uv=dl.uv_index_max?dl.uv_index_max[d.di]:null;
   {const at=airTip(d,st.k==='s'?'':'khach');if(at)t.push(at)}
-  if(uv!=null&&uv>=6&&pp<60)t.push(ic('sun')+(uv<8?'Nắng gắt, nhớ nón, kem chống nắng':'Nắng rất gắt, tránh ra ngoài từ 10h đến 15h'));
+  if(uv!=null&&uv>=6&&pp<60)t.push(ic('sun')+(uv<8?'Nắng gắt, nên mang nón và kem chống nắng':'Nắng rất gắt, tránh ra ngoài từ 10h đến 15h'));
   if(sea&&sea.sst!=null&&Math.round(sea.sst)!==LASTC){const c=Math.round(sea.sst);LASTC=c;t.push(ic('wave3')+(c>=26?'Nước biển ấm':c>=23?'Nước biển mát':'Nước biển lạnh')+', khoảng '+c+'°C')}
   if(sea&&(sea.hi.length||sea.lo.length))t.push(ic('tide')+(sea.hi.length?'Nước lớn khoảng '+sea.hi.map(h=>h+'h').join(', '):'')+(sea.hi.length&&sea.lo.length?', ':'')+(sea.lo.length?'nước ròng khoảng '+sea.lo.map(h=>h+'h').join(', '):''));
   if(st.k!=='s'&&nx&&nx.k==='s')t.push(ic('alert')+'<b class="ts">Hôm sau có thể không có tàu về đất liền'+(back?'. Ngày về sớm nhất chắc có tàu: '+dn(back.date):'')+'</b>');
@@ -648,7 +649,7 @@ function renderHist(){
  const port=(J&&J.port)||{};const H=HIST||{};const pOf=d=>{const h=H[d]||{};return h.dm1_evening?.vrsb??h.d0_morning?.vrsb};
  const ds=Object.keys(H).filter(d=>d<LM.vnToday()&&pOf(d)!=null).sort().reverse().slice(0,21);
  if(!ds.length){$('hist').innerHTML='<tr><td>Bảng sẽ có số liệu sau vài ngày.</td></tr>';return}
- $('hist').innerHTML='<thead><tr><th>Ngày</th><th>Trang báo từ chiều hôm trước</th><th>Thực tế ở cảng</th><th>Kết quả</th><th>Bà con ghi lại</th></tr></thead><tbody>'+ds.map(d=>{const h=H[d],a=act[d]||h.actual||{};const p=pOf(d);const st=STATUS(p);const c=port[d]??h.port;
+ $('hist').innerHTML='<thead><tr><th>Ngày</th><th>Dự báo (chiều hôm trước)</th><th>Thực tế ở cảng</th><th>Kết quả</th><th>Bà con ghi lại</th></tr></thead><tbody>'+ds.map(d=>{const h=H[d],a=act[d]||h.actual||{};const p=pOf(d);const st=STATUS(p);const c=port[d]??h.port;
   const ok=c==null||st.k==='w'?null:(st.k==='g'&&c>0)||(st.k==='s'&&c===0);
   return '<tr><td>'+dn(d)+'</td><td><span class="tag '+st.k+'">'+st.t+' '+pct(p)+'</span></td><td>'+(c==null?'–':'<b class="t'+PORTK(c)+'">'+PORTW(c)+'</b>')+'</td><td>'+(ok==null?'–':ok?'<b class="tg iw">'+ic('check')+'Đúng</b>':'<b class="ts iw">'+ic('no')+'Chưa đúng</b>')+'</td><td>'+esc([a.tau,a.gio&&'gió '+a.gio.toLowerCase(),a.song&&'sóng '+a.song.toLowerCase(),a.mua&&a.mua.toLowerCase()].filter(Boolean).join(', ')||'–')+(a.note?'<div class="small">'+esc(a.note)+'</div>':'')+'</td></tr>'}).join('')+'</tbody>';
 }
@@ -659,7 +660,7 @@ function renderSched(){
   const rows=L==null?'<p class="small">Đang cập nhật lịch tàu.</p>':!L.length?'<p>'+(emptyMsg||'<b class="ts">Không có chuyến nào trên lịch cảng.</b>')+'</p>':L.map(x=>{const w=x.st==='gone'?'<b class="tg iw">'+ic('check')+'Đã xuất cảng</b>':x.st==='cancel'?'<b class="ts">Hủy</b>':x.st==='open'?'Còn vé'+(x.seat!=null?' ('+x.seat+' ghế)':''):esc(x.btn||'');return '<div class="trip"><div class="t">'+esc(x.t.replace(':','h'))+'</div><div class="sh">'+esc(x.ship)+'</div><div>'+w+'</div></div>'}).join('');
   return '<div class="card"><h3 style="font-size:17px" class="iw">'+ic(k==='db'?'island':'boat')+label+'</h3>'+rows+'</div>'};
  $('sched').innerHTML=ds.slice(0,2).map((d,i)=>card(d,'sk',(i===0?'Hôm nay':'Ngày mai')+' · Sa Kỳ đi Lý Sơn')+card(d,'ls',(i===0?'Hôm nay':'Ngày mai')+' · Lý Sơn về Sa Kỳ')).join('')+
-  card(ds[0],'db','Hôm nay · Lý Sơn ra Đảo Bé','Mùa gió, cano Đảo Bé thường không bán vé trên mạng. Muốn đi thì hỏi ở cảng Lý Sơn hoặc chỗ mình ở trên đảo.');
+  card(ds[0],'db','Hôm nay · Lý Sơn ra Đảo Bé','Mùa gió, cano Đảo Bé thường không bán vé trên mạng. Nếu muốn đi, xin hỏi thêm tại cảng Lý Sơn hoặc nơi lưu trú.');
 }
 
 function renderOff(){
