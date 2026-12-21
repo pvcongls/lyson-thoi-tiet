@@ -109,6 +109,18 @@ function parseWarningHtml(html,year){
    const d=dOf(line.split(/[,;]/)[0]+' '+(line.match(/ngày và đêm \d{1,2}\/\d{1,2}|đêm \d{1,2}\/\d{1,2}|ngày \d{1,2}\/\d{1,2}/i)||[''])[0])||cur;
    for(const cl of stripStorms(line).split(/;|\.\s/)){const zm=cl.match(/vùng biển[^,]*?(?=\s+có\s)|khu vực[^,]*?(?=\s+có\s)/i);if(zm&&coversQN(zm[0])&&/cấp\s*\d/i.test(cl))add(d,zm[0],parseConditions(cl),'cảnh báo')}}
  }
+ /* Dạng đoạn văn: "Trong ngày và đêm 21/12: Vịnh Bắc Bộ: …. Từ Nam Quảng Trị đến Cà Mau, …: Gió … cấp 6, có lúc cấp 7, giật cấp 8–9; … Sóng biển cao 3,0–5,0m." */
+ if(!Object.keys(byDate).length){
+  const fc=body.search(/Dự báo diễn biến/i);const tb=flat(fc>=0?body.slice(fc):body);
+  const cut=tb.search(/Ngoài ra/i);const txt=cut>0?tb.slice(0,cut):tb;
+  const hd=[...txt.matchAll(/(ngày và đêm|ngày|đêm)\s+(\d{1,2})\/(\d{1,2})\s*:/gi)];
+  hd.forEach((h,i)=>{const chunk=txt.slice(h.index+h[0].length,i+1<hd.length?hd[i+1].index:undefined);
+   const d0=`${y}-${h[3].padStart(2,'0')}-${h[2].padStart(2,'0')}`,d1=new Date(Date.parse(d0+'T00:00:00Z')+864e5).toISOString().slice(0,10);
+   const parts=[];for(const sen of chunk.split(/\.\s+(?=[A-ZĐ])/)){const k=sen.indexOf(':');if(k>0&&k<260&&!/^\s*(Sóng|Gió|Tầm nhìn)/i.test(sen))parts.push([sen.slice(0,k),sen.slice(k+1)]);else if(parts.length)parts[parts.length-1][1]+='. '+sen}
+   for(const [zone,cond] of parts){if(!coversQN(zone)||!/cấp\s*\d/i.test(cond))continue;const c=parseConditions(stripStorms(cond));
+    if(/^đêm/i.test(h[1]))add(d1,zone,c,'đoạn (đêm '+h[2]+'/'+h[3]+')');else{add(d0,zone,c,'đoạn');if(/đêm/i.test(h[1]))add(d1,zone,c,'đoạn (đêm)')}}
+  });
+ }
  /* Dạng bảng: "Ngày và đêm 19/12 …", "Đêm 19/12 Từ Nam Quảng Trị đến Quảng Ngãi … cấp 6-7" */
  if(!Object.keys(byDate).length){
   const fc=body.search(/Dự báo diễn biến/i);const tb=fc>=0?body.slice(fc):body;
@@ -123,7 +135,7 @@ function parseWarningHtml(html,year){
    if(/^Đêm/.test(h[1]))add(d1,zm[0],c,'bảng (đêm '+h[2]+'/'+h[3]+')');else{add(d0,zm[0],c,'bảng');if(/đêm/.test(h[1]))add(d1,zm[0],c,'bảng (đêm)')}
   });
  }
- const obs=[...body.matchAll(/trạm\s+Lý\s+Sơn[^.;]*?cấp\s*(\d{1,2})(?:[^.;]*?giật\s+cấp\s*(\d{1,2}))?/gi)].map(x=>({wind:+x[1],gust:x[2]?+x[2]:null}));
+ const obs=[...body.matchAll(/(?:trạm|đặc khu)\s+Lý\s+Sơn[^.;]*?cấp\s*(\d{1,2})(?:[^.;]*?giật\s+cấp\s*(\d{1,2}))?/gi)].map(x=>({wind:+x[1],gust:x[2]?+x[2]:null}));
  const risk=body.match(/Cấp độ rủi ro thiên tai[^.\n]*?cấp\s*(\d)/i);
  const storm=/TIN BÃO|ÁP THẤP NHIỆT ĐỚI|\bbão\b/i.test(body)&&zones.some(z=>/bão/i.test(z.zone+' '))||false;
  return {ok:true,issued,byDate,zones,affectsQN:Object.keys(byDate).length>0,storm,risk:risk?+risk[1]:null,obsLySon:obs[0]||null,text:flat(body).slice(0,900)};
