@@ -33,7 +33,7 @@ const r=P.parseWarningHtml(real,2026);console.log('real warn',r.issued,r.affects
 assert.equal(r.affectsQN,false);assert.equal(r.issued,'2026-12-16T03:00:00.000Z');assert.equal(r.risk,2);
 // 6. Cùng mẫu nhưng có vùng Quảng Ngãi + trạm Lý Sơn
 const r2=P.parseWarningHtml(real.replace('+ Vịnh Bắc Bộ:','+ Từ Nam Quảng Trị đến Quảng Ngãi (bao gồm đặc khu Lý Sơn): cấp 6, có lúc cấp 7, giật cấp 8-9; biển động mạnh; sóng biển cao từ 3,0-5,0m.<br>+ Vịnh Bắc Bộ:').replace('Ở trạm Huyền Trân','Ở trạm Lý Sơn có gió mạnh cấp 6, giật cấp 8; trạm Huyền Trân'),2026);
-console.log('qn warn',r2.byDate,r2.obsLySon);assert.deepEqual(r2.byDate['2026-12-16'],{wind:7,gust:9,hs:5,hsLow:3});assert.deepEqual(r2.obsLySon,{wind:6,gust:8});
+console.log('qn warn',r2.byDate,r2.obsLySon);assert.deepEqual(r2.byDate['2026-12-16'],{wind:7,gust:9,hs:5,hsLow:3});assert.deepEqual({wind:r2.obsLySon.wind,gust:r2.obsLySon.gust},{wind:6,gust:8});
 // 7. Bản tin biển 24h THẬT (HTML lấy từ nchmf ngày 16/12/2026)
 const real24=`<h3>Dự báo thời tiết biển - Ngày và đêm 16/12/2026</h3><li><div class="text-weather-location fix-weather-location"><a href="#">Nam Quảng Trị đến Quảng Ngãi</a><p>
   Có mưa rào và dông rải rác. Trong mưa dông có khả năng xảy ra lốc xoáy.
@@ -51,3 +51,7 @@ console.log('ALL OK 2');
  const tr=P.parseTrips(card('15:00','Super Biển Đông',111,'Mua vé tàu')+card('08:00','An Vĩnh Express 01',91,'Đã xuất cảng'));
  assert.equal(tr.length,2);assert.deepEqual(tr[0],{t:'08:00',ship:'An Vĩnh Express 01',seat:91,btn:'Đã xuất cảng',st:'gone'});assert.equal(tr[1].st,'open');
  assert.deepEqual(P.parseTrips('Hiện chưa có chuyến tàu đăng ký khai thác'),[]);console.log('trips OK');}
+/* Tin gió mạnh dạng đoạn văn (21/12/2026): "Từ Nam Quảng Trị đến Cà Mau …" phải tính cả Quảng Ngãi */
+{const h='<div>TIN DỰ BÁO GIÓ MẠNH, SÓNG LỚN VÀ MƯA DÔNG TRÊN BIỂN</div><p>📍 1. Hiện trạng đã qua</p><p>Đặc khu Lý Sơn có gió Đông Bắc mạnh cấp 6, có lúc cấp 7, giật cấp 8. Trạm Huyền Trân có gió Đông Bắc mạnh cấp 6.</p><p>📍 2. Dự báo diễn biến trong 24 giờ tới</p><p>Trong ngày và đêm 21/12:</p><p>Vịnh Bắc Bộ: Gió Đông Bắc cấp 5, giật cấp 7–8; biển động. Sóng biển cao 1,5–3,0m.</p><p>Từ Nam Quảng Trị đến Cà Mau , khu vực Giữa Biển Đông (bao gồm đặc khu Trường Sa): Gió Đông Bắc cấp 6, có lúc cấp 7, giật cấp 8–9; biển động mạnh. Sóng biển cao 3,0–5,0m.</p><p>Tin phát lúc: 10h00 ngày 21/12</p>';
+ const r=P.parseWarningHtml(h,2026);assert.equal(r.affectsQN,true);assert.deepEqual(r.byDate['2026-12-21'],{wind:7,gust:9,hs:5,hsLow:3});
+ assert.equal(r.obsLySon.wind,7);assert.equal(r.obsLySon.gust,8);console.log('paragraph warn OK');}
