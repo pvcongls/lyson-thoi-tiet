@@ -634,7 +634,7 @@ function tips(){
   const raBad=all.filter(x=>x.ra!=null&&x.ra<.4),vaoBad=all.filter(x=>x.vao!=null&&x.vao<.4&&!(x.ra!=null&&x.ra<.4));
   const good=all.filter(x=>(x.vao??0)>=.7&&(x.ra??0)>=.7).slice(0,6);const L=a=>a.map(x=>dn(x.d.date)).join(', ');
   h='<p class="small" style="margin:0 0 10px">Tàu hàng từ Lý Sơn vào Sa Kỳ thường chỉ chạy buổi sáng; từ Sa Kỳ ra Lý Sơn chạy sáng hoặc chiều tùy điều kiện khai thác.</p>'+
-   '<div class="tip"><div><b>'+ic('truck')+' Sa Kỳ ra Lý Sơn</b></div><div class="t"><span><b class="'+(raBad.length?'ts':'tg')+'">'+(raBad.length?'Khó chạy: '+L(raBad)+'. Hàng cần ra đảo nên gửi trước '+dn(raBad[0].d.date)+'.':'14 ngày tới chưa thấy ngày nào tàu hàng phải nghỉ.')+'</b></span></div></div>'+
+   '<div class="tip"><div><b>'+ic('truck')+' Sa Kỳ ra Lý Sơn</b></div><div class="t"><span><b class="'+(raBad.length?'ts':'tg')+'">'+(raBad.length?'Khó chạy: '+L(raBad)+(raBad[0].d.k<=1?((x=>x?'. Ngày chạy lại sớm nhất: '+dn(x.d.date)+'.':'.')(all.find(x=>x.d.k>raBad[0].d.k&&(x.ra??0)>=.7))):'. Hàng cần ra đảo nên gửi trước '+dn(raBad[0].d.date)+'.'):'14 ngày tới chưa thấy ngày nào tàu hàng phải nghỉ.')+'</b></span></div></div>'+
    '<div class="tip"><div><b>'+ic('truck')+' Lý Sơn vào Sa Kỳ (sáng)</b></div><div class="t"><span><b class="'+(vaoBad.length||raBad.length?'tw':'tg')+'">'+(vaoBad.length?'Buổi sáng sóng gió, khó vào bờ: '+L(vaoBad)+'.':raBad.length?'Ngoài những ngày tàu nghỉ ở trên, chưa thấy ngày nào khó.':'Chưa thấy ngày nào khó.')+'</b></span></div></div>'+
    '<div class="tip"><div><b>'+ic('ok')+' Ngày thuận lợi cả hai chiều</b></div><div class="t"><span>'+(good.length?L(good):'Chưa có ngày chắc chắn.')+'</span></div></div>'}
  let LASTC=null;
