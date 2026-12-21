@@ -145,6 +145,19 @@ function parseNews(xml,now=Date.now()){
 }
 
 
+/* Dự báo hằng ngày của Đài KTTV tỉnh Quảng Ngãi, đăng trên baoquangngai.vn ("Thời tiết ngày dd/mm"): lấy đoạn "Đặc khu Lý Sơn" */
+function parseQNDaily(html,title,year){
+ const t=htmlToText(html).normalize('NFC');
+ const m=(title||'').match(/Thời tiết ngày\s*(\d{1,2})\/(\d{1,2})/i);if(!m)return {ok:false,reason:'không thấy ngày'};
+ const date=year+'-'+String(+m[2]).padStart(2,'0')+'-'+String(+m[1]).padStart(2,'0');
+ const k=t.search(/Đặc khu Lý Sơn\s*:/i);if(k<0)return {ok:false,date,reason:'không thấy đoạn Lý Sơn'};
+ let seg=t.slice(k).replace(/^Đặc khu Lý Sơn\s*:\s*/i,'');const e=seg.search(/Cảnh báo\s*:|Khu vực\s|\n\s*\n/);if(e>0)seg=seg.slice(0,e);
+ seg=seg.trim().slice(0,400);
+ const c=parseConditions(seg.replace(/\d+\s*°C|\d+\s*[-–]\s*\d+\s*%/g,' '));
+ const tm=seg.match(/thấp nhất\s*(\d+)[^\d]+cao nhất\s*(\d+)/i);
+ return {ok:c.wind!=null,date,text:seg,wind:c.wind,gust:c.gust,tmin:tm?+tm[1]:null,tmax:tm?+tm[2]:null};
+}
+
 /* Lịch tàu của Ban Quản lý cảng tỉnh Quảng Ngãi (cangsaky.com.vn): mỗi chuyến là một "trip-card" */
 function parseTrips(html){
  const out=[];if(!html)return out;
@@ -160,4 +173,4 @@ function parseTrips(html){
  return out.sort((a,b)=>a.t.localeCompare(b.t));
 }
 
-module.exports={parseTrips,coversQN,parseWarningHtml,htmlToText,parseConditions,parseSea24h,parseWarning,parseNews,decodeEntities};
+module.exports={parseQNDaily,parseTrips,coversQN,parseWarningHtml,htmlToText,parseConditions,parseSea24h,parseWarning,parseNews,decodeEntities};
