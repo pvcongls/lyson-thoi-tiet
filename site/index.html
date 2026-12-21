@@ -41,6 +41,8 @@ a{color:inherit}
 .btn.pri{background:var(--dori);border-color:var(--dori);color:#fff}
 .btn.go{background:var(--go);border-color:var(--go);color:#fff}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Lên kế hoạch: dòng chữ có icon phải chảy liền, không chia cột trên điện thoại */
+#pRes .iw{display:block;line-height:1.5}#pRes .iw>svg.ic{vertical-align:-.25em;margin-right:6px}#pRes .iw .btn{display:inline-flex;margin-top:8px}
 </style>
 </head>
 <body>
@@ -417,8 +419,7 @@ footer .fd{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:10
 <footer>
 <div class="wrap">
  <b style="font-size:17px;color:#fff">Thời tiết biển Lý Sơn</b>
- <p style="margin:6px 0">Nhiều bà con và du khách thường hỏi tôi “mai có tàu không, mốt có tàu không?”. Tôi không làm nghề dự báo thời tiết, chỉ gom bản tin chính thức, lịch tàu của cảng và các mô hình gió, sóng về một chỗ để mọi người chủ động hơn trong việc đi lại. Trang còn nhiều chỗ chưa hoàn thiện, rất mong được bà con góp ý thêm.<br>Công, DORI Lý Sơn</p>
- <p style="margin:6px 0">Thông tin để tham khảo. Việc cho tàu chạy hay nghỉ do Cảng vụ Hàng hải và Ban Quản lý cảng tỉnh Quảng Ngãi quyết định.</p>
+ <p style="margin:6px 0"><b>Miễn trừ trách nhiệm.</b> Thông tin trên trang được tổng hợp tự động từ các nguồn công khai và mô hình dự báo, chỉ mang tính tham khảo, có thể sai lệch hoặc chậm cập nhật. Trang không phải cơ quan dự báo khí tượng thủy văn hay cơ quan quản lý cảng. Bản tin chính thức là của cơ quan khí tượng thủy văn; việc cho tàu chạy hay nghỉ do Cảng vụ Hàng hải và Ban Quản lý cảng tỉnh Quảng Ngãi quyết định. Người sử dụng tự cân nhắc khi ra quyết định; người thực hiện trang không chịu trách nhiệm về thiệt hại phát sinh từ việc sử dụng thông tin trên trang.</p>
  <p style="margin:6px 0">Số liệu: Trung tâm Dự báo khí tượng thủy văn quốc gia, Đài Khí tượng thủy văn Quảng Ngãi, Ban Quản lý cảng tỉnh Quảng Ngãi, các mô hình thời tiết ECMWF, GFS, ICON, Windy.</p>
  <div class="fd">
   <span>Trang do <a href="https://dori.com.vn" target="_blank" rel="noopener"><b>DORI Lý Sơn</b></a> thực hiện và cập nhật. Nếu thấy thông tin chưa đúng, rất mong bà con góp ý qua số:</span>
@@ -427,7 +428,7 @@ footer .fd{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:10
 </div>
 </footer>
 
-<script src="model.js?v=10"></script>
+<script src="model.js?v=11"></script>
 <script>
 {
 const LM=window.LysonModel;
@@ -542,6 +543,8 @@ const BLK=[['Rạng sáng',0,6],['Sáng',6,11],['Trưa',11,14],['Chiều',14,18]
 function blk(date,a,b){const H=D.L.hourly;let mm=0,pp=0,n=0;for(let i=0;i<D.T.length;i++){if(D.T[i].slice(0,10)!==date)continue;const h=+D.T[i].slice(11,13);if(h<a||h>=b)continue;mm+=H.precipitation[i]??0;pp=Math.max(pp,H.precipitation_probability[i]??0);n++}return n?{mm,pp}:null}
 const dayLow=d=>d.k===0?'hôm nay':d.k===1?'ngày mai':dn(d.date);
 /* Bà con trồng hành tỏi: mưa theo cụm giờ và việc nên làm */
+/* Lịch mùa vụ, theo tháng dương lịch. Tháng thu hoạch hành cần bà con xác nhận lại */
+const CROP={toi:[2,3],hanh:[1,6,7],plant:[9,10,11],stage:{1:'tỏi đang lớn, hành Tết vào thu hoạch',2:'vào vụ thu hoạch tỏi',3:'thu hoạch và phơi tỏi',4:'xong vụ tỏi, làm đất xuống giống hành',5:'hành đang lớn, cần chủ động nước tưới',6:'vụ thu hoạch hành',7:'thu hoạch hành, nắng nóng cần giữ ẩm cho ruộng',8:'nghỉ đất, chuẩn bị cát, phân cho vụ tỏi',9:'làm đất, xuống giống tỏi',10:'xuống giống tỏi, mùa mưa bão cần giữ bờ, thoát nước',11:'tỏi mới xuống giống, cần thoát nước tốt khi mưa lớn',12:'tỏi đang lớn: bón thúc, giữ ẩm vừa phải, phòng nấm khi mưa kéo dài'}};
 function farm(){
  const dl=D.L.daily,H=D.L.hourly,nowH=(Date.now()-LM.tms(LM.vnToday()+'T00:00'))/36e5;
  const days=DT.slice(0,5);
@@ -553,9 +556,19 @@ function farm(){
  /* 1. Thu hoạch, phơi */
  const dry=[],wet=[];for(const d of days.slice(0,4))for(const [n,a,b] of BLK.slice(1,4)){if(d.k===0&&b<=nowH)continue;const r=blk(d.date,a,b);if(!r)continue;const R=rainBlk(r.pp,r.mm);if(R.t==='Khô')dry.push([d,n]);else if(r.mm>=.5&&r.pp>=40)wet.push([d,n,a,R])}
  const grp=a=>{const m=new Map();for(const [d,n] of a){if(!m.has(d.date))m.set(d.date,[d,[]]);m.get(d.date)[1].push(n.toLowerCase())}return [...m.values()].map(([d,ns])=>'<b>'+dayLow(d)+'</b> ('+(ns.length===3?'cả ngày':ns.join(', '))+')').join('; ')};
- if(dry.length)add('tg','sun2','<b>Nhổ, phơi hành tỏi:</b> khô ráo vào '+grp(dry)+'.');
- else add('ts','r2','<b>Chưa có buổi nào khô ráo hẳn</b> trong 4 ngày tới. Hoãn nhổ hành tỏi nếu chưa cần, phơi thì phải có mái che.');
- if(wet.length){const [d,n,a,R]=wet[0];add(R.c==='ts'?'ts':'tw',R.ic,'<b>'+R.t+' '+n.toLowerCase()+' '+dayLow(d)+':</b> gom, che hành tỏi đang phơi trước '+a+'h. Hành tỏi vừa nhổ mà gặp mưa dễ thối, mất màu.')}
+ /* Mùa vụ hành tỏi Lý Sơn: tỏi xuống giống tháng 9–11, thu hoạch tháng 2–3; hành Tết thu hoạch tháng 1; các vụ hành trong năm theo CROP.hanh */
+ const M=+LM.vnToday().slice(5,7),inM=a=>a.includes(M);
+ const crop=[inM(CROP.toi)?'tỏi':'',inM(CROP.hanh)?'hành':''].filter(Boolean).join(', ');
+ add('','sprout','<b>Mùa này:</b> '+CROP.stage[M]+'.');
+ if(crop){
+  if(dry.length)add('tg','sun2','<b>Nhổ, phơi '+crop+':</b> khô ráo vào '+grp(dry)+'.');
+  else add('ts','r2','<b>Chưa có buổi nào khô ráo hẳn</b> trong 4 ngày tới. Nếu chưa cần thì hoãn nhổ '+crop+', phơi thì phải có mái che.');
+  if(wet.length){const [d,n,a,R]=wet[0];add(R.c==='ts'?'ts':'tw',R.ic,'<b>'+R.t+' '+n.toLowerCase()+' '+dayLow(d)+':</b> gom, che '+crop+' đang phơi trước '+a+'h. Vừa nhổ mà gặp mưa dễ thối, mất màu.')}
+ }
+ if(inM(CROP.plant)){
+  if(dry.length)add('tg','sprout','<b>Xuống giống tỏi:</b> nên chọn lúc khô ráo, như '+grp(dry.slice(0,3))+'. Vừa xuống giống mà gặp mưa to dễ trôi cát, thối giống.');
+  else add('tw','sprout','<b>Xuống giống tỏi:</b> mấy ngày tới còn mưa, nên chờ trời ráo.');
+ }
  /* 2. Bón phân */
  const heavy=W.slice(0,3).find(x=>x.mm>=50),soft=W.slice(0,3).find(x=>x.mm>=3&&x.mm<30&&x.pp>=50);
  if(heavy)add('ts','bag','<b>Chưa nên bón phân</b> trước '+dayLow(heavy.d)+': mưa to dễ làm trôi phân.');
@@ -671,6 +684,7 @@ function renderOff(){
  const wq=w&&w.byDate?Object.entries(w.byDate).sort():[];
  out.push(card(ic('alert')+' Tin gió mạnh, sóng lớn trên biển',w&&w.ok?(wq.length?wq.map(([d,c])=>short(d)+': gió cấp '+(c.wind??'–')+(c.gust?', giật '+c.gust:'')).join('<br>'):'Vùng biển Quảng Ngãi không có gió mạnh'):'',w&&w.issued?'Tin phát lúc '+tstr(w.issued)+'.':'Không có tin.',w&&w.url));
  if(n&&n.local)out.push(card(ic('news')+' Đài Khí tượng thủy văn Quảng Ngãi','Gió cấp '+(n.local.wind??'–')+(n.local.gust?', giật '+n.local.gust:''),esc(n.local.title)+' · '+tstr(n.local.t),n.local.link));
+ const q=OFF.qn;if(q&&q.ok)q.items.filter(r=>r.date>=LM.vnToday()).slice(0,2).reverse().forEach(r=>out.push(card(ic('news')+' Đài KTTV Quảng Ngãi · Lý Sơn '+short(r.date),'Gió cấp '+(r.wind??'–')+(r.gust?', giật cấp '+r.gust:''),esc(r.text),r.url)));
  if(O.obs)out.push(card(ic('wind')+' Gió đo được tại trạm Lý Sơn','Cấp '+O.obs.wind+(O.obs.gust?', giật cấp '+O.obs.gust:''),'Lúc '+tstr(O.obs.t)+'.'));
  out.push(card(ic('boat')+' Tin tức về tuyến tàu',n?(n.stop?'Có tin tàu tạm nghỉ':'Không có tin tàu nghỉ'):'',n&&n.stop?esc(n.lastStop.title)+' · '+tstr(n.lastStop.t):n&&n.lastGo?esc(n.lastGo.title):'Trong 2 ngày qua.',n&&(n.stop?n.lastStop.link:n.lastGo&&n.lastGo.link)));
  $('offg').innerHTML=out.join('');
