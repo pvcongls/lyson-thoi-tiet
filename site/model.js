@@ -154,6 +154,8 @@ function tripDay(D,date,O,now=Date.now(),C=COEF0){
   else if(nowH>12.5&&(mt.length||!L.length)){r.pM=0;r.actualM=false}
   if(goneA){r.pA=1;r.pY=1;r.actualA=true}
   else if(nowH>16.5&&(at.length||!L.length)){r.pA=0;r.actualA=false;if(!goneM)r.pY=0}
+  /* Lịch cảng trống cả ngày: qua giờ chuyến mà vẫn không có chuyến nào thì coi như nghỉ, không để "chờ cảng báo" */
+  if(!L.length){if(nowH>8.5&&r.actualM==null){r.pM=0;r.actualM=false}if(nowH>13&&r.actualA==null){r.pA=0;r.actualA=false;if(!goneM)r.pY=0}}
   if(!L.length&&nowH>6&&nowH<24&&!goneM){r.pM=Math.min(r.pM,.1);r.pA=Math.min(r.pA,.15);r.pY=Math.min(r.pY,.15);r.why.unshift('lịch cảng hôm nay không có chuyến')}
  }
  for(const k of ['pM','pA','pY'])r[k]=Math.min(r[k],r[k]===1?1:P_MAX);
@@ -188,8 +190,19 @@ function dayTable(D,V,O,now=Date.now()){
   const dbF=(own,base)=>base==null?null:Math.min(own??base,base*.85);
   const mk=(v,pm,pa,py,why)=>({v,p:py,why,sl:[{n:'Sáng',p:pm},{n:'Chiều',p:pa}]});
   /* Cano Đảo Bé chạy buổi sáng và về trong ngày: chỉ xét cả ngày chạy hay nghỉ */
-  const pdb=dbF(Math.min(rb.pM??1,rb.pY??1),Math.min(r.pM??r.pY,r.pY));
-  const vs=V.map(v=>v.id==='vrsi'?mk(v,pdb,pdb,pdb,r.why)
+  let pdb=dbF(Math.min(rb.pM??1,rb.pY??1),Math.min(r.pM??r.pY,r.pY));
+  /* Bến Đảo Bé là bãi ngang, hở hướng Bắc – Đông: sóng ngoài khơi từ 1,3 m hoặc gió cấp 5 thì cano không cập được;
+     sóng từ 1,0 m, hoặc gió cấp 4 thổi hướng Bắc – Đông, thì chưa chắc. Xét giờ cano chạy 6h–11h. */
+  const dbh=hoursOf(D,date,6,11);let dbWhy=r.why;
+  if(pdb!=null&&dbh.length){
+   const hsDb=Math.max(0,...dbh.flatMap(i=>Object.keys(D.waves).map(m=>D.waves[m][i])).filter(x=>x!=null));
+   const wDb=dayWind(D,date,6,11),lvDb=wDb?bft(wDb.med):null;
+   const dirs=dbh.map(i=>D.L.hourly.wind_direction_10m?D.L.hourly.wind_direction_10m[i]:null).filter(x=>x!=null);
+   const exp=dirs.length&&dirs.filter(x=>x>=330||x<=120).length/dirs.length>=.5;
+   const cap=(hsDb>=1.3||(lvDb??0)>=5)?.08:(hsDb>=1||((lvDb??0)>=4&&exp))?.45:1;
+   if(cap<1){pdb=Math.min(pdb,cap);dbWhy=[hsDb>=1?'sóng vào bến Đảo Bé':'gió Bắc – Đông thổi thẳng vào bến Đảo Bé',...r.why.filter(x=>x!=='sóng lớn')]}
+  }
+  const vs=V.map(v=>v.id==='vrsi'?mk(v,pdb,pdb,pdb,dbWhy)
    :v.id==='hc3'?mk(v,r.pM==null?null:r.pM*.97,r.pA==null?null:r.pA*.97,r.pY==null?null:r.pY*.97,r.why)
    :mk(v,r.pM,r.pA,r.pY,r.why));
   const hi=D.T.map((t,i)=>t.slice(0,10)===date?i:-1).filter(i=>i>=0);
@@ -221,7 +234,7 @@ function dayStatus(r){
  if(y<.3)return {k:'s',t:'TÀU NGHỈ',s:'nghỉ',sh:'Tàu nghỉ'};
  if((a??0)>=.6&&(b??1)<.4)return {k:'w',t:'CHỈ CÓ TÀU SÁNG',s:'chỉ có chuyến sáng',sh:'Chỉ chuyến sáng'};
  if((b??0)>=.6&&(a??1)<.4)return {k:'w',t:'CHỈ CÓ TÀU CHIỀU',s:'chỉ có chuyến chiều',sh:'Chỉ chuyến chiều'};
- if(y>=.7)return {k:'w',t:'CÓ TÀU, CÓ THỂ BỚT CHUYẾN',s:'có thể bớt chuyến',sh:'Có thể bớt chuyến'};
+ if(y>=.7)return (a??0)<(b??0)?{k:'w',t:'CÓ TÀU, CHUYẾN SÁNG CHƯA CHẮC',s:'có tàu, chuyến sáng chưa chắc',sh:'Sáng chưa chắc'}:{k:'w',t:'CÓ TÀU, CHUYẾN CHIỀU CHƯA CHẮC',s:'có tàu, chuyến chiều chưa chắc',sh:'Chiều chưa chắc'};
  if((b??0)<.3&&(a??0)>=.3&&(a??0)-(b??0)>=.15)return {k:'w',t:'CHIỀU NGHỈ, SÁNG CHƯA CHẮC',s:'chiều nghỉ, sáng chưa chắc',sh:'Chiều nghỉ'};
  if((a??0)<.3&&(b??0)>=.3&&(b??0)-(a??0)>=.15)return {k:'w',t:'SÁNG NGHỈ, CHIỀU CHƯA CHẮC',s:'sáng nghỉ, chiều chưa chắc',sh:'Sáng nghỉ'};
  return {k:'w',t:'CÓ THỂ NGHỈ',s:'có thể nghỉ',sh:'Có thể nghỉ'};
