@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thời tiết biển Lý Sơn – Có tàu Sa Kỳ – Lý Sơn không?</title>
-<meta name="claude:search" content="Trang xem nhanh hôm nay và 14 ngày tới có tàu Sa Kỳ – Lý Sơn hay không, gió, sóng, mưa, lịch tàu, thủy triều, lời khuyên cho du khách, người chở hàng, nhà nông. Đặc sản DORI Lý Sơn thực hiện.">
-<meta name="description" content="Hôm nay, ngày mai có tàu Sa Kỳ – Lý Sơn không? Gió, sóng, mưa, lịch tàu, thủy triều 14 ngày tới. Đặc sản DORI Lý Sơn thực hiện và tài trợ.">
+<meta name="claude:search" content="Trang xem nhanh hôm nay và 14 ngày tới có tàu Sa Kỳ – Lý Sơn hay không, gió, sóng, mưa, lịch tàu, thủy triều, lời khuyên cho du khách, người chở hàng, nhà nông.">
+<meta name="description" content="Hôm nay, ngày mai có tàu Sa Kỳ – Lý Sơn không? Gió, sóng, mưa, lịch tàu, thủy triều 14 ngày tới.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Thời tiết biển Lý Sơn – Có tàu Sa Kỳ – Lý Sơn không?">
-<meta property="og:description" content="Gió, sóng, mưa, lịch tàu, thủy triều 14 ngày tới. Cập nhật mỗi 30 phút. Đặc sản DORI Lý Sơn thực hiện và tài trợ.">
+<meta property="og:description" content="Gió, sóng, mưa, lịch tàu, thủy triều 14 ngày tới. Cập nhật mỗi 30 phút.">
 <meta property="og:image" content="https://thoitiet.lyson.vn/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://thoitiet.lyson.vn/">
@@ -143,13 +143,13 @@ section,header{scroll-margin-top:52px}
 .others{margin-top:10px;font-size:15px;border-top:1px solid #d5e0e5;padding-top:8px;display:grid;gap:4px}.others div{display:flex;align-items:center;gap:8px}
 #say{position:relative}#say .warnbar{margin-top:14px;display:flex;gap:12px;align-items:flex-start;background:#fff3d6;color:#5a3a00;border-radius:14px;padding:12px 14px;font-size:17px;font-weight:700;text-wrap:pretty}#say .warnbar .ic{color:var(--warn);width:1.6em;height:1.6em;margin-top:1px}
 .cta{position:relative;margin:14px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:10px 14px}
-.cta b{font-size:16px}.cta a{color:#fff}
+.cta:empty{display:none}.cta b{font-size:16px}.cta a{color:#fff}
 .cta .btn{background:#fff;color:var(--dori);border:0;min-height:44px}
 </style>
 <header class="top" id="top">
 <div class="wrap">
  <div class="row">
-  <div><h1>Thời tiết biển Lý Sơn</h1><div class="by">Thực hiện và tài trợ bởi <a href="https://dori.com.vn" target="_blank" rel="noopener">Đặc sản DORI Lý Sơn</a> · Thông tin để tham khảo, giúp bà con và du khách lên kế hoạch trước</div><div class="upd" id="upd">Đang tải…</div></div>
+  <div><h1>Thời tiết biển Lý Sơn</h1><div class="by">Thực hiện và tài trợ bởi <a href="https://dori.com.vn" target="_blank" rel="noopener">DORI Lý Sơn</a> · Thông tin để tham khảo, giúp bà con và du khách lên kế hoạch trước</div><div class="upd" id="upd">Đang tải…</div></div>
   <div class="acts"><button id="share" class="iw hot"><svg class="ic"><use href="#i-share"/></svg>Chia sẻ</button><button id="reload" class="iw"><svg class="ic"><use href="#i-reload"/></svg>Tải lại</button></div>
  </div>
  <div id="notice" role="status"></div>
@@ -182,7 +182,6 @@ section,header{scroll-margin-top:52px}
  <a href="#plan"><svg class="ic"><use href="#i-route"/></svg>Lên kế hoạch</a>
  <a href="#lich"><svg class="ic"><use href="#i-ticket"/></svg>Lịch tàu, vé</a>
  <a href="#goiy"><svg class="ic"><use href="#i-bulb"/></svg>Gợi ý</a>
- <a href="#dori"><svg class="ic"><use href="#i-heart"/></svg>Đi cùng DORI</a>
  <a href="#nhantin"><svg class="ic"><use href="#i-bell"/></svg>Nhận tin</a>
  <a href="#gopy"><svg class="ic"><use href="#i-chat"/></svg>Góp ý</a>
 </div></nav>
@@ -232,17 +231,9 @@ section,header{scroll-margin-top:52px}
 </div></section>
 
 <section id="lich"><div class="wrap">
- <h2><svg class="ic b"><use href="#i-ticket"/></svg>Lịch tàu và đặt vé</h2>
+ <h2><svg class="ic b"><use href="#i-ticket"/></svg>Lịch tàu</h2>
  <div class="sched" id="sched"></div>
  <div class="book">
-  <div class="card dori">
-   <b style="font-size:18px" class="iw"><svg class="ic b" style="color:var(--dori)"><use href="#i-ticket"/></svg>Đặt vé tàu: DORI Travel</b>
-   <div class="row-b">
-    <a class="btn pri" href="tel:0766722788"><svg class="ic"><use href="#i-phone"/></svg>0766 722 788</a>
-    <a class="btn" href="https://zalo.me/0766722788" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg>Nhắn Zalo</a>
-    <a class="btn" href="mailto:tour@dori.com.vn"><svg class="ic"><use href="#i-mail"/></svg>tour@dori.com.vn</a>
-   </div>
-  </div>
   <div class="card">
    <b class="iw"><svg class="ic b"><use href="#i-phone"/></svg>Hỏi giờ tàu, tình hình cảng</b>
    <div class="row-b">
@@ -380,24 +371,7 @@ table.hist{border-collapse:collapse;width:100%;font-size:15px}table.hist th,tabl
 #dctx .warnbar{display:flex;gap:12px;align-items:flex-start;border-radius:14px;padding:12px 14px;margin-bottom:12px;font-weight:700;background:#fff3d6;color:#5a3a00}#dctx .warnbar.good{background:#e3f4ec;color:#0b4d3c}#dctx .ic{width:1.6em;height:1.6em;flex:none}
 @media (prefers-color-scheme:dark){.dbox{background:linear-gradient(135deg,#2a1d16,#142229);color:var(--ink);border-color:#3b2a20}}
 </style>
-<section id="dori"><div class="wrap">
- <h2><svg class="ic b"><use href="#i-heart"/></svg>Đi Lý Sơn cùng DORI</h2>
- <div id="dctx"></div>
- <div class="dori">
-  <div class="card dbox"><svg class="ic xl"><use href="#i-ticket"/></svg><b>Vé tàu cao tốc Sa Kỳ – Lý Sơn</b><span>Đặt vé, giữ chỗ, đổi ngày khi biển động. Tư vấn chọn ngày đi, ngày về theo dự báo.</span><a class="btn pri" href="tel:0766722788"><svg class="ic"><use href="#i-phone"/></svg>Gọi đặt vé</a></div>
-  <div class="card dbox"><svg class="ic xl"><use href="#i-arch"/></svg><b>Tour Đảo Lớn, Đảo Bé</b><span>Cổng Tò Vò, Hang Câu, chùa Hang, đỉnh Thới Lới, bãi Đảo Bé. Nên chọn ngày biển êm để ra Đảo Bé.</span><a class="btn" href="https://zalo.me/0766722788" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg>Hỏi lịch tour</a></div>
-  <div class="card dbox"><svg class="ic xl"><use href="#i-mask"/></svg><b>Lặn ngắm san hô, chèo SUP</b><span id="dsea">Chỉ đi khi sóng nhỏ, gió nhẹ.</span><a class="btn" href="https://zalo.me/0766722788" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg>Hỏi DORI Travel</a></div>
-  <div class="card dbox"><svg class="ic xl"><use href="#i-home"/></svg><b>Chỗ ở, xe đi lại trên đảo</b><span>Nhờ DORI Travel tư vấn homestay, xe đi lại, ăn uống hợp túi tiền.</span><a class="btn" href="https://zalo.me/0766722788" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg>Nhờ tư vấn</a></div>
-  <div class="card dbox"><svg class="ic xl"><use href="#i-garlic"/></svg><b>Hành, tỏi Lý Sơn chính gốc</b><span>Hành, tỏi Lý Sơn, tỏi đen, rượu tỏi đen, tỏi ngâm mật ong, hành tỏi ngâm chua. Mua tại cửa hàng DORI (thôn Đông An, An Vĩnh) hoặc đặt online, gửi về tận nhà.</span><a class="btn" href="https://dori.com.vn" target="_blank" rel="noopener"><svg class="ic"><use href="#i-basket"/></svg>Xem tại dori.com.vn</a></div>
-  <div class="card dbox"><svg class="ic xl"><use href="#i-gift"/></svg><b>Quà mang về</b><span>Hộp quà đặc sản Lý Sơn gọn nhẹ, dễ mang lên tàu. Hoặc đặt online để giao tận nhà.</span><a class="btn" href="https://www.tiktok.com/search?q=H%C3%A0nh%20T%E1%BB%8Fi%20L%C3%BD%20S%C6%A1n%20Dori" target="_blank" rel="noopener"><svg class="ic"><use href="#i-basket"/></svg>TikTok Shop DORI</a></div>
- </div>
- <div class="row-b" style="margin-top:12px">
-  <a class="btn pri" href="tel:0766722788"><svg class="ic"><use href="#i-phone"/></svg>DORI Travel 0766 722 788</a>
-  <a class="btn" href="https://zalo.me/0766722788" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg>Nhắn Zalo</a>
-  <a class="btn" href="mailto:tour@dori.com.vn"><svg class="ic"><use href="#i-mail"/></svg>tour@dori.com.vn</a>
-  <a class="btn" href="https://www.facebook.com/dorilyson" target="_blank" rel="noopener"><svg class="ic"><use href="#i-heart"/></svg>Fanpage DORI Lý Sơn</a>
- </div>
-</div></section>
+
 
 <section id="gopy"><div class="wrap">
  <h2><svg class="ic b"><use href="#i-chat"/></svg>Góp ý</h2>
@@ -447,9 +421,8 @@ footer .fd{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:10
  <p style="margin:6px 0">Thông tin để tham khảo. Việc cho tàu chạy hay nghỉ do Cảng vụ Hàng hải và Ban Quản lý cảng tỉnh Quảng Ngãi quyết định.</p>
  <p style="margin:6px 0">Số liệu: Trung tâm Dự báo khí tượng thủy văn quốc gia, Đài Khí tượng thủy văn Quảng Ngãi, Ban Quản lý cảng tỉnh Quảng Ngãi, các mô hình thời tiết ECMWF, GFS, ICON, Windy.</p>
  <div class="fd">
-  <span>Một món quà nhỏ từ <a href="https://dori.com.vn" target="_blank" rel="noopener"><b>Đặc sản DORI Lý Sơn</b></a>. Cần vé tàu, tour hay đặc sản, cứ gọi DORI Travel:</span>
+  <span>Trang miễn phí cho bà con và du khách, do <a href="https://dori.com.vn" target="_blank" rel="noopener"><b>DORI Lý Sơn</b></a> thực hiện. Liên hệ, góp ý:</span>
   <a class="iw" href="tel:0766722788"><svg class="ic"><use href="#i-phone"/></svg>0766 722 788</a>
-  <a class="iw" href="mailto:tour@dori.com.vn"><svg class="ic"><use href="#i-mail"/></svg>tour@dori.com.vn</a>
  </div>
 </div>
 </footer>
@@ -516,7 +489,7 @@ function render(){
  if(OFF&&OFF.warning&&OFF.warning.storm&&OFF.warning.affectsQN)al.push('Có bão hoặc áp thấp nhiệt đới ảnh hưởng vùng biển Quảng Ngãi.');
  if(o0&&o0.stop)al.push(o0.why||'Có thông báo tàu nghỉ hôm nay.');
  $('alert').style.display=al.length?'block':'none';$('alert').textContent=al.join(' ');
- hero();days();bars();tips();renderHist();renderOff();renderSched();dayOpts();plan();doriCtx();notice();
+ hero();days();bars();tips();renderHist();renderOff();renderSched();dayOpts();plan();notice();
  const tg=J&&J.telegram;$('tgBox').innerHTML=tg?'<a class="btn" href="'+esc(tg)+'" target="_blank" rel="noopener">'+ic('bell')+'Hoặc theo dõi kênh Telegram</a>':'';
 }
 
@@ -534,8 +507,7 @@ function hero(){
   '<div class="others">'+[['hc3','truck'],['vrsi','island']].map(([id,n])=>{const r=g(d,id),t=LM.dayStatus(r);return '<div>'+ic(n)+esc(r.v.n)+': <b class="t'+t.k+'">'+boatW(t)+'</b></div>'}).join('')+'</div></div>'}).join('');
  $('say').innerHTML=LM.narrative(D,DT,O,OFF).slice(-1).filter(x=>x.startsWith('Sắp')).map(x=>'<div class="warnbar">'+ic('alert')+'<span>'+esc(x)+'</span></div>').join('');
  const bad=DT.slice(0,2).some(d=>LM.dayStatus(g(d,'vrsb')).k!=='g');
- $('cta').innerHTML=bad?'<b class="iw">'+ic('ticket')+'Lịch đi lại bị ảnh hưởng? DORI Travel hỗ trợ đổi ngày, tư vấn lịch tàu.</b><a class="btn" href="tel:0766722788">'+ic('phone')+DORI_TEL+'</a>'
-  :'<b class="iw">'+ic('ticket')+'Đặt vé tàu, tour Lý Sơn: DORI Travel</b><a class="btn" href="tel:0766722788">'+ic('phone')+DORI_TEL+'</a><a href="https://zalo.me/0766722788" target="_blank" rel="noopener" class="iw">'+ic('chat')+'Nhắn Zalo</a>';
+ $('cta').innerHTML=bad?'<b class="iw">'+ic('phone')+'Hỏi tình hình tàu, cảng:</b><a class="btn" href="tel:1900571586">'+ic('phone')+'Ban Quản lý cảng 1900 571 586</a>':'';
 }
 
 function days(){
@@ -680,7 +652,7 @@ function renderSched(){
   const rows=L==null?'<p class="small">Đang cập nhật lịch tàu.</p>':!L.length?'<p>'+(emptyMsg||'<b class="ts">Không có chuyến nào trên lịch cảng.</b>')+'</p>':L.map(x=>{const w=x.st==='gone'?'<b class="tg iw">'+ic('check')+'Đã xuất cảng</b>':x.st==='cancel'?'<b class="ts">Hủy</b>':x.st==='open'?'Còn vé'+(x.seat!=null?' ('+x.seat+' ghế)':''):esc(x.btn||'');return '<div class="trip"><div class="t">'+esc(x.t.replace(':','h'))+'</div><div class="sh">'+esc(x.ship)+'</div><div>'+w+'</div></div>'}).join('');
   return '<div class="card"><h3 style="font-size:17px" class="iw">'+ic(k==='db'?'island':'boat')+label+'</h3>'+rows+'</div>'};
  $('sched').innerHTML=ds.slice(0,2).map((d,i)=>card(d,'sk',(i===0?'Hôm nay':'Ngày mai')+' · Sa Kỳ đi Lý Sơn')+card(d,'ls',(i===0?'Hôm nay':'Ngày mai')+' · Lý Sơn về Sa Kỳ')).join('')+
-  card(ds[0],'db','Hôm nay · Lý Sơn ra Đảo Bé','Mùa gió, cano Đảo Bé thường không bán vé trên mạng. Gọi tuyến Đảo Bé <a href="tel:0944334437">0944 334 437</a> hoặc DORI Travel <a href="tel:0766722788">'+DORI_TEL+'</a> để hỏi chuyến.');
+  card(ds[0],'db','Hôm nay · Lý Sơn ra Đảo Bé','Mùa gió, cano Đảo Bé thường không bán vé trên mạng. Gọi tuyến Đảo Bé <a href="tel:0944334437">0944 334 437</a> để hỏi chuyến.');
 }
 
 function renderOff(){
@@ -762,7 +734,7 @@ async function makeImage(){
   y+=300}
  x.fillStyle='#fff';x.font=F(700,34);x.fillText('Xem 14 ngày tới, lịch tàu, thủy triều:',60,y+50);
  x.fillStyle='#ffd166';x.font=F(700,34);x.fillText(SITE.replace(/^https?:\/\//,'').replace(/\/$/,''),60,y+100);
- x.fillStyle='#fff';x.font=F(500,30);x.fillText('Đặc sản DORI Lý Sơn · Vé tàu, tour: DORI Travel '+DORI_TEL,60,H-60);
+ x.fillStyle='#fff';x.font=F(500,30);x.fillText('thoitiet.lyson.vn · Thông tin miễn phí cho bà con và du khách',60,H-60);
  return new Promise(r=>c.toBlob(r,'image/png'));
 }
 $('share').onclick=()=>{if(!DT)return;shmsg('');$('shprev').style.display='none';const d=$('sheet');if(d.showModal)d.showModal();else d.setAttribute('open','')};
@@ -824,25 +796,13 @@ function plan(){
  if(best&&best.o!==io&&best.q-all>=.15)h+='<div class="iw">'+ic('route','tg')+'Gợi ý: ra đảo <b>'+dayLow(DD[best.o])+'</b>, về <b>'+dayLow(DD[best.o+n])+'</b> (khả năng đi về đúng lịch '+pct(best.q)+'). <button class="btn" id="pUse" style="min-height:40px">Chọn lịch này</button></div>';
  if(!same&&pB<.4){const early=DD.slice(io+1,ib).filter(d=>P(d)>=.7).pop(),late=DD.slice(ib+1).find(d=>P(d)>=.7);
   h+='<div class="iw">'+ic('alert','ts')+'<span>Ngày về có thể không có tàu.'+(early?' Về sớm hơn vào <b>'+dayLow(early)+'</b>':'')+(early&&late?', hoặc chuẩn bị':late?' Chuẩn bị':'')+(late?' ở thêm đến <b>'+dayLow(late)+'</b>':'')+(early||late?'.':'')+'</span></div>'}
- const msg='Chào DORI Travel, tôi muốn đặt vé tàu Sa Kỳ – Lý Sơn: ra đảo '+dn(DD[io].date)+', về '+dn(DD[ib].date)+'. Số người: ';
- h+='<div class="row-b"><a class="btn pri" href="sms:0766722788'+(iOS?'&':'?')+'body='+encodeURIComponent(msg)+'">'+ic('ticket')+'Nhắn tin giữ vé lịch này</a><a class="btn" href="https://zalo.me/0766722788" target="_blank" rel="noopener" id="pZalo">'+ic('chat')+'Gửi qua Zalo</a></div><div class="small" id="pMsg"></div>';
+ h+='<div class="row-b"><a class="btn" href="#lich">'+ic('cal')+'Xem lịch tàu và số điện thoại cảng</a></div>';
  $('pRes').innerHTML=h;
  if($('pUse'))$('pUse').onclick=()=>{POUT=DD[best.o].date;PBACK=DD[best.o+n].date;plan()};
- $('pZalo').onclick=async()=>{if(await copyT(msg))$('pMsg').textContent='Đã chép sẵn tin nhắn, mở Zalo rồi dán vào khung chat.'};
 }
 $('pOut').addEventListener('change',e=>{POUT=e.target.value;if(PBACK<POUT)PBACK=null;plan()});
 $('pBack').addEventListener('change',e=>{PBACK=e.target.value;plan()});
 
-/* Gợi ý DORI theo thời tiết */
-function doriCtx(){
- const DD=DT.slice(0,8),bad=DD.findIndex(d=>(g(d,'vrsb').p??1)<.4);let h='';
- if(bad>=0){let e=bad;while(e+1<DD.length&&(g(DD[e+1],'vrsb').p??1)<.4)e++;
-  h='<div class="warnbar">'+ic('alert')+'<span>Tàu nhiều khả năng nghỉ '+(e>bad?'từ '+dn(DD[bad].date)+' đến '+dn(DD[e].date):dn(DD[bad].date))+'. '+(bad>0?'Muốn đi chơi trọn vẹn, nên ra đảo sớm và về trước '+dn(DD[bad].date)+', hoặc lùi chuyến đi sau đợt gió. ':'Đang ở trên đảo thì có thể ở thêm, đi dạo trên đảo, mua đặc sản mang về. ')+'DORI Travel giữ vé, đổi ngày giúp bạn: <a href="tel:0766722788">'+DORI_TEL+'</a>.</span></div>'}
- else if(DD.slice(0,3).every(d=>LM.dayStatus(g(d,'vrsi')).k==='g'))h='<div class="warnbar good">'+ic('sun2')+'<span>Biển êm mấy ngày tới: thời điểm đẹp để ra Đảo Bé, lặn ngắm san hô. Đặt vé, tour: <a href="tel:0766722788">'+DORI_TEL+'</a>.</span></div>';
- $('dctx').innerHTML=h;
- const okSea=d=>d.hs&&d.hs[1]<.8&&(bft(d.wind)??9)<=3;const nx=DT.slice(0,7).find(okSea);
- $('dsea').textContent=nx?(nx.k===0?'Hôm nay biển êm, đi được. ':'Ngày biển êm gần nhất: '+dayLow(nx)+'. ')+'Chỉ đi khi sóng nhỏ, gió nhẹ.':'7 ngày tới biển chưa đủ êm để lặn, chèo SUP.';
-}
 
 /* Mục lục: tô sáng mục đang xem */
 if('IntersectionObserver' in window){const MN=[...document.querySelectorAll('#menu a')],box=document.querySelector('#menu .wrap');
