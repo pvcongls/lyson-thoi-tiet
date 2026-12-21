@@ -238,7 +238,6 @@ section,header{scroll-margin-top:52px}
    <b class="iw"><svg class="ic b"><use href="#i-phone"/></svg>Hỏi giờ tàu, tình hình cảng</b>
    <div class="row-b">
     <a class="btn" href="tel:1900571586"><svg class="ic"><use href="#i-phone"/></svg>Ban Quản lý cảng 1900 571 586</a>
-    <a class="btn" href="tel:0944334437"><svg class="ic"><use href="#i-island"/></svg>Tuyến Đảo Bé 0944 334 437</a>
    </div>
   </div>
  </div>
@@ -660,7 +659,7 @@ function renderSched(){
   const rows=L==null?'<p class="small">Đang cập nhật lịch tàu.</p>':!L.length?'<p>'+(emptyMsg||'<b class="ts">Không có chuyến nào trên lịch cảng.</b>')+'</p>':L.map(x=>{const w=x.st==='gone'?'<b class="tg iw">'+ic('check')+'Đã xuất cảng</b>':x.st==='cancel'?'<b class="ts">Hủy</b>':x.st==='open'?'Còn vé'+(x.seat!=null?' ('+x.seat+' ghế)':''):esc(x.btn||'');return '<div class="trip"><div class="t">'+esc(x.t.replace(':','h'))+'</div><div class="sh">'+esc(x.ship)+'</div><div>'+w+'</div></div>'}).join('');
   return '<div class="card"><h3 style="font-size:17px" class="iw">'+ic(k==='db'?'island':'boat')+label+'</h3>'+rows+'</div>'};
  $('sched').innerHTML=ds.slice(0,2).map((d,i)=>card(d,'sk',(i===0?'Hôm nay':'Ngày mai')+' · Sa Kỳ đi Lý Sơn')+card(d,'ls',(i===0?'Hôm nay':'Ngày mai')+' · Lý Sơn về Sa Kỳ')).join('')+
-  card(ds[0],'db','Hôm nay · Lý Sơn ra Đảo Bé','Mùa gió, cano Đảo Bé thường không bán vé trên mạng. Gọi tuyến Đảo Bé <a href="tel:0944334437">0944 334 437</a> để hỏi chuyến.');
+  card(ds[0],'db','Hôm nay · Lý Sơn ra Đảo Bé','Mùa gió, cano Đảo Bé thường không bán vé trên mạng. Muốn đi thì hỏi ở cảng Lý Sơn hoặc chỗ mình ở trên đảo.');
 }
 
 function renderOff(){
