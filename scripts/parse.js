@@ -53,7 +53,10 @@ function parseSea24h(html){
  let seg=text.slice(zm.index,zm.index+700);
  const end=seg.search(/Sóng\s+cao[^.\n]*[.\n]/i);
  if(end>=0){const m=seg.slice(end).match(/Sóng\s+cao[^.\n]*/i);seg=seg.slice(0,end+m[0].length)}
- const clean=flat(seg.replace(/\(.*?\)/g,' ').replace(/trong mưa dông[^.]*\./gi,'.'));
+ let clean=flat(seg.replace(/\(.*?\)/g,' ').replace(/trong mưa dông[^.]*\./gi,'.'));
+ /* Tiêu đề "Đêm 21 và ngày 22": cụm "đêm có lúc cấp 7" là gió đêm trước ngày dự báo, không tính vào ban ngày */
+ const nm=clean.match(/,?\s*(?:ban\s+)?đêm\s+(?:có\s+lúc\s+)?cấp\s*(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?/i);
+ const nightWind=nm?+(nm[2]||nm[1]):null;if(nm)clean=clean.replace(nm[0],'');
  /* "Từ chiều…", "Từ đêm…": phần sau chỉ áp cho chuyến chiều, hoặc cho đêm nay (ảnh hưởng ngày mai) */
  const sp=clean.match(/(?:\bTừ\s+|(?:^|[.;]\s*))(chiều tối|chiều|trưa|tối|đêm)(?:\s+nay|\s+mai)?\s+(?:gió|có|biển|sóng|tăng|chuyển|mạnh|vùng)/i);
  let c=parseConditions(clean),later=null;
@@ -65,7 +68,7 @@ function parseSea24h(html){
    later={when,night,...after};c={...before,storm:before.storm||after.storm};
   }
  }
- return {ok:c.wind!=null||c.hs!=null,date,...c,later,text:flat(seg).slice(0,400)};
+ return {ok:c.wind!=null||c.hs!=null,date,...c,nightWind,later,title:hd?flat(hd[0]):null,text:flat(seg).slice(0,400)};
 }
 
 /* PDF "Tin dự báo gió mạnh, sóng lớn và mưa dông trên biển" (đã chuyển thành văn bản) */
@@ -118,7 +121,9 @@ function parseWarningHtml(html,year){
    const d0=`${y}-${h[3].padStart(2,'0')}-${h[2].padStart(2,'0')}`,d1=new Date(Date.parse(d0+'T00:00:00Z')+864e5).toISOString().slice(0,10);
    const parts=[];for(const sen of chunk.split(/\.\s+(?=[A-ZĐ])/)){const k=sen.indexOf(':');if(k>0&&k<260&&!/^\s*(Sóng|Gió|Tầm nhìn)/i.test(sen))parts.push([sen.slice(0,k),sen.slice(k+1)]);else if(parts.length)parts[parts.length-1][1]+='. '+sen}
    for(const [zone,cond] of parts){if(!coversQN(zone)||!/cấp\s*\d/i.test(cond))continue;const c=parseConditions(stripStorms(cond));
-    if(/^đêm/i.test(h[1]))add(d1,zone,c,'đoạn (đêm '+h[2]+'/'+h[3]+')');else{add(d0,zone,c,'đoạn');if(/đêm/i.test(h[1]))add(d1,zone,c,'đoạn (đêm)')}}
+    /* Vùng gộp cả ngoài khơi (Giữa, Nam Biển Đông): sóng là của cả vùng rộng, không lấy làm sóng ở Lý Sơn */
+    if(/Biển Đông/i.test(zone)){c.hs=null;c.hsLow=null}
+    if(/^đêm/i.test(h[1]))add(d1,zone,c,'đoạn (đêm '+h[2]+'/'+h[3]+')');else add(d0,zone,c,'đoạn')}
   });
  }
  /* Dạng bảng: "Ngày và đêm 19/12 …", "Đêm 19/12 Từ Nam Quảng Trị đến Quảng Ngãi … cấp 6-7" */
@@ -132,7 +137,7 @@ function parseWarningHtml(html,year){
    if(!zm||!coversQN(zm[0]))return;
    let s=chunk.slice(zm.index+zm[0].length);const wv=s.match(/\d+[,.]\d+\s*[-–]\s*\d+[,.]\d+/);if(wv)s=s.slice(0,wv.index+wv[0].length);else s=s.slice(0,220);
    if(!/cấp\s*\d/i.test(s))return;const c=parseConditions(stripStorms(s));
-   if(/^Đêm/.test(h[1]))add(d1,zm[0],c,'bảng (đêm '+h[2]+'/'+h[3]+')');else{add(d0,zm[0],c,'bảng');if(/đêm/.test(h[1]))add(d1,zm[0],c,'bảng (đêm)')}
+   if(/^Đêm/.test(h[1]))add(d1,zm[0],c,'bảng (đêm '+h[2]+'/'+h[3]+')');else add(d0,zm[0],c,'bảng')
   });
  }
  /* Gió thực đo "Hiện trạng đã qua": lấy cả câu về Lý Sơn, tính cả "có lúc cấp 7" */
@@ -166,9 +171,12 @@ function parseQNDaily(html,title,year){
  const k=t.search(/Đặc khu Lý Sơn\s*:/i);if(k<0)return {ok:false,date,reason:'không thấy đoạn Lý Sơn'};
  let seg=t.slice(k).replace(/^Đặc khu Lý Sơn\s*:\s*/i,'');const e=seg.search(/Cảnh báo\s*:|Khu vực\s|\n\s*\n/);if(e>0)seg=seg.slice(0,e);
  seg=seg.trim().slice(0,400);
- const c=parseConditions(seg.replace(/\d+\s*°C|\d+\s*[-–]\s*\d+\s*%/g,' '));
+ const s2=seg.replace(/\d+\s*°C|\d+\s*[-–]\s*\d+\s*%/g,' ');
+ /* Có tách đêm/ngày thì gió ban ngày lấy theo phần "ngày", phần "đêm" ghi riêng */
+ const dn=s2.match(/đêm\s+(cấp[^;]*);\s*ngày\s+(cấp[^;.]*)/i);
+ const c=dn?parseConditions(dn[2]):parseConditions(s2),cn=dn?parseConditions(dn[1]):null;
  const tm=seg.match(/thấp nhất\s*(\d+)[^\d]+cao nhất\s*(\d+)/i);
- return {ok:c.wind!=null,date,text:seg,wind:c.wind,gust:c.gust,tmin:tm?+tm[1]:null,tmax:tm?+tm[2]:null};
+ return {ok:c.wind!=null,date,text:seg,wind:c.wind,gust:c.gust,nightWind:cn?cn.wind:null,nightGust:cn?cn.gust:null,tmin:tm?+tm[1]:null,tmax:tm?+tm[2]:null};
 }
 
 /* Lịch tàu của Ban Quản lý cảng tỉnh Quảng Ngãi (cangsaky.com.vn): mỗi chuyến là một "trip-card" */
