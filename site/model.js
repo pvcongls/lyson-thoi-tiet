@@ -239,12 +239,11 @@ function dayStatus(r){
  if(a==null&&b==null)return {k:'n',t:'CHƯA RÕ',s:'chưa rõ',sh:'Chưa rõ'};
  if((a??0)>=.7&&(b??0)>=.7)return {k:'g',t:'CÓ TÀU',s:'có tàu',sh:'Có tàu'};
  if(y<.3)return {k:'s',t:'TÀU NGHỈ',s:'nghỉ',sh:'Tàu nghỉ'};
- if((a??0)>=.6&&(b??1)<.4)return {k:'w',t:'CHỈ CÓ TÀU SÁNG',s:'chỉ có chuyến sáng',sh:'Chỉ chuyến sáng'};
- if((b??0)>=.6&&(a??1)<.4)return {k:'w',t:'CHỈ CÓ TÀU CHIỀU',s:'chỉ có chuyến chiều',sh:'Chỉ chuyến chiều'};
- if(y>=.7)return (a??0)<(b??0)?{k:'w',t:'CÓ TÀU, CHUYẾN SÁNG CHƯA CHẮC',s:'có tàu, chuyến sáng chưa chắc',sh:'Sáng chưa chắc'}:{k:'w',t:'CÓ TÀU, CHUYẾN CHIỀU CHƯA CHẮC',s:'có tàu, chuyến chiều chưa chắc',sh:'Chiều chưa chắc'};
- if((b??0)<.3&&(a??0)>=.3&&(a??0)-(b??0)>=.15)return {k:'w',t:'CHIỀU NGHỈ, SÁNG CHƯA CHẮC',s:'chiều nghỉ, sáng chưa chắc',sh:'Chiều nghỉ'};
- if((a??0)<.3&&(b??0)>=.3&&(b??0)-(a??0)>=.15)return {k:'w',t:'SÁNG NGHỈ, CHIỀU CHƯA CHẮC',s:'sáng nghỉ, chiều chưa chắc',sh:'Sáng nghỉ'};
- return {k:'w',t:'CÓ THỂ NGHỈ',s:'có thể nghỉ',sh:'Có thể nghỉ'};
+ /* Luôn nói rõ cả hai chuyến để người xem không phải hỏi lại "còn chuyến kia thì sao?" */
+ const W=p=>p==null?'chưa rõ':p>=.7?'có tàu':p>=.4?'chưa chắc':p>=.3?'khó có tàu':'nghỉ',S=p=>p==null?'chưa rõ':p>=.7?'có':p>=.4?'chưa chắc':p>=.3?'khó':'nghỉ';
+ if(W(a)===W(b))return {k:'w',t:'CHƯA CHẮC CÓ TÀU',s:'chưa chắc có tàu',sh:'Chưa chắc'};
+ const s='sáng '+W(a)+', chiều '+W(b);
+ return {k:'w',t:s.toUpperCase(),s,sh:'Sáng '+S(a)+', chiều '+S(b)};
 }
 const dn=d=>{const x=new Date(d+'T12:00:00Z');return ['Chủ nhật','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'][x.getUTCDay()]+' '+x.getUTCDate()+'/'+(x.getUTCMonth()+1)};
 
