@@ -428,7 +428,7 @@ footer .fd{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:10
 </div>
 </footer>
 
-<script src="model.js?v=12"></script>
+<script src="model.js?v=13"></script>
 <script>
 {
 const LM=window.LysonModel;
@@ -586,17 +586,17 @@ function farm(){
  else add('','drop','<b>Tưới bổ sung nhẹ:</b> có mưa ít, chưa đủ ẩm. Xem đất trước khi tưới.');
  /* 4. Khơi rãnh */
  const big=W.slice(0,5).find(x=>x.mm>=40),s3=Math.max(...W.slice(0,8).map((x,i)=>W.slice(i,i+3).reduce((s,y)=>s+y.mm,0)));
- if(big||s3>=60)add('ts','shovel','<b>Khơi rãnh thoát nước, gia cố bờ rẫy</b>'+(big?' trước '+dayLow(big.d):'')+': mưa lớn dễ tràn vào rẫy, phá bờ, ngập gốc.');
+ if(big||s3>=60)add('ts','shovel','<b>Khơi thông mương, cống thoát nước quanh ruộng</b>'+(big?' trước '+dayLow(big.d):'')+': mưa lớn dễ gây ngập úng, trôi cát mặt ruộng, hư cây.');
  /* 5. Nắng kéo dài, mưa kéo dài */
  let run=0;for(const x of W){if(x.mm<1)run++;else break}
- if(run>=5)add('tw','sun2','<b>Nắng ráo '+run+' ngày liền</b> (đến '+dn(W[run-1].d.date)+'): chủ động nguồn nước, tủ rơm giữ ẩm cho ruộng.');
+ if(run>=5)add('tw','sun2','<b>Nắng ráo '+run+' ngày liền</b> (đến '+dn(W[run-1].d.date)+'): chủ động nguồn nước tưới, tưới sáng sớm hoặc chiều mát.');
  let best=[0,0],cur=0;W.forEach((x,i)=>{if(x.mm>=2&&x.pp>=50){cur++;if(cur>best[0])best=[cur,i]}else cur=0});
- if(best[0]>=3){const st=W[best[1]-best[0]+1].d,en=W[best[1]].d;add('ts','leaf','<b>Mưa nhiều ngày liền</b> (từ '+dn(st.date)+' đến '+dn(en.date)+'): dễ sinh nấm bệnh, thối củ, cháy lá. Khơi thoát nước, thăm ruộng sau mưa, phun phòng khi trời tạnh theo hướng dẫn của cán bộ nông nghiệp.')}
+ if(best[0]>=3){const st=W[best[1]-best[0]+1].d,en=W[best[1]].d;add('ts','leaf','<b>Mưa nhiều ngày liền</b> (từ '+dn(st.date)+' đến '+dn(en.date)+'): dễ ngập úng, sinh nấm bệnh, thối củ, vàng lá. Khơi thông mương thoát nước, thăm ruộng sau mưa, phun phòng khi trời tạnh theo hướng dẫn của cán bộ nông nghiệp.')}
  /* 6. Phun thuốc */
  const sp=[];for(const d of DT.slice(0,3)){const hs=d.hi.filter(i=>{const x=+D.T[i].slice(11,13);if(x<6||x>16)return false;if(d.k===0&&x<=nowH)return false;if((H.wind_speed_10m[i]??99)>=4)return false;for(let j=i;j<i+4&&j<D.T.length;j++)if((H.precipitation_probability[j]??0)>=30)return false;return true}).map(i=>+D.T[i].slice(11,13));if(hs.length)sp.push('<b>'+dayLow(d)+'</b> '+hs[0]+'h–'+(hs[hs.length-1]+1)+'h')}
  add(sp.length?'':'tw','spray',sp.length?'<b>Phun thuốc:</b> lặng gió, không mưa vào '+sp.join('; ')+'.':'<b>Chưa có giờ tốt để phun thuốc</b> trong 3 ngày tới (gió mạnh hoặc sắp mưa).');
  /* 7. Gió giật */
- const gw=W.slice(0,5).find(x=>x.gm>=13.9);if(gw)add('tw','wind','<b>Gió giật mạnh '+dayLow(gw.d)+':</b> '+(crop?'chằng chống giàn phơi, mái che chỗ phơi '+crop+'.':'chằng buộc mái che, lưới che, vật dụng ngoài ruộng; sau gió nên thăm ruộng xem cây có bị dập lá không.'));
+ const gw=W.slice(0,5).find(x=>x.gm>=13.9);if(gw)add('tw','wind','<b>Gió giật mạnh '+dayLow(gw.d)+':</b> '+(crop?'gom, đậy kỹ '+crop+' đang phơi trên mái nhà, sân; chằng chặt bạt che.':'kiểm tra, gia cố lưới chắn gió quanh ruộng để hạn chế cát bay, bảo vệ cây.'));
  return out+'<h3 class="subh">'+ic('sprout','b')+'Việc nên làm</h3><ul class="todo">'+L.join('')+'</ul>';
 }
 /* Bà con đi biển */
@@ -641,7 +641,7 @@ function tips(){
  if(TAB==='khach')h=rows.map((d,k)=>{const s=g(d,'vrsb'),st=LM.dayStatus(s),b=LM.dayStatus(g(d,'vrsi'));const pp=dl.precipitation_probability_max[d.di]??0,code=dl.weather_code[d.di];
   const hs=d.hs?d.hs[1]:9,lv=windTxt(d).lv??9;
   const back=DT.slice(k+1).find(x=>LM.dayStatus(g(x,'vrsb')).k==='g');const nx=DT[k+1]?LM.dayStatus(g(DT[k+1],'vrsb')):null;
-  const t=[ic('boat')+(st.k==='g'?'<b class="tg">Có tàu ra đảo</b>':st.k==='s'?'<b class="ts">Tàu nghỉ, cano Đảo Bé cũng nghỉ</b>':'<b class="tw">Tàu '+st.s+'</b>')];
+  const t=[ic('boat')+(st.k==='g'?'<b class="tg">Có tàu ra đảo</b>':st.k==='s'?'<b class="ts">Tàu nghỉ, cano Đảo Bé cũng nghỉ</b>':'<b class="tw">Tàu: '+st.s+'</b>')];
   if(st.k!=='s')t.push(ic('island')+(b.k==='s'?'<span class="ts">Cano Đảo Bé nghỉ</span>':b.k==='g'?'Ra Đảo Bé được':'Cano Đảo Bé '+b.s));
   /* Hoạt động dưới nước */
   if(hs>=1.5||lv>=5)t.push(ic('no','ts')+'<span class="ts">Biển động, không nên xuống nước</span>');else{
@@ -657,7 +657,7 @@ function tips(){
   if(sea&&sea.sst!=null&&Math.round(sea.sst)!==LASTC){const c=Math.round(sea.sst);LASTC=c;t.push(ic('wave3')+(c>=26?'Nước biển ấm':c>=23?'Nước biển mát':'Nước biển lạnh')+', khoảng '+c+'°C')}
   if(sea&&(sea.hi.length||sea.lo.length))t.push(ic('tide')+(sea.hi.length?'Nước lớn khoảng '+sea.hi.map(h=>h+'h').join(', '):'')+(sea.hi.length&&sea.lo.length?', ':'')+(sea.lo.length?'nước ròng khoảng '+sea.lo.map(h=>h+'h').join(', '):''));
   if(st.k!=='s'&&nx&&nx.k==='s')t.push(ic('alert')+'<b class="ts">Hôm sau có thể không có tàu về đất liền'+(back?'. Ngày về sớm nhất chắc có tàu: '+dn(back.date):'')+'</b>');
-  else if(st.k!=='s'&&nx&&nx.k==='w')t.push(ic('alert')+'<b class="tw">Hôm sau tàu '+nx.s+', nên hỏi lịch trước khi về</b>');
+  else if(st.k!=='s'&&nx&&nx.k==='w')t.push(ic('alert')+'<b class="tw">Hôm sau tàu: '+nx.s+'. Nên hỏi lịch trước khi về</b>');
   return '<div class="tip"><div><b>'+dayName(d)+'</b>'+(dl.sunrise&&dl.sunrise[d.di]?'<div class="small iw">'+ic('sunrise')+dl.sunrise[d.di].slice(11)+' '+ic('sunset')+dl.sunset[d.di].slice(11)+'</div>':'')+'</div><div class="t">'+t.map(x=>'<span>'+x+'</span>').join('')+'</div></div>'}).join('');
  $('tipbox').innerHTML=h;
 }
