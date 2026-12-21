@@ -694,7 +694,7 @@ function renderOff(){
  out.push(card(ic('alert')+' Tin gió mạnh, sóng lớn trên biển',w&&w.ok?(wq.length?wq.map(([d,c])=>short(d)+': gió cấp '+(c.wind??'–')+(c.gust?', giật '+c.gust:'')).join('<br>'):'Vùng biển Quảng Ngãi không có gió mạnh'):'',w&&w.issued?'Tin phát lúc '+tstr(w.issued)+'.':'Không có tin.',w&&w.url));
  if(n&&n.local)out.push(card(ic('news')+' Đài Khí tượng thủy văn Quảng Ngãi','Gió cấp '+(n.local.wind??'–')+(n.local.gust?', giật '+n.local.gust:''),esc(n.local.title)+' · '+tstr(n.local.t),n.local.link));
  const q=OFF.qn;if(q&&q.ok)q.items.filter(r=>r.date>=LM.vnToday()).slice(0,2).reverse().forEach(r=>out.push(card(ic('news')+' Đài KTTV Quảng Ngãi · Lý Sơn '+short(r.date),'Gió cấp '+(r.wind??'–')+(r.gust?', giật cấp '+r.gust:''),esc(r.text),r.url)));
- if(O.obs)out.push(card(ic('wind')+' Gió đo được tại trạm Lý Sơn','Cấp '+O.obs.wind+(O.obs.gust?', giật cấp '+O.obs.gust:''),'Lúc '+tstr(O.obs.t)+'.'));
+ if(O.obs)out.push(card(ic('wind')+' Gió đã quan trắc ở Lý Sơn','Cấp '+O.obs.wind+(O.obs.gust?', giật cấp '+O.obs.gust:''),(O.obs.text?'“'+esc(O.obs.text)+'”. ':'')+'Theo mục "Hiện trạng đã qua" của tin gió mạnh, sóng lớn phát lúc '+tstr(O.obs.t)+'.',w&&w.url));
  out.push(card(ic('boat')+' Tin tức về tuyến tàu',n?(n.stop?'Có tin tàu tạm nghỉ':'Không có tin tàu nghỉ'):'',n&&n.stop?esc(n.lastStop.title)+' · '+tstr(n.lastStop.t):n&&n.lastGo?esc(n.lastGo.title):'Trong 2 ngày qua.',n&&(n.stop?n.lastStop.link:n.lastGo&&n.lastGo.link)));
  $('offg').innerHTML=out.join('');
 }
