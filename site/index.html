@@ -607,7 +607,7 @@ function farm(){
 function seaTips(){
  const dl=D.L.daily;const w=OFF&&OFF.warning;let h='';
  if(w&&w.ok&&w.affectsQN)h+='<ul class="todo"><li class="ts">'+ic('alert')+'<span><b>Tin gió mạnh, sóng lớn của Trung tâm Dự báo:</b> '+Object.entries(w.byDate||{}).map(([d,c])=>dn(d)+' gió cấp '+(c.wind??'–')+(c.gust?', giật cấp '+c.gust:'')+(c.hs?', sóng '+f1(c.hsLow)+'–'+f1(c.hs)+' m':'')).join('; ')+'.</span></li></ul>';
- return h+DT.slice(0,7).map(d=>{const lv=bft(d.wind),hi=bft(d.windHi),hs=d.hs?d.hs[1]:null,code=dl.weather_code[d.di];const L=[];
+ return h+DT.slice(0,7).map(d=>{const lv=windTxt(d).lv,hi=bft(d.windHi),hs=d.hs?d.hs[1]:null,code=dl.weather_code[d.di];const L=[];
   const top=Math.max(lv??0,hi??0);
   if(top>=6||(hs??0)>=2.5)L.push(ic('no','ts')+'<b class="ts">Thuyền nhỏ không ra khơi</b>');
   else if(top===5||(hs??0)>=2)L.push(ic('half','tw')+'<b class="tw">Thuyền nhỏ chỉ đi gần bờ, về sớm</b>');
@@ -638,7 +638,7 @@ function tips(){
   h='<div class="tip"><div><b>'+ic('truck')+' Tàu hàng</b></div><div class="t"><span><b class="'+(bad.length?'ts':'tg')+'">'+(bad.length?'Khó chạy: '+bad.map(x=>dn(x.d.date)).join(', ')+'. Nên chở hàng ra đảo trước '+dn(bad[0].d.date)+'.':'14 ngày tới chưa thấy ngày nào tàu hàng phải nghỉ.')+'</b></span></div></div>'+
    '<div class="tip"><div><b>'+ic('ok')+' Ngày thuận lợi</b></div><div class="t"><span>'+(good.length?good.map(x=>dn(x.d.date)).join(', '):'Chưa có ngày chắc chắn.')+'</span></div></div>'}
  if(TAB==='khach')h=rows.map((d,k)=>{const s=g(d,'vrsb'),st=LM.dayStatus(s),b=LM.dayStatus(g(d,'vrsi'));const pp=dl.precipitation_probability_max[d.di]??0,code=dl.weather_code[d.di];
-  const hs=d.hs?d.hs[1]:9,lv=bft(d.wind)??9;
+  const hs=d.hs?d.hs[1]:9,lv=windTxt(d).lv??9;
   const back=DT.slice(k+1).find(x=>LM.dayStatus(g(x,'vrsb')).k==='g');const nx=DT[k+1]?LM.dayStatus(g(DT[k+1],'vrsb')):null;
   const t=[ic('boat')+(st.k==='g'?'<b class="tg">Có tàu ra đảo</b>':st.k==='s'?'<b class="ts">Không có tàu ra đảo</b>':'<b class="tw">Tàu '+st.s+'</b>'),
    ic('island')+(st.k==='s'||b.k==='s'?'<span class="ts">Không có cano ra Đảo Bé</span>':b.k==='g'?'Ra Đảo Bé được':'Cano Đảo Bé '+b.s)];
