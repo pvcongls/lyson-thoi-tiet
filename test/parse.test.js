@@ -53,5 +53,11 @@ console.log('ALL OK 2');
  assert.deepEqual(P.parseTrips('Hiện chưa có chuyến tàu đăng ký khai thác'),[]);console.log('trips OK');}
 /* Tin gió mạnh dạng đoạn văn (21/12/2026): "Từ Nam Quảng Trị đến Cà Mau …" phải tính cả Quảng Ngãi */
 {const h='<div>TIN DỰ BÁO GIÓ MẠNH, SÓNG LỚN VÀ MƯA DÔNG TRÊN BIỂN</div><p>📍 1. Hiện trạng đã qua</p><p>Đặc khu Lý Sơn có gió Đông Bắc mạnh cấp 6, có lúc cấp 7, giật cấp 8. Trạm Huyền Trân có gió Đông Bắc mạnh cấp 6.</p><p>📍 2. Dự báo diễn biến trong 24 giờ tới</p><p>Trong ngày và đêm 21/12:</p><p>Vịnh Bắc Bộ: Gió Đông Bắc cấp 5, giật cấp 7–8; biển động. Sóng biển cao 1,5–3,0m.</p><p>Từ Nam Quảng Trị đến Cà Mau , khu vực Giữa Biển Đông (bao gồm đặc khu Trường Sa): Gió Đông Bắc cấp 6, có lúc cấp 7, giật cấp 8–9; biển động mạnh. Sóng biển cao 3,0–5,0m.</p><p>Tin phát lúc: 10h00 ngày 21/12</p>';
- const r=P.parseWarningHtml(h,2026);assert.equal(r.affectsQN,true);assert.deepEqual(r.byDate['2026-12-21'],{wind:7,gust:9,hs:5,hsLow:3});
+ const r=P.parseWarningHtml(h,2026);assert.equal(r.affectsQN,true);assert.deepEqual(r.byDate['2026-12-21'],{wind:7,gust:9,hs:null,hsLow:null});assert.equal(r.byDate['2026-12-22'],undefined);
  assert.equal(r.obsLySon.wind,7);assert.equal(r.obsLySon.gust,8);console.log('paragraph warn OK');}
+/* Bản tin biển 24h "Đêm 21 và ngày 22": "đêm có lúc cấp 7" không tính vào ban ngày 22 */
+{const h='<p>DỰ BÁO THỜI TIẾT BIỂN - ĐÊM 21 VÀ NGÀY 22/12/2026</p><p>NAM QUẢNG TRỊ ĐẾN QUẢNG NGÃI</p><p>Có mưa rào và dông rải rác.</p><p>Gió đông bắc cấp 5. Riêng phía Nam cấp 6, đêm có lúc cấp 7, giật cấp 8-9, biển động mạnh. Sóng cao 2,0 - 4,0m, trong mưa dông có khả năng cao trên 4,0m</p>';
+ const r=P.parseSea24h(h);assert.equal(r.date,'2026-12-22');assert.equal(r.wind,6);assert.equal(r.nightWind,7);assert.equal(r.gust,9);assert.equal(r.hs,4);console.log('sea24h night OK');}
+/* Đài KTTV Quảng Ngãi: "đêm cấp 6, có lúc cấp 7, giật cấp 8; ngày cấp 6, giật cấp 7" */
+{const r=P.parseQNDaily('<p>Đặc khu Lý Sơn: Nhiều mây. Nhiệt độ thấp nhất 22°C, cao nhất 25°C; gió đông bắc đêm cấp 6, có lúc cấp 7, giật cấp 8; ngày cấp 6, giật cấp 7; độ ẩm thấp nhất 83–88%.</p>','Thời tiết ngày 21/12: x',2026);
+ assert.equal(r.wind,6);assert.equal(r.gust,7);assert.equal(r.nightWind,7);assert.equal(r.nightGust,8);console.log('qn daily OK');}
