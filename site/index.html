@@ -454,7 +454,7 @@ footer .fd{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:10
 </div>
 </footer>
 
-<script src="model.js?v=8"></script>
+<script src="model.js?v=9"></script>
 <script>
 {
 const LM=window.LysonModel;
@@ -489,7 +489,7 @@ const dayName=d=>d.k===0?'Hôm nay':d.k===1?'Ngày mai':dn(d.date);
 /* Chữ cho tàu hàng, cano Đảo Bé: ngày tàu khách nghỉ thì cả hai cũng nghỉ */
 const boatW=t=>t.k==='g'?'chạy':t.k==='s'?'nghỉ':t.s;
 /* Gió: lấy mức nhiều khả năng nhất; nếu có lúc mạnh hơn hẳn thì ghi thêm */
-const windTxt=d=>{const lv=bft(d.wind),hi=bft(d.windHi);return {lv,more:hi!=null&&lv!=null&&hi>lv&&hi>=5?'có lúc cấp '+hi:''}};
+const windTxt=d=>{const lv=bft(d.wind),hi=bft(d.windHi);if(d.offWind!=null&&(lv==null||d.offWind>lv))return {lv:d.offWind,more:'theo bản tin chính thức'};return {lv,more:hi!=null&&lv!=null&&hi>lv&&hi>=5?'có lúc cấp '+hi:''}};
 async function getJ(u){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
 
 async function load(){
@@ -504,8 +504,11 @@ async function load(){
   if(!f){$('upd').textContent='Chưa tải được số liệu. Vui lòng kiểm tra mạng rồi bấm Tải lại.';return}
   J=null;D=LM.build(f,m,en,null,dm,sea);OFF=null;O={byDate:{}};GEN=Date.now();
  }
- DT=LM.dayTable(D,DEF_V,O);WH=LM.windHourly(D);render();
+ DT=LM.dayTable(D,DEF_V,O);offMerge();WH=LM.windHourly(D);render();
 }
+
+/* Bản tin chính thức cao hơn mô hình thì hiển thị theo bản tin (gió, sóng) */
+function offMerge(){for(const d of DT){const o=O.byDate&&O.byDate[d.date];if(!o)continue;const n=v=>{const m=String(v).match(/\d+(\.\d+)?/g);return m?+m[m.length-1]:null};const w=o.wind!=null?n(o.wind):null;if(w!=null)d.offWind=w;const h=o.hs!=null?n(o.hs):null;if(h!=null){const l=o.hsLow!=null?n(o.hsLow):h;d.hs=d.hs?[Math.min(d.hs[0],l),Math.max(d.hs[1],h)]:[l,h]}}}
 
 function render(){
  $('upd').textContent='Cập nhật lúc '+tstr(GEN)+(Date.now()-GEN>3*36e5?' (đang chờ số liệu mới)':'');
