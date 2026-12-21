@@ -40,6 +40,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           SITE_URL: ${{ vars.SITE_URL }}
           SHEET_CSV: ${{ vars.SHEET_CSV }}
+          SHEET_HOOK: ${{ secrets.SHEET_HOOK }}
           TELEGRAM_URL: ${{ vars.TELEGRAM_URL }}
         run: npm run update
       - name: Lưu lịch sử và trạng thái
