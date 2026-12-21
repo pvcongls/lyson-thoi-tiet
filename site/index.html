@@ -454,7 +454,7 @@ footer .fd{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:10
 </div>
 </footer>
 
-<script src="model.js?v=9"></script>
+<script src="model.js?v=10"></script>
 <script>
 {
 const LM=window.LysonModel;
@@ -615,10 +615,21 @@ function seaTips(){
   L.push(ic(windIc(lv),windC(top))+'Gió cấp '+(lv??'–')+(hi>lv&&hi>=5?', có lúc cấp '+hi:''));
   L.push(ic(waveIc(hs),waveC(hs))+'Sóng cao nhất '+(hs!=null?f1(hs)+' m':'–'));
   if(code>=95)L.push(ic('storm','ts')+'<span class="ts">Có dông: đề phòng lốc, gió giật</span>');
+  {const at=airTip(d,'bien');if(at)L.push(at)}
   const sd=LM.seaDay(D.sea,d.date);if(sd&&sd.hi.length)L.push(ic('tide')+'Nước lớn khoảng '+sd.hi.map(x=>x+'h').join(', '));
   return '<div class="tip"><div><b>'+dayName(d)+'</b></div><div class="t">'+L.map(x=>'<span>'+x+'</span>').join('')+'</div></div>'}).join('')+
   '<p class="small" style="margin-top:10px">Khi có lệnh cấm biển, làm theo thông báo của Bộ đội Biên phòng và chính quyền địa phương.</p>';
 }
+/* Nhiệt độ không khí (điểm Lý Sơn) và cảm giác thực tế khi có gió */
+function airTip(d,who){const dl=D.L.daily,H=D.L.hourly;const lo=dl.temperature_2m_min[d.di],hi=dl.temperature_2m_max[d.di];if(lo==null||hi==null)return null;
+ const ap=H.apparent_temperature?d.hi.filter(i=>{const x=+D.T[i].slice(11,13);return x>=6&&x<=18}).map(i=>H.apparent_temperature[i]).filter(v=>v!=null):[];const fe=ap.length?Math.min(...ap):null;
+ const w=hi<20?'Trời lạnh':hi<25?'Trời mát':hi<31?'Dễ chịu':hi<34?'Nóng':'Rất nóng';const c=hi>=34?'ts':hi>=31||hi<20?'tw':'';
+ let t=w+', '+Math.round(lo)+'–'+Math.round(hi)+'°C';if(fe!=null&&fe<=lo-1.5)t+=', gió làm cảm giác như '+Math.round(fe)+'°C';
+ const cold=(fe??lo)<=22,lv=bft(d.wind)??0;
+ if(who==='khach'){if(cold||(lv>=4&&lo<=24))t+='. Mang áo khoác mỏng khi đi tàu, ngồi boong lạnh';else if(hi>=33)t+='. Uống đủ nước, tránh nắng trưa'}
+ if(who==='bien'){if(cold||lv>=4)t+='. Ra khơi mặc ấm, giữ khô người'}
+ return ic('temp',c)+(c?'<span class="'+c+'">'+t+'</span>':t)}
+
 function tips(){
  const dl=D.L.daily,H=D.L.hourly;const rows=DT.slice(0,7);let h='';
  if(TAB==='nong')h=farm();
@@ -639,8 +650,9 @@ function tips(){
   if(code>=95)t.push(ic('storm','ts')+'<b class="ts">Có dông, lên bờ khi trời tối sầm</b>');
   else t.push(ic(R.ic,R.c)+'<span class="'+R.c+'">'+R.t+(pp>=60?', mang áo mưa':'')+'</span>');
   const sea=LM.seaDay(D.sea,d.date),uv=dl.uv_index_max?dl.uv_index_max[d.di]:null;
+  {const at=airTip(d,'khach');if(at)t.push(at)}
   if(uv!=null)t.push(ic('sun')+'Nắng '+(uv<3?'nhẹ':uv<6?'vừa':uv<8?'gắt, nên che nắng':'rất gắt, tránh nắng 10h–15h'));
-  if(sea&&sea.sst!=null){const c=Math.round(sea.sst);t.push(ic('temp')+(c>=26?'Nước ấm':c>=23?'Nước mát':'Nước lạnh')+', khoảng '+c+'°C')}
+  if(sea&&sea.sst!=null){const c=Math.round(sea.sst);t.push(ic('wave3')+(c>=26?'Nước biển ấm':c>=23?'Nước biển mát':'Nước biển lạnh')+', khoảng '+c+'°C')}
   if(sea&&(sea.hi.length||sea.lo.length))t.push(ic('tide')+(sea.hi.length?'Nước lớn khoảng '+sea.hi.map(h=>h+'h').join(', '):'')+(sea.hi.length&&sea.lo.length?', ':'')+(sea.lo.length?'nước ròng khoảng '+sea.lo.map(h=>h+'h').join(', '):''));
   if(st.k!=='s'&&nx&&nx.k==='s')t.push(ic('alert')+'<b class="ts">Hôm sau có thể không có tàu về đất liền'+(back?'. Ngày về sớm nhất chắc có tàu: '+dn(back.date):'')+'</b>');
   else if(st.k!=='s'&&nx&&nx.k==='w')t.push(ic('alert')+'<b class="tw">Hôm sau tàu '+nx.s+', nên hỏi lịch trước khi về</b>');
