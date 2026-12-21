@@ -203,7 +203,9 @@ function dayTable(D,V,O,now=Date.now()){
    if(cap<1){pdb=Math.min(pdb,cap);dbWhy=[hsDb>=1?'sóng vào bến Đảo Bé':'gió Bắc – Đông thổi thẳng vào bến Đảo Bé',...r.why.filter(x=>x!=='sóng lớn')]}
   }
   const vs=V.map(v=>v.id==='vrsi'?mk(v,pdb,pdb,pdb,dbWhy)
-   :v.id==='hc3'?mk(v,r.pM==null?null:r.pM*.97,r.pA==null?null:r.pA*.97,r.pY==null?null:r.pY*.97,r.why)
+   :v.id==='hc3'?(()=>{/* Tàu hàng: Lý Sơn vào Sa Kỳ thường chỉ chạy sáng; Sa Kỳ ra Lý Sơn chạy sáng hoặc chiều tùy điều kiện */
+    const vao=r.pM==null?null:r.pM*.97,ra=r.pM==null&&r.pA==null?null:Math.max(r.pM??0,r.pA??0)*.97;
+    const o=mk(v,vao,ra,ra,r.why);o.cargo=true;o.sl=[{n:'Lý Sơn vào Sa Kỳ (sáng)',p:vao},{n:'Sa Kỳ ra Lý Sơn (sáng hoặc chiều)',p:ra}];return o})()
    :mk(v,r.pM,r.pA,r.pY,r.why));
   const hi=D.T.map((t,i)=>t.slice(0,10)===date?i:-1).filter(i=>i>=0);
   const dhi=hi.filter(i=>{const h=+D.T[i].slice(11,13);return h>=DAY.a&&h<=DAY.b});
@@ -229,6 +231,11 @@ const STATUS=p=>p==null?{k:'n',t:'Chưa rõ'}:p>=.7?{k:'g',t:'CÓ TÀU'}:p>=.4?{
 /* Trạng thái của cả ngày dựa trên chuyến sáng, chuyến chiều và khả năng có ít nhất một chuyến */
 function dayStatus(r){
  const a=r.sl[0].p,b=r.sl[1].p,y=r.p??Math.max(a??0,b??0);
+ if(r.cargo){if(a==null&&b==null)return {k:'n',t:'CHƯA RÕ',s:'chưa rõ',sh:'Chưa rõ'};
+  if((a??0)>=.7&&(b??0)>=.7)return {k:'g',t:'CHẠY',s:'chạy',sh:'Chạy'};
+  if((b??0)<.3)return {k:'s',t:'NGHỈ',s:'nghỉ',sh:'Nghỉ'};
+  if((a??0)<.4&&(b??0)>=.6)return {k:'w',t:'RA ĐẢO ĐƯỢC, VÀO BỜ KHÓ',s:'ra đảo được, vào bờ khó',sh:'Vào bờ khó'};
+  return {k:'w',t:'CHƯA CHẮC',s:'chưa chắc',sh:'Chưa chắc'}}
  if(a==null&&b==null)return {k:'n',t:'CHƯA RÕ',s:'chưa rõ',sh:'Chưa rõ'};
  if((a??0)>=.7&&(b??0)>=.7)return {k:'g',t:'CÓ TÀU',s:'có tàu',sh:'Có tàu'};
  if(y<.3)return {k:'s',t:'TÀU NGHỈ',s:'nghỉ',sh:'Tàu nghỉ'};
