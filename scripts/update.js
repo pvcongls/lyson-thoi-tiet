@@ -204,9 +204,9 @@ async function notify(summary,off,narr=[]){
  const dst=s=>M.dayStatus({p:s.v.vrsb.p,sl:s.v.vrsb.slots}).k;
   const cur={d0:summary[0]&&summary[0].date+':'+dst(summary[0]),d1:summary[1]&&summary[1].date+':'+dst(summary[1]),news:!!off.src.news?.stop};
   const msgs=[];
- const wd=x=>x&&x.split(':')[1];const nm={g:'CÓ TÀU',w:'CÓ THỂ NGHỈ / BỚT CHUYẾN',s:'TÀU NGHỈ'};
- if(S.d0&&S.d0.split(':')[0]===cur.d0.split(':')[0]&&wd(S.d0)!==wd(cur.d0))msgs.push('Hôm nay chuyển sang: '+nm[wd(cur.d0)]);
- if(S.d1&&S.d1.split(':')[0]===cur.d1.split(':')[0]&&wd(S.d1)!==wd(cur.d1))msgs.push('Ngày mai chuyển sang: '+nm[wd(cur.d1)]);
+ const wd=x=>x&&x.split(':')[1];const stt=s=>M.dayStatus({p:s.v.vrsb.p,sl:s.v.vrsb.slots}).t;
+ if(S.d0&&S.d0.split(':')[0]===cur.d0.split(':')[0]&&wd(S.d0)!==wd(cur.d0))msgs.push('Hôm nay chuyển sang: '+stt(summary[0]));
+ if(S.d1&&S.d1.split(':')[0]===cur.d1.split(':')[0]&&wd(S.d1)!==wd(cur.d1))msgs.push('Ngày mai chuyển sang: '+stt(summary[1]));
  if(S.news!==undefined&&S.news!==cur.news)msgs.push(cur.news?'Có tin tạm dừng tuyến: '+off.src.news.lastStop.title:'Có tin tuyến hoạt động trở lại');
  const brief=(hourVN===5||hourVN===17)&&S.brief!==today+hourVN;
  if(brief){msgs.push('Thời tiết biển Lý Sơn – bản tin '+(hourVN===5?'sáng':'chiều'));S.brief=today+hourVN}
