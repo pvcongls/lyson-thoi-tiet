@@ -26,7 +26,7 @@ function urls(o={}){
  const host=k=>o.omKey?'https://customer-'+k+'.open-meteo.com':'https://'+k+'.open-meteo.com';
  const base=n=>'&timezone='+encodeURIComponent(TZ)+'&forecast_days='+n+'&wind_speed_unit=ms'+(o.omKey?'&apikey='+encodeURIComponent(o.omKey):'');
  return {
-  forecast:host('api')+'/v1/forecast?latitude='+LYSON.lat+','+SAKY.lat+'&longitude='+LYSON.lon+','+SAKY.lon+'&hourly=temperature_2m,relative_humidity_2m,precipitation_probability,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m&daily=uv_index_max,sunrise,sunset,weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,et0_fao_evapotranspiration,shortwave_radiation_sum'+base(16),
+  forecast:host('api')+'/v1/forecast?latitude='+LYSON.lat+','+SAKY.lat+'&longitude='+LYSON.lon+','+SAKY.lon+'&hourly=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation_probability,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m&daily=uv_index_max,sunrise,sunset,weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,et0_fao_evapotranspiration,shortwave_radiation_sum'+base(16),
   models:host('api')+'/v1/forecast?latitude=15.30,15.40&longitude=109.03,109.20&hourly=wind_speed_10m,wind_gusts_10m&models='+DET.map(x=>x[0]).join(',')+base(14),
   marine:host('marine-api')+'/v1/marine?latitude='+MPTS.map(p=>p.lat).join(',')+'&longitude='+MPTS.map(p=>p.lon).join(',')+'&hourly=wave_height&models=ecmwf_wam025,ncep_gfswave025,meteofrance_wave'+base(16),
   sea:host('marine-api')+'/v1/marine?latitude=15.37&longitude=109.11&hourly=sea_level_height_msl,sea_surface_temperature'+base(8),
