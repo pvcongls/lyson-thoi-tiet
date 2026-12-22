@@ -6,6 +6,9 @@ const MPTS=[{n:'Giữa tuyến',lat:15.30,lon:109.03},{n:'Lý Sơn',lat:15.40,lo
 const BF=[0.3,1.6,3.4,5.5,8.0,10.8,13.9,17.2,20.8,24.5,28.5,32.7];
 const bft=v=>{if(v==null)return null;let i=0;while(i<BF.length&&v>=BF[i])i++;return i};
 const lvMs=l=>l<=0?0:BF[Math.min(l,12)-1];
+/* Ngưỡng do trang quản trị chỉnh (site/config.json → thresholds) */
+let CFGT={daoBe:{hsNo:1.3,windNo:5,hsMaybe:1.0,windMaybe:4}};
+function setConfig(c){if(c&&c.thresholds&&c.thresholds.daoBe)CFGT={...CFGT,daoBe:{...CFGT.daoBe,...c.thresholds.daoBe}}}
 const DEF_V=[
  {id:'vrsb',n:'Tàu khách',wind:6,gust:9,hs:3.0},
  {id:'hc3',n:'Tàu hàng',wind:6,gust:9,hs:3.5},
@@ -199,8 +202,8 @@ function dayTable(D,V,O,now=Date.now()){
    const wDb=dayWind(D,date,6,11),lvDb=wDb?bft(wDb.med):null;
    const dirs=dbh.map(i=>D.L.hourly.wind_direction_10m?D.L.hourly.wind_direction_10m[i]:null).filter(x=>x!=null);
    const exp=dirs.length&&dirs.filter(x=>x>=330||x<=120).length/dirs.length>=.5;
-   const cap=(hsDb>=1.3||(lvDb??0)>=5)?.08:(hsDb>=1||((lvDb??0)>=4&&exp))?.45:1;
-   if(cap<1){pdb=Math.min(pdb,cap);dbWhy=[hsDb>=1?'sóng vào bến Đảo Bé':'gió Bắc – Đông thổi thẳng vào bến Đảo Bé',...r.why.filter(x=>x!=='sóng lớn')]}
+   const T=CFGT.daoBe,cap=(hsDb>=T.hsNo||(lvDb??0)>=T.windNo)?.08:(hsDb>=T.hsMaybe||((lvDb??0)>=T.windMaybe&&exp))?.45:1;
+   if(cap<1){pdb=Math.min(pdb,cap);dbWhy=[hsDb>=T.hsMaybe?'sóng vào bến Đảo Bé':'gió Bắc – Đông thổi thẳng vào bến Đảo Bé',...r.why.filter(x=>x!=='sóng lớn')]}
   }
   const vs=V.map(v=>v.id==='vrsi'?mk(v,pdb,pdb,pdb,dbWhy)
    :v.id==='hc3'?(()=>{/* Tàu hàng: Lý Sơn vào Sa Kỳ thường chỉ chạy sáng; Sa Kỳ ra Lý Sơn chạy sáng hoặc chiều tùy điều kiện */
@@ -263,7 +266,7 @@ function narrative(D,DT,O,src){
  return lines;
 }
 
-const api={windHourly,COEF0,SCALE,WIN,tripDay,seaDay,neOf,sig,narrative,dayStatus,dayWind,STATUS,WINDWORD,dn,OFF_BIGWAVE,P_MAX,LYSON,SAKY,MPTS,BF,bft,lvMs,DEF_V,SLOTS,DAY,DET,TZ,DAYS,tms,vnToday,phi,qtl,urls,windyFetch,build,dayTable};
+const api={setConfig,windHourly,COEF0,SCALE,WIN,tripDay,seaDay,neOf,sig,narrative,dayStatus,dayWind,STATUS,WINDWORD,dn,OFF_BIGWAVE,P_MAX,LYSON,SAKY,MPTS,BF,bft,lvMs,DEF_V,SLOTS,DAY,DET,TZ,DAYS,tms,vnToday,phi,qtl,urls,windyFetch,build,dayTable};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 if(typeof globalThis!=='undefined')globalThis.LysonModel=api;
 })();
