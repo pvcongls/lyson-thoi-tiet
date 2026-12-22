@@ -4,91 +4,269 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data: https://api.qrserver.com https://avatars.githubusercontent.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Quản trị · Thời tiết biển Lý Sơn</title>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#eef4f6,#0b1419);--card:light-dark(#fff,#142229);--ink:light-dark(#0c1d26,#e8f0f3);--mut:light-dark(#4b606b,#a3b6bf);--line:light-dark(#d5e0e5,#263a44)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-.wrap{max-width:900px;margin:0 auto;padding:18px 14px 40px}h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:0 0 8px}
+:root{color-scheme:light dark;--bg:light-dark(#eef4f6,#0b1419);--card:light-dark(#fff,#142229);--ink:light-dark(#0c1d26,#e8f0f3);--mut:light-dark(#4b606b,#a3b6bf);--line:light-dark(#d5e0e5,#263a44);--sea:#0d4a63;--ok:#11795f;--bad:#cc3520;--warn:#b86f00}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:18px 14px 110px}h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:0 0 8px}h3{font-size:16px;margin:14px 0 6px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
-textarea{width:100%;min-height:190px;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-button,a.b{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;margin:4px 6px 0 0}
-button.p{background:#b3261e;color:#fff;border-color:#b3261e}.m{color:var(--mut);font-size:14px}
-.ok{color:#11795f;font-weight:700}.bad{color:#cc3520;font-weight:700}
+input,select,textarea{width:100%;font:inherit;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:42px}
+textarea{min-height:80px;resize:vertical}input[type=checkbox]{width:22px;height:22px;min-height:0;vertical-align:middle;margin:0 8px 0 0}input[type=color]{width:56px;padding:2px;height:40px}input[type=range]{padding:0}
+label.f{display:block;margin-top:10px}label.f>span{display:block;font-weight:600;font-size:14px;margin-bottom:3px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+button,a.b{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;margin:4px 6px 0 0}
+button.p{background:var(--sea);color:#fff;border-color:var(--sea)}button.d{color:var(--bad)}button:disabled{opacity:.5;cursor:default}
+.m{color:var(--mut);font-size:14px}.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}.wa{color:var(--warn);font-weight:700}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0}
+.tabs button{margin:0}.tabs button[aria-selected=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--line)}.row:first-child{border-top:0}
+.mod{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:10px;margin-top:6px}
+.mod .t{font-weight:700}.mod .ctl{display:flex;gap:4px}.mod .ctl button{min-height:36px;padding:0 10px;margin:0}
+.chk{display:flex;align-items:center;padding:6px 0}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}.months label{display:flex;flex-direction:column;align-items:center;font-size:13px}.months input{margin:2px 0 0}
+#bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--sea);padding:8px 14px;display:none;z-index:20}
+#bar .in{max-width:980px;margin:0 auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}#bar input{max-width:360px;flex:1}
+.who{display:flex;gap:10px;align-items:center}.who img{width:36px;height:36px;border-radius:50%}
+.err{background:light-dark(#ffe1d9,#3d1a14);color:light-dark(#7a1d10,#ffc4b8);border-radius:10px;padding:10px;margin-top:8px}
+.note{background:light-dark(#fff3d6,#3a2c10);border-radius:10px;padding:10px;margin-top:8px;font-size:14px}
+pre{white-space:pre-wrap;word-break:break-word;font-size:13px;background:light-dark(#f2f7f9,#1a2c34);padding:8px;border-radius:8px;max-height:280px;overflow:auto}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div class="wrap">
  <h1>Quản trị</h1>
- <div class="m">Trang dành cho DORI. Không có thông tin riêng của người dùng ở đây.</div>
+ <div class="m">Trang thời tiết biển Lý Sơn · <a href="./">Xem trang chính</a></div>
 
- <div class="card"><h2>Tình trạng số liệu</h2><div id="st">Đang tải…</div></div>
+ <!-- ĐĂNG NHẬP -->
+ <section id="vLogin" hidden>
+  <div class="card">
+   <h2>Đăng nhập</h2>
+   <div class="m">Đăng nhập bằng tài khoản GitHub. Chỉ người đã được duyệt mới lưu được thay đổi. Mã truy cập chỉ được gửi tới máy chủ GitHub, không gửi đi đâu khác.</div>
+   <label class="f"><span>Mã truy cập GitHub</span><input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_… hoặc ghp_…"></label>
+   <label class="chk"><input type="checkbox" id="remember">Ghi nhớ trên máy này (chỉ chọn trên máy riêng của mình)</label>
+   <button class="p" id="btnLogin">Đăng nhập</button><span id="loginMsg" class="m"></span>
+   <details style="margin-top:10px"><summary><b>Cách lấy mã truy cập</b></summary>
+    <p><b>Chủ trang (tài khoản pvcongls):</b> mở <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">tạo mã mới</a>, chọn kho <b>lyson-thoi-tiet</b>, cấp quyền: Contents đọc và ghi, Issues đọc và ghi, Administration đọc và ghi (để duyệt người mới), Secrets chỉ đọc. Đặt hạn dùng, ví dụ 90 ngày.</p>
+    <p><b>Người đã được duyệt:</b> chấp nhận lời mời GitHub gửi qua email, rồi mở <a href="https://github.com/settings/tokens/new?scopes=public_repo&description=Quan%20tri%20thoi%20tiet%20Ly%20Son" target="_blank" rel="noopener">tạo mã cổ điển</a> với quyền <b>public_repo</b>, đặt hạn dùng.</p>
+    <p class="m">Không chia sẻ mã cho người khác. Mất máy hoặc lộ mã thì vào GitHub xóa mã đó ngay.</p>
+   </details>
+  </div>
+  <div class="card">
+   <h2>Đăng ký làm quản trị viên</h2>
+   <div class="m">Cần có tài khoản GitHub (chưa có thì <a href="https://github.com/signup" target="_blank" rel="noopener">tạo tại đây</a>). Yêu cầu được gửi lên GitHub và chủ trang duyệt. <b>Nội dung đăng ký hiển thị công khai</b>, xin đừng ghi số điện thoại, địa chỉ.</div>
+   <div class="grid">
+    <label class="f"><span>Tên tài khoản GitHub</span><input id="rgUser" autocomplete="username" spellcheck="false"></label>
+    <label class="f"><span>Họ tên</span><input id="rgName" autocomplete="name"></label>
+    <label class="f"><span>Vai trò</span><select id="rgRole"><option>Nhân viên DORI</option><option>Cộng tác viên</option><option>Khác</option></select></label>
+   </div>
+   <label class="f"><span>Sẽ giúp việc gì</span><textarea id="rgWhy" placeholder="Ví dụ: cập nhật thông báo khi cảng báo tàu nghỉ"></textarea></label>
+   <button class="p" id="btnReg">Gửi đăng ký</button><span id="regMsg" class="m"></span>
+  </div>
+ </section>
 
- <div class="card"><h2>Dự đoán đúng bao nhiêu (30 ngày qua)</h2><div id="acc">Đang tính…</div></div>
-
- <div class="card">
-  <h2>Thông báo nhanh trên đầu trang</h2>
-  <div class="m">Dùng khi cảng báo đột xuất, có tin khẩn cho bà con, du khách. Bấm "Sửa thông báo", viết vào dòng "text", rồi bấm "Commit changes". Trang chính tự hiện sau khoảng 2 phút. Xóa chữ trong "text" để tắt.</div>
-  <div id="nt" style="margin-top:8px"></div>
-  <a class="b" href="https://github.com/pvcongls/lyson-thoi-tiet/edit/main/site/notice.json" target="_blank" rel="noopener">Sửa thông báo</a>
- </div>
-
- <div class="card">
-  <h2>Tin nhắn soạn sẵn</h2>
-  <div class="m">Gửi cho người đã đăng ký nhận tin (danh sách nằm trong Google Trang tính), hoặc đăng lên nhóm Zalo, Fanpage.</div>
-  <textarea id="msg"></textarea>
-  <button class="p" id="cp">Chép tin nhắn</button><span id="cpm" class="m"></span>
- </div>
-
- <div class="card">
-  <h2>Mã QR để in</h2>
-  <div class="m">In dán ở quầy vé, cửa hàng DORI, homestay, xe điện. Khách quét là mở trang.</div>
-  <img id="qr" alt="Mã QR mở trang thời tiết biển Lý Sơn" width="220" height="220" style="background:#fff;padding:10px;border-radius:12px;margin-top:8px">
-  <div><a class="b" id="qrd" target="_blank" rel="noopener">Mở ảnh QR cỡ lớn để in</a></div>
- </div>
-
- <div class="card"><h2>Từng nguồn số liệu</h2><div id="src">Đang tải…</div></div>
-
- <div class="card">
-  <h2>Lối tắt</h2>
-  <a class="b" href="https://github.com/pvcongls/lyson-thoi-tiet/actions/workflows/update.yml" target="_blank" rel="noopener">Cập nhật ngay (bấm "Run workflow")</a>
-  <a class="b" href="https://docs.google.com/spreadsheets/d/1vlkD7HKY6Wsxb8STARcXc811hrk2L6PhWs0S8IzXs8w/edit" target="_blank" rel="noopener">Danh sách đăng ký, thực tế, góp ý</a>
-  <a class="b" href="https://docs.google.com/forms/d/1kefJu0ZMedYMRnAjVAxkgDez18WsinEqqB-anfqKJm4/edit" target="_blank" rel="noopener">Biểu mẫu Google</a>
-  <a class="b" href="https://github.com/pvcongls/lyson-thoi-tiet/actions" target="_blank" rel="noopener">Các lần cập nhật tự động</a>
-  <a class="b" href="https://github.com/pvcongls/lyson-thoi-tiet/settings/pages" target="_blank" rel="noopener">Cài đặt tên miền</a>
-  <a class="b" href="https://github.com/pvcongls/lyson-thoi-tiet/settings/secrets/actions" target="_blank" rel="noopener">Khóa Telegram, Windy</a>
-  <a class="b" href="./">Xem trang chính</a>
- </div>
+ <!-- ĐÃ ĐĂNG NHẬP -->
+ <section id="vApp" hidden>
+  <div class="card who"><img id="meImg" alt=""><div style="flex:1"><b id="meName"></b><div class="m" id="meRole"></div></div><button id="btnOut">Đăng xuất</button></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="panels"></div>
+ </section>
 </div>
-<script src="model.js?v=7"></script>
+
+<div id="bar"><div class="in"><b id="barTxt">Có thay đổi chưa lưu</b><input id="cmsg" placeholder="Ghi chú thay đổi (không bắt buộc)"><button id="btnPrev">Xem trước</button><button class="p" id="btnSave">Lưu</button><button id="btnUndo">Hủy thay đổi</button><span id="saveMsg" class="m"></span></div><div id="errs" class="in"></div></div>
+
+<script src="cfg.js?v=1"></script>
+<script src="model.js?v=15"></script>
 <script>
-(async()=>{
- const LM=window.LysonModel,$=id=>document.getElementById(id);
- const t=x=>new Date(x).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'});
- try{
-  const j=await (await fetch('data/latest.json',{cache:'no-store'})).json();
+(()=>{
+const OWNER='pvcongls',REPO='lyson-thoi-tiet',CPATH='site/config.json',API='https://api.github.com',KEY='lyson-admin-token';
+const LC=window.LysonCfg,LM=window.LysonModel,$=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tvn=x=>new Date(x).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'});
+let TOKEN=null,ME=null,ROLE='editor',SAVED=null,SHA=null,W=null,TAB='tongquan';
+
+/* ---------- GitHub ---------- */
+async function gh(path,opt={}){
+ const r=await fetch(API+path,{...opt,headers:{Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(TOKEN?{Authorization:'Bearer '+TOKEN}:{}),...(opt.body?{'Content-Type':'application/json'}:{})}});
+ if(r.status===204)return null;
+ const j=await r.json().catch(()=>null);
+ if(!r.ok){const e=new Error(ghErr(r.status,j));e.status=r.status;throw e}
+ return j;
+}
+function ghErr(s,j){const m=j&&j.message||'';
+ if(s===401)return 'Mã truy cập không đúng hoặc đã hết hạn.';
+ if(s===403)return /rate limit/i.test(m)?'GitHub đang giới hạn số lần gọi, thử lại sau ít phút.':'Mã truy cập chưa đủ quyền cho việc này.';
+ if(s===404)return 'Không tìm thấy, hoặc mã truy cập chưa được cấp quyền vào kho.';
+ if(s===409||s===422&&/sha/i.test(m))return 'Có người vừa lưu cấu hình khác. Hãy tải lại trang rồi làm lại.';
+ return 'GitHub báo lỗi '+s+(m?': '+m:'');}
+const b64=s=>btoa(unescape(encodeURIComponent(s))),unb64=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,''))));
+
+/* ---------- Đăng nhập, đăng ký ---------- */
+function show(v){$('vLogin').hidden=v!=='login';$('vApp').hidden=v!=='app'}
+async function login(tok,remember){
+ TOKEN=tok.trim();if(!/^(gh[pousr]_|github_pat_)[A-Za-z0-9_]{20,}$/.test(TOKEN)){TOKEN=null;throw new Error('Mã truy cập không đúng dạng.')}
+ const u=await gh('/user');const repo=await gh('/repos/'+OWNER+'/'+REPO);const p=repo.permissions||{};
+ if(!p.push&&!p.admin){TOKEN=null;throw new Error('Tài khoản '+u.login+' chưa được duyệt làm quản trị viên. Hãy gửi đăng ký ở phía dưới.')}
+ ME=u;ROLE=p.admin?'owner':'editor';
+ sessionStorage.removeItem(KEY);localStorage.removeItem(KEY);(remember?localStorage:sessionStorage).setItem(KEY,TOKEN);
+}
+function logout(){TOKEN=null;ME=null;sessionStorage.removeItem(KEY);localStorage.removeItem(KEY);location.reload()}
+$('btnLogin').onclick=async()=>{const b=$('btnLogin');b.disabled=true;$('loginMsg').textContent=' Đang kiểm tra…';
+ try{await login($('tok').value,$('remember').checked);$('tok').value='';await startApp()}catch(e){$('loginMsg').innerHTML=' <span class="bad">'+esc(e.message)+'</span>'}b.disabled=false};
+$('tok').addEventListener('keydown',e=>{if(e.key==='Enter')$('btnLogin').click()});
+$('btnOut').onclick=logout;
+$('btnReg').onclick=()=>{const u=$('rgUser').value.trim().replace(/^@/,''),n=$('rgName').value.trim(),w=$('rgWhy').value.trim();
+ if(!/^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$/.test(u)){$('regMsg').innerHTML=' <span class="bad">Tên tài khoản GitHub chưa đúng.</span>';return}
+ if(!n){$('regMsg').innerHTML=' <span class="bad">Xin ghi họ tên.</span>';return}
+ const body='Tài khoản GitHub: @'+u+'\nHọ tên: '+n+'\nVai trò: '+$('rgRole').value+'\nSẽ giúp việc: '+(w||'(không ghi)')+'\n\n(Đăng ký từ trang quản trị. Yêu cầu chỉ hợp lệ khi người mở yêu cầu này chính là @'+u+'.)';
+ const url='https://github.com/'+OWNER+'/'+REPO+'/issues/new?title='+encodeURIComponent('[Đăng ký admin] '+u)+'&body='+encodeURIComponent(body);
+ window.open(url,'_blank','noopener');$('regMsg').innerHTML=' <span class="ok">Đã mở GitHub. Bấm "Create" (hoặc "Submit new issue") ở trang vừa mở để gửi. Khi được duyệt, GitHub sẽ gửi email mời.</span>'};
+
+/* ---------- Cấu hình ---------- */
+async function loadCfg(ref){
+ try{const j=await gh('/repos/'+OWNER+'/'+REPO+'/contents/'+CPATH+(ref?'?ref='+ref:''));if(!ref)SHA=j.sha;return JSON.parse(unb64(j.content))}
+ catch(e){if(e.status===404&&!ref){SHA=null;return {}}throw e}}
+const clone=o=>JSON.parse(JSON.stringify(o));
+const getP=(o,k)=>k.split('.').reduce((a,x)=>a==null?a:a[x],o);
+const setP=(o,k,v)=>{const a=k.split('.');let x=o;for(let i=0;i<a.length-1;i++)x=x[a[i]];x[a[a.length-1]]=v};
+const dirty=()=>JSON.stringify(W)!==JSON.stringify(SAVED);
+function touch(){const d=dirty();$('bar').style.display=d?'block':'none';const e=LC.validate(W);$('errs').innerHTML=e.length?'<div class="err">'+e.map(esc).join('<br>')+'</div>':'';$('btnSave').disabled=!!e.length}
+window.addEventListener('beforeunload',e=>{if(W&&dirty()){e.preventDefault();e.returnValue=''}});
+/* Ô nhập gắn với một mục cấu hình */
+function fld(k,label,type='text',extra=''){const v=getP(W,k);
+ if(type==='area')return '<label class="f"><span>'+esc(label)+'</span><textarea data-k="'+k+'" '+extra+'>'+esc(v)+'</textarea></label>';
+ if(type==='bool')return '<label class="chk"><input type="checkbox" data-k="'+k+'" data-t="bool" '+(v?'checked':'')+'>'+esc(label)+'</label>';
+ if(type==='num')return '<label class="f"><span>'+esc(label)+'</span><input type="number" data-k="'+k+'" data-t="num" value="'+esc(v)+'" '+extra+'></label>';
+ if(type==='color')return '<label class="f"><span>'+esc(label)+'</span><span style="display:flex;gap:8px;align-items:center"><input type="color" data-k="'+k+'" value="'+esc(v)+'"><code>'+esc(v)+'</code></span></label>';
+ if(type.startsWith('sel:')){const o=type.slice(4).split('|').map(x=>x.split('='));return '<label class="f"><span>'+esc(label)+'</span><select data-k="'+k+'" '+extra+'>'+o.map(([a,b])=>'<option value="'+esc(a)+'" '+(String(v)===a?'selected':'')+'>'+esc(b)+'</option>').join('')+'</select></label>'}
+ return '<label class="f"><span>'+esc(label)+'</span><input data-k="'+k+'" value="'+esc(v)+'" '+extra+'></label>'}
+function bind(root){root.querySelectorAll('[data-k]').forEach(el=>{const ev=el.tagName==='SELECT'||el.type==='checkbox'||el.type==='color'?'change':'input';
+ el.addEventListener(ev,()=>{const t=el.dataset.t;let v=t==='bool'?el.checked:t==='num'?Number(el.value):el.value;if(t==='num'&&!isFinite(v))return;
+  setP(W,el.dataset.k,v);if(el.type==='color'&&el.nextElementSibling)el.nextElementSibling.textContent=v;touch()})})}
+const resetBtn=(path,label='Về mặc định')=>'<button data-reset="'+path+'">'+label+'</button>';
+function bindReset(root){root.querySelectorAll('[data-reset]').forEach(b=>b.onclick=()=>{for(const p of b.dataset.reset.split(','))setP(W,p,clone(getP(LC.DEF,p)));if(b.dataset.reset==='modules')W.modules=clone(LC.DEF.modules);touch();render()})}
+
+/* ---------- Các bảng ---------- */
+const TABS=[['tongquan','Tổng quan'],['thongbao','Thông báo'],['khuvuc','Khu vực, tiện ích'],['noidung','Nội dung'],['giaodien','Giao diện'],['dubao','Dự báo, mùa vụ'],['tichhop','Tích hợp'],['lichsu','Lịch sử'],['taikhoan','Tài khoản']];
+function renderTabs(){$('tabs').innerHTML=TABS.map(([k,n])=>'<button role="tab" data-tab="'+k+'" aria-selected="'+(k===TAB)+'">'+n+'</button>').join('');
+ $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{TAB=b.dataset.tab;renderTabs();render()})}
+function render(){const P=$('panels');P.innerHTML='<div class="card">'+(VIEWS[TAB]()||'')+'</div>';bind(P);bindReset(P);(AFTER[TAB]||(()=>{}))(P);touch()}
+const VIEWS={},AFTER={};
+
+VIEWS.tongquan=()=>'<h2>Tình trạng số liệu</h2><div id="st" class="m">Đang tải…</div><h3>Dự đoán đúng bao nhiêu (30 ngày qua)</h3><div id="acc" class="m">Đang tính…</div><h3>Từng nguồn số liệu</h3><div id="src" class="m">Đang tải…</div>'+
+ '<h3>Tin nhắn soạn sẵn</h3><div class="m">Đăng lên nhóm Zalo, Fanpage, hoặc gửi người đã đăng ký.</div><textarea id="msg" style="min-height:170px"></textarea><button class="p" id="cp">Chép tin nhắn</button><span id="cpm" class="m"></span>'+
+ '<h3>Mã QR để in</h3><img id="qr" alt="Mã QR mở trang" width="200" height="200" style="background:#fff;padding:8px;border-radius:10px"><div><a class="b" id="qrd" target="_blank" rel="noopener">Mở ảnh QR cỡ lớn</a></div>'+
+ '<h3>Lối tắt</h3><a class="b" href="https://github.com/'+OWNER+'/'+REPO+'/actions/workflows/update.yml" target="_blank" rel="noopener">Cập nhật ngay (bấm "Run workflow")</a><a class="b" href="https://github.com/'+OWNER+'/'+REPO+'/actions" target="_blank" rel="noopener">Các lần cập nhật tự động</a><a class="b" href="https://github.com/'+OWNER+'/'+REPO+'/tree/main/state/so-lieu" target="_blank" rel="noopener">Số liệu thống kê (CSV)</a>'+
+ (W.integrations.sheetUrl?'<a class="b" href="'+esc(W.integrations.sheetUrl)+'" target="_blank" rel="noopener">Danh sách đăng ký, thực tế, góp ý</a>':'')+(W.integrations.formEditUrl?'<a class="b" href="'+esc(W.integrations.formEditUrl)+'" target="_blank" rel="noopener">Biểu mẫu Google</a>':'');
+AFTER.tongquan=async()=>{
+ const site=location.origin+location.pathname.replace(/admin\.html$/,'');const qr='https://api.qrserver.com/v1/create-qr-code/?margin=10&size=';$('qr').src=qr+'400x400&data='+encodeURIComponent(site);$('qrd').href=qr+'1200x1200&data='+encodeURIComponent(site);
+ $('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').value)}catch(e){$('msg').select();document.execCommand('copy')}$('cpm').textContent=' Đã chép.'};
+ try{const j=await (await fetch('data/latest.json',{cache:'no-store'})).json();LM.setConfig(LC.resolve(W));
   const D=LM.build(j.raw.f,j.raw.m,j.raw.e,j.raw.w,j.raw.dm,j.raw.sea);const O=j.official.O||{byDate:{}};if(j.trips)O.trips=j.trips.byDate;if(j.coef)O.coef=j.coef;
-  const DT=LM.dayTable(D,LM.DEF_V,O);const g=(d,id)=>d.vs.find(x=>x.v.id===id);
-  const age=(Date.now()-Date.parse(j.generatedAt))/36e5;
-  $('st').innerHTML='Cập nhật lúc <b>'+t(j.generatedAt)+'</b> '+(age>2?'<span class="bad">(đã cũ '+age.toFixed(1)+' giờ)</span>':'<span class="ok">(mới)</span>')+
-   '<br>Nguồn lỗi: '+(j.errors&&j.errors.length?'<span class="bad">'+j.errors.join('; ')+'</span>':'<span class="ok">không có</span>')+
-   '<br>Lịch tàu cảng: '+(j.trips?'<span class="ok">lấy được</span>':'<span class="bad">chưa lấy được</span>')+
-   (j.coef?'<br>Nguyên lý học từ '+j.coef.n+' ngày thực tế, đúng '+Math.round(j.coef.acc*100)+'%, học lúc '+t(j.coef.at):'');
-  const lines=DT.slice(0,3).map(d=>{const s=g(d,'vrsb'),st=LM.dayStatus(s);return (d.k===0?'Hôm nay':d.k===1?'Ngày mai':LM.dn(d.date))+' ('+LM.dn(d.date).split(' ').pop()+'): '+st.t.toLowerCase()+(s.p!=null?' (khả năng có tàu '+Math.round(s.p*100)+'%)':'')+', gió cấp '+(LM.bft(d.wind)??'–')});
-  const site=location.origin+location.pathname.replace(/admin\.html$/,'');
-  /* Độ chính xác 30 ngày */
+  const DT=LM.dayTable(D,LM.DEF_V,O);const g=(d,id)=>d.vs.find(x=>x.v.id===id);const age=(Date.now()-Date.parse(j.generatedAt))/36e5;if(!$('st'))return;
+  $('st').innerHTML='Cập nhật lúc <b>'+tvn(j.generatedAt)+'</b> '+(age>2?'<span class="bad">(đã cũ '+age.toFixed(1)+' giờ)</span>':'<span class="ok">(mới)</span>')+'<br>Nguồn lỗi: '+(j.errors&&j.errors.length?'<span class="bad">'+esc(j.errors.join('; '))+'</span>':'<span class="ok">không có</span>')+'<br>Lịch tàu cảng: '+(j.trips?'<span class="ok">lấy được</span>':'<span class="bad">chưa lấy được</span>')+(j.coef?'<br>Mô hình học từ '+j.coef.n+' ngày thực tế, đúng '+Math.round(j.coef.acc*100)+'%':'');
   const H=await (await fetch('data/history.json',{cache:'no-store'})).json().catch(()=>({}));const port=j.port||{};
   const ds=Object.keys(H).filter(d=>d<LM.vnToday()).sort().reverse().slice(0,30);let ok=0,bad=[],unk=0;
   for(const d of ds){const h=H[d]||{},p=h.dm1_evening?.vrsb??h.d0_morning?.vrsb,c=port[d]??h.port;if(p==null||c==null){unk++;continue}const st=LM.STATUS(p).k;if(st==='w'){unk++;continue}
    if((st==='g'&&c>0)||(st==='s'&&c===0))ok++;else bad.push(LM.dn(d)+' (đoán '+(st==='g'?'có tàu':'nghỉ')+' '+Math.round(p*100)+'%, thực tế '+(c===0?'nghỉ':'có chạy')+')')}
-  const n=ok+bad.length;$('acc').innerHTML=n?'Đúng <b class="ok">'+ok+'/'+n+'</b> ngày ('+Math.round(ok/n*100)+'%). Ngày "chưa chắc" không tính: '+unk+'.'+(bad.length?'<br>Chưa đúng: <span class="bad">'+bad.join('; ')+'</span>':''):'Chưa đủ số liệu.';
-  /* Từng nguồn */
-  const S=j.official.src||{};const nm={sea24h:'Bản tin biển 24h',warning:'Tin gió mạnh sóng lớn',news:'Tin báo chí',reports:'Bà con ghi lại'};
-  $('src').innerHTML=Object.keys(S).map(k=>{const v=S[k]||{};return (nm[k]||k)+': '+(v.ok===false||v.error?'<span class="bad">'+(v.error||v.reason||v.note||'lỗi')+'</span>':'<span class="ok">tốt</span>'+(v.text?' <span class="m">'+String(v.text).slice(0,140).replace(/</g,'&lt;')+'…</span>':''))}).join('<br>')+'<br>Lịch tàu cảng: '+(j.trips?'<span class="ok">tốt</span>':'<span class="bad">lỗi</span>');
-  $('msg').value='THỜI TIẾT BIỂN LÝ SƠN\n'+lines.join('\n')+'\n\n'+(LM.narrative(D,DT,O,j.official.src).filter(x=>x.startsWith('Sắp')).join('\n')||'')+'\nXem chi tiết: '+site+'\nĐặt vé tàu, tour: DORI Travel 0766 722 788';
- }catch(e){$('st').textContent='Chưa tải được số liệu: '+e.message}
- try{const N=await (await fetch('notice.json?t='+Date.now(),{cache:'no-store'})).json();$('nt').innerHTML=N.text?'Đang hiện: <b>'+N.text.replace(/</g,'&lt;')+'</b>'+(N.until?' (đến '+N.until+')':''):'<span class="m">Đang tắt.</span>'}catch(e){$('nt').textContent='Chưa có tệp thông báo.'}
- const site=location.origin+location.pathname.replace(/admin\.html$/,'');const qr='https://api.qrserver.com/v1/create-qr-code/?margin=10&size=';$('qr').src=qr+'440x440&data='+encodeURIComponent(site);$('qrd').href=qr+'1200x1200&data='+encodeURIComponent(site);
- $('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').value);$('cpm').textContent=' Đã chép.'}catch(e){$('msg').select();document.execCommand('copy');$('cpm').textContent=' Đã chép.'}};
+  if(!$('acc'))return;const n=ok+bad.length;$('acc').innerHTML=n?'Đúng <b class="ok">'+ok+'/'+n+'</b> ngày ('+Math.round(ok/n*100)+'%). Ngày "chưa chắc" không tính: '+unk+'.'+(bad.length?'<br>Chưa đúng: <span class="bad">'+esc(bad.join('; '))+'</span>':''):'Chưa đủ số liệu.';
+  const S=j.official.src||{};const nm={sea24h:'Bản tin biển 24h',warning:'Tin gió mạnh sóng lớn',news:'Tin báo chí',reports:'Bà con ghi lại',qn:'Đài KTTV Quảng Ngãi'};
+  $('src').innerHTML=Object.keys(S).map(k=>{const v=S[k]||{};return esc(nm[k]||k)+': '+(v.ok===false||v.error?'<span class="bad">'+esc(v.error||v.reason||v.note||'lỗi')+'</span>':'<span class="ok">tốt</span>')}).join('<br>');
+  const lines=DT.slice(0,3).map(d=>{const s=g(d,'vrsb'),st=LM.dayStatus(s);return (d.k===0?'Hôm nay':d.k===1?'Ngày mai':LM.dn(d.date))+': '+st.t.toLowerCase()+(s.p!=null?' (khả năng có tàu '+Math.round(s.p*100)+'%)':'')+', gió cấp '+(LM.bft(d.wind)??'–')});
+  $('msg').value=W.header.title.toUpperCase()+'\n'+lines.join('\n')+'\n\n'+(LM.narrative(D,DT,O,j.official.src).filter(x=>x.startsWith('Sắp')).join('\n')||'')+'\nXem chi tiết: '+site;
+ }catch(e){if($('st'))$('st').textContent='Chưa tải được số liệu: '+e.message}};
+
+VIEWS.thongbao=()=>'<h2>Thông báo nhanh trên đầu trang</h2><div class="m">Dùng khi cảng báo đột xuất, có tin khẩn cho bà con, du khách. Xóa nội dung để tắt. Sau khi lưu, trang chính hiện trong khoảng 1–2 phút.</div>'+
+ fld('notice.text','Nội dung','area')+'<div class="grid">'+fld('notice.kind','Kiểu','sel:info=Thông tin (xanh)|warn=Cảnh báo (cam)')+fld('notice.until','Tự tắt sau ngày (để trống nếu không)','text','type="date"')+'</div><div class="grid">'+fld('notice.link','Liên kết (không bắt buộc)')+fld('notice.linkText','Chữ trên liên kết')+'</div>'+resetBtn('notice','Tắt thông báo');
+
+VIEWS.khuvuc=()=>{const MI=Object.fromEntries(LC.MODULES.map(m=>[m.id,m]));
+ return '<h2>Các mục trên trang chính</h2><div class="m">Bật hoặc tắt từng mục, đổi thứ tự bằng nút lên, xuống, đổi tên tiêu đề, chọn mục nào hiện trên thanh mục lục.</div>'+
+ W.modules.map((m,i)=>'<div class="mod"><input type="checkbox" data-mon="'+i+'" '+(m.on?'checked':'')+' aria-label="Bật mục '+esc(MI[m.id].name)+'"><div><div class="t">'+esc(MI[m.id].name)+'</div><input data-mtitle="'+i+'" value="'+esc(m.title)+'" placeholder="Tên hiển thị (để trống dùng tên mặc định)" style="margin-top:4px"><label class="chk"><input type="checkbox" data-mmenu="'+i+'" '+(m.menu?'checked':'')+'>Hiện trên thanh mục lục</label></div><div class="ctl"><button data-up="'+i+'" '+(i?'':'disabled')+' aria-label="Lên">▲</button><button data-dn="'+i+'" '+(i<W.modules.length-1?'':'disabled')+' aria-label="Xuống">▼</button></div></div>').join('')+resetBtn('modules','Thứ tự mặc định')+
+ '<h3>Tiện ích, nút bấm</h3>'+LC.WIDGETS.map(w=>fld('widgets.'+w.id,w.name,'bool')).join('')+resetBtn('widgets')+
+ '<h3>Các thẻ trong mục Gợi ý</h3>'+LC.TABS.map(t=>fld('tabs.'+t.id,t.name,'bool')).join('')+resetBtn('tabs')};
+AFTER.khuvuc=P=>{P.querySelectorAll('[data-mon]').forEach(e=>e.onchange=()=>{W.modules[+e.dataset.mon].on=e.checked;touch()});
+ P.querySelectorAll('[data-mmenu]').forEach(e=>e.onchange=()=>{W.modules[+e.dataset.mmenu].menu=e.checked;touch()});
+ P.querySelectorAll('[data-mtitle]').forEach(e=>e.oninput=()=>{W.modules[+e.dataset.mtitle].title=e.value;touch()});
+ const mv=(i,j)=>{const a=W.modules;[a[i],a[j]]=[a[j],a[i]];touch();render()};
+ P.querySelectorAll('[data-up]').forEach(e=>e.onclick=()=>mv(+e.dataset.up,+e.dataset.up-1));P.querySelectorAll('[data-dn]').forEach(e=>e.onclick=()=>mv(+e.dataset.dn,+e.dataset.dn+1))};
+
+VIEWS.noidung=()=>'<h2>Đầu trang</h2><div class="grid">'+fld('header.title','Tên trang')+fld('header.orgName','Tên đơn vị thực hiện')+fld('header.orgUrl','Trang web của đơn vị')+'</div>'+fld('header.byline','Dòng giới thiệu (sau tên đơn vị)','area')+
+ '<h3>Tên trang khi tìm kiếm, chia sẻ</h3>'+fld('seo.title','Tiêu đề')+fld('seo.description','Mô tả','area')+
+ '<h3>Số điện thoại</h3><div class="grid">'+fld('contacts.phone','Số góp ý (chân trang)')+fld('contacts.portName','Tên tổng đài cảng')+fld('contacts.portTel','Số tổng đài cảng')+'</div>'+
+ '<h3>Chữ trong các mục</h3>'+fld('texts.ngayNote','Ghi chú dưới bảng 14 ngày','area')+fld('texts.portAsk','Tiêu đề ô hỏi cảng')+fld('texts.daoBeNote','Ghi chú cano Đảo Bé','area')+fld('texts.subIntro','Giới thiệu mục Nhận tin','area')+fld('texts.subPrivacy','Cam kết bảo mật (Nhận tin)','area')+fld('texts.repIntro','Giới thiệu mục Ghi lại thực tế','area')+fld('texts.repPrivacy','Cam kết bảo mật (Ghi thực tế)','area')+fld('texts.gopyAsk','Câu hỏi mục Góp ý')+fld('texts.seaRule','Lưu ý cho bà con đi biển','area')+
+ '<h3>Chân trang</h3>'+fld('footer.title','Tiêu đề')+fld('footer.disclaimerLabel','Nhãn miễn trừ')+fld('footer.disclaimer','Miễn trừ trách nhiệm','area','style="min-height:140px"')+fld('footer.sources','Nguồn số liệu','area')+fld('footer.contact','Câu mời góp ý (sau tên đơn vị)','area')+
+ resetBtn('header,seo,contacts,texts,footer','Về chữ mặc định');
+
+VIEWS.giaodien=()=>'<h2>Giao diện</h2><div class="grid">'+fld('style.theme','Nền','sel:auto=Theo máy (sáng/tối)|light=Luôn sáng|dark=Luôn tối')+fld('style.font','Kiểu chữ','sel:be=Be Vietnam Pro|system=Chữ của máy|serif=Có chân')+fld('style.fontSize','Cỡ chữ (14–22)','num','min="14" max="22"')+fld('style.radius','Bo góc khung (0–30)','num','min="0" max="30"')+'</div>'+
+ '<h3>Màu</h3><div class="grid">'+fld('style.primary','Màu chủ đạo','color')+fld('style.header1','Đầu trang: trên','color')+fld('style.header2','Đầu trang: giữa','color')+fld('style.header3','Đầu trang: dưới','color')+fld('style.nav','Thanh mục lục, chân trang','color')+fld('style.accent','Nút nổi bật (Chia sẻ)','color')+fld('style.go','Màu "có tàu"','color')+fld('style.warn','Màu "chưa chắc"','color')+fld('style.stop','Màu "tàu nghỉ"','color')+'</div>'+
+ '<div id="sw" style="margin-top:12px;border-radius:12px;overflow:hidden"></div>'+resetBtn('style');
+AFTER.giaodien=P=>{const up=()=>{const s=W.style;if(!$('sw'))return;$('sw').innerHTML='<div style="background:linear-gradient(180deg,'+s.header1+','+s.header2+' 55%,'+s.header3+');color:#fff;padding:14px;font-size:'+s.fontSize+'px"><b>'+esc(W.header.title)+'</b> <span style="background:'+s.accent+';color:#0c1d26;border-radius:8px;padding:2px 8px">Chia sẻ</span></div><div style="background:'+s.nav+';color:#fff;padding:6px 14px;font-size:14px">Hôm nay · 14 ngày · Lịch tàu</div><div style="padding:10px;display:flex;gap:8px;flex-wrap:wrap"><span style="color:'+s.go+';font-weight:700">CÓ TÀU</span><span style="color:'+s.warn+';font-weight:700">CHƯA CHẮC</span><span style="color:'+s.stop+';font-weight:700">TÀU NGHỈ</span><span style="border:1px solid '+s.primary+';color:'+s.primary+';border-radius:'+s.radius+'px;padding:0 8px">Nút</span></div>'};up();const C=P.firstElementChild;C.addEventListener('change',up);C.addEventListener('input',up)};
+
+VIEWS.dubao=()=>{const mo=(k,l)=>'<h3>'+esc(l)+'</h3><div class="months">'+Array.from({length:12},(_,i)=>'<label>T'+(i+1)+'<input type="checkbox" data-crop="'+k+'" value="'+(i+1)+'" '+(W.crop[k].includes(i+1)?'checked':'')+'></label>').join('')+'</div>';
+ return '<h2>Ngưỡng dự báo</h2><div class="m">Ảnh hưởng tới lời khuyên trên trang và tin nhắn tự động. Tàu khách chính do mô hình đã học từ thực tế tính, không chỉnh tay ở đây.</div>'+
+ '<h3>Cano Đảo Bé (xét giờ 6h–11h)</h3><div class="grid">'+fld('thresholds.daoBe.hsNo','Sóng từ (m) thì nghỉ','num','step="0.1"')+fld('thresholds.daoBe.windNo','Gió từ cấp thì nghỉ','num')+fld('thresholds.daoBe.hsMaybe','Sóng từ (m) thì chưa chắc','num','step="0.1"')+fld('thresholds.daoBe.windMaybe','Gió hướng Bắc – Đông từ cấp thì chưa chắc','num')+'</div>'+
+ '<h3>Thuyền nhỏ đi biển</h3><div class="grid">'+fld('thresholds.boat.noWind','Không ra khơi khi gió từ cấp','num')+fld('thresholds.boat.noWave','… hoặc sóng từ (m)','num','step="0.1"')+fld('thresholds.boat.nearWind','Chỉ đi gần bờ khi gió từ cấp','num')+fld('thresholds.boat.nearWave','… hoặc sóng từ (m)','num','step="0.1"')+'</div>'+
+ '<h3>Tắm biển, chèo SUP</h3><div class="grid">'+fld('thresholds.swim.roughWave','Biển động khi sóng từ (m)','num','step="0.1"')+fld('thresholds.swim.roughWind','… hoặc gió từ cấp','num')+fld('thresholds.swim.okWave','Tắm được khi sóng dưới (m)','num','step="0.1"')+fld('thresholds.swim.okWind','… và gió đến cấp','num')+'</div>'+
+ '<h3>Nhà nông</h3><div class="grid">'+fld('thresholds.farm.drainRain','Nhắc khơi mương khi mưa ngày từ (mm)','num')+fld('thresholds.farm.sprayWind','Phun thuốc khi gió dưới (m/s)','num','step="0.5"')+'</div>'+resetBtn('thresholds')+
+ '<h2 style="margin-top:18px">Lịch mùa vụ</h2>'+mo('toi','Tháng thu hoạch tỏi')+mo('hanh','Tháng thu hoạch hành')+mo('plant','Tháng xuống giống tỏi')+
+ '<h3>Việc chính từng tháng (dòng "Mùa này")</h3>'+Array.from({length:12},(_,i)=>fld('crop.stage.'+(i+1),'Tháng '+(i+1))).join('')+resetBtn('crop')};
+AFTER.dubao=P=>P.querySelectorAll('[data-crop]').forEach(e=>e.onchange=()=>{const k=e.dataset.crop;W.crop[k]=[...P.querySelectorAll('[data-crop="'+k+'"]:checked')].map(x=>+x.value);touch()});
+
+VIEWS.tichhop=()=>'<h2>Tích hợp</h2><h3>Biểu mẫu Google (đăng ký, ghi thực tế, góp ý)</h3>'+fld('integrations.form.action','Địa chỉ gửi (formResponse)')+'<div class="grid">'+fld('integrations.form.entry','Mã ô nội dung')+fld('integrations.form.name','Mã ô họ tên')+fld('integrations.form.phone','Mã ô số điện thoại')+fld('integrations.form.gopy','Mã ô góp ý')+'</div>'+
+ '<div class="grid">'+fld('integrations.sheetUrl','Google Trang tính nhận dữ liệu')+fld('integrations.formEditUrl','Trang sửa biểu mẫu')+'</div>'+
+ '<h3>Kênh Telegram</h3>'+fld('integrations.telegramUrl','Liên kết kênh (để trống thì dùng cài đặt trên GitHub)')+
+ '<h3>Bản đồ Windy</h3><div class="grid">'+fld('integrations.windy.overlay','Lớp mở sẵn','sel:wind=Gió|gust=Gió giật|waves=Sóng|rain=Mưa')+fld('integrations.windy.zoom','Độ phóng (5–11)','num','min="5" max="11"')+fld('integrations.windy.product','Mô hình','sel:ecmwf=ECMWF|gfs=GFS|icon=ICON')+'</div>'+resetBtn('integrations')+
+ '<h3>Khóa bí mật trên GitHub</h3><div class="m">Khóa Telegram, Google Trang tính (SHEET_HOOK), Windy là bí mật, chỉ sửa trên GitHub, không lưu ở đây.</div><div id="secs" class="m"></div><a class="b" href="https://github.com/'+OWNER+'/'+REPO+'/settings/secrets/actions" target="_blank" rel="noopener">Mở trang khóa bí mật</a><a class="b" href="https://github.com/'+OWNER+'/'+REPO+'/settings/pages" target="_blank" rel="noopener">Cài đặt tên miền</a>';
+AFTER.tichhop=async()=>{if(ROLE!=='owner'){if($('secs'))$('secs').textContent='Chỉ chủ trang xem được danh sách khóa.';return}
+ try{const j=await gh('/repos/'+OWNER+'/'+REPO+'/actions/secrets');if(!$('secs'))return;$('secs').innerHTML='Đang có: '+(j.secrets.length?j.secrets.map(s=>'<b>'+esc(s.name)+'</b>').join(', '):'chưa có khóa nào');
+  const need=['TELEGRAM_TOKEN','TELEGRAM_CHAT_ID','SHEET_HOOK'].filter(n=>!j.secrets.some(s=>s.name===n));if(need.length)$('secs').innerHTML+='<br>Chưa có: '+need.join(', ')}
+ catch(e){if($('secs'))$('secs').textContent='Không xem được danh sách khóa ('+e.message+')'}};
+
+VIEWS.lichsu=()=>'<h2>Lịch sử thay đổi cấu hình</h2><div class="m">Mỗi lần lưu là một bản ghi trên GitHub, ghi rõ ai sửa, lúc nào. Bấm "Nạp bản này" để đưa nội dung cũ vào ô sửa, xem lại rồi bấm Lưu để khôi phục.</div><div id="hist" class="m">Đang tải…</div><pre id="hv" hidden></pre>';
+AFTER.lichsu=async()=>{try{const c=await gh('/repos/'+OWNER+'/'+REPO+'/commits?path='+CPATH+'&per_page=30');if(!$('hist'))return;
+ $('hist').innerHTML=c.length?c.map(x=>'<div class="row"><div style="flex:1"><b>'+esc(x.commit.message.split('\n')[0])+'</b><div class="m">'+esc(x.author?x.author.login:x.commit.author.name)+' · '+tvn(x.commit.author.date)+'</div></div><button data-v="'+x.sha+'">Xem</button><button data-l="'+x.sha+'">Nạp bản này</button></div>').join(''):'Chưa có lần lưu nào. Trang đang dùng cấu hình mặc định.';
+ $('hist').querySelectorAll('[data-v]').forEach(b=>b.onclick=async()=>{const o=await loadCfg(b.dataset.v);$('hv').hidden=false;$('hv').textContent=JSON.stringify(o,null,2)});
+ $('hist').querySelectorAll('[data-l]').forEach(b=>b.onclick=async()=>{const o=await loadCfg(b.dataset.l);W=LC.resolve(o);touch();$('saveMsg').textContent='Đã nạp bản cũ, bấm Lưu để khôi phục.'})}
+ catch(e){if($('hist'))$('hist').innerHTML='<span class="bad">'+esc(e.message)+'</span>'}};
+
+VIEWS.taikhoan=()=>'<h2>Tài khoản của tôi</h2><div class="m">Đăng nhập bằng <b>'+esc(ME.login)+'</b>, quyền: '+(ROLE==='owner'?'chủ trang (duyệt người mới, sửa mọi cài đặt)':'quản trị viên (sửa cài đặt)')+'.</div>'+
+ (ROLE==='owner'?'<h3>Đăng ký chờ duyệt</h3><div id="reqs" class="m">Đang tải…</div><h3>Quản trị viên</h3><div id="adms" class="m">Đang tải…</div><h3>Lời mời đang chờ chấp nhận</h3><div id="invs" class="m">Đang tải…</div>':'<div class="note">Chỉ chủ trang duyệt người mới và quản lý danh sách quản trị viên.</div>');
+AFTER.taikhoan=async()=>{if(ROLE!=='owner')return;
+ const run=async(f,el)=>{try{await f()}catch(e){if($(el))$(el).innerHTML='<span class="bad">'+esc(e.message)+'</span>'}};
+ run(async()=>{const is=(await gh('/repos/'+OWNER+'/'+REPO+'/issues?state=open&per_page=100')).filter(i=>!i.pull_request&&/^\[Đăng ký admin\]/.test(i.title));if(!$('reqs'))return;
+  $('reqs').innerHTML=is.length?is.map(i=>{const want=(i.title.match(/\]\s*@?([A-Za-z0-9-]{1,39})/)||[])[1]||'',same=want.toLowerCase()===i.user.login.toLowerCase();
+   return '<div class="row"><div style="flex:1"><b>@'+esc(i.user.login)+'</b> · '+tvn(i.created_at)+(same?'':' <span class="bad">(tên xin đăng ký "'+esc(want)+'" khác người gửi, chỉ duyệt người gửi)</span>')+'<pre>'+esc(i.body||'')+'</pre></div><button class="p" data-ok="'+i.number+'" data-u="'+esc(i.user.login)+'">Duyệt</button><button class="d" data-no="'+i.number+'">Từ chối</button><a class="b" href="'+esc(i.html_url)+'" target="_blank" rel="noopener">Mở</a></div>'}).join(''):'Không có đăng ký nào đang chờ.';
+  $('reqs').querySelectorAll('[data-ok]').forEach(b=>b.onclick=async()=>{const u=b.dataset.u;if(!confirm('Duyệt @'+u+' làm quản trị viên? Người này sẽ sửa được cài đặt và nội dung kho mã của trang.'))return;b.disabled=true;
+   try{await gh('/repos/'+OWNER+'/'+REPO+'/collaborators/'+encodeURIComponent(u),{method:'PUT',body:JSON.stringify({permission:'push'})});
+    await gh('/repos/'+OWNER+'/'+REPO+'/issues/'+b.dataset.ok+'/comments',{method:'POST',body:JSON.stringify({body:'Đã duyệt. GitHub đã gửi lời mời qua email, @'+u+' chấp nhận lời mời rồi đăng nhập trang quản trị.'})});
+    await gh('/repos/'+OWNER+'/'+REPO+'/issues/'+b.dataset.ok,{method:'PATCH',body:JSON.stringify({state:'closed',state_reason:'completed'})});render()}catch(e){alert(e.message);b.disabled=false}});
+  $('reqs').querySelectorAll('[data-no]').forEach(b=>b.onclick=async()=>{if(!confirm('Từ chối đăng ký này?'))return;b.disabled=true;
+   try{await gh('/repos/'+OWNER+'/'+REPO+'/issues/'+b.dataset.no+'/comments',{method:'POST',body:JSON.stringify({body:'Chưa duyệt đăng ký này. Cảm ơn bạn đã quan tâm.'})});await gh('/repos/'+OWNER+'/'+REPO+'/issues/'+b.dataset.no,{method:'PATCH',body:JSON.stringify({state:'closed',state_reason:'not_planned'})});render()}catch(e){alert(e.message);b.disabled=false}})},'reqs');
+ run(async()=>{const cs=await gh('/repos/'+OWNER+'/'+REPO+'/collaborators?per_page=100');if(!$('adms'))return;
+  $('adms').innerHTML=cs.map(c=>'<div class="row"><img src="'+esc(c.avatar_url)+'&s=64" width="28" height="28" style="border-radius:50%" alt=""><b style="flex:1">@'+esc(c.login)+'</b><span class="m">'+(c.permissions&&c.permissions.admin?'chủ trang':'quản trị viên')+'</span>'+(c.login===ME.login||c.permissions&&c.permissions.admin?'':'<button class="d" data-rm="'+esc(c.login)+'">Bỏ quyền</button>')+'</div>').join('');
+  $('adms').querySelectorAll('[data-rm]').forEach(b=>b.onclick=async()=>{if(!confirm('Bỏ quyền quản trị của @'+b.dataset.rm+'?'))return;try{await gh('/repos/'+OWNER+'/'+REPO+'/collaborators/'+encodeURIComponent(b.dataset.rm),{method:'DELETE'});render()}catch(e){alert(e.message)}})},'adms');
+ run(async()=>{const iv=await gh('/repos/'+OWNER+'/'+REPO+'/invitations');if(!$('invs'))return;
+  $('invs').innerHTML=iv.length?iv.map(v=>'<div class="row"><b style="flex:1">@'+esc(v.invitee&&v.invitee.login)+'</b><span class="m">'+tvn(v.created_at)+'</span><button class="d" data-ci="'+v.id+'">Hủy lời mời</button></div>').join(''):'Không có.';
+  $('invs').querySelectorAll('[data-ci]').forEach(b=>b.onclick=async()=>{try{await gh('/repos/'+OWNER+'/'+REPO+'/invitations/'+b.dataset.ci,{method:'DELETE'});render()}catch(e){alert(e.message)}})},'invs')};
+
+/* ---------- Lưu, xem trước ---------- */
+$('btnUndo').onclick=()=>{if(confirm('Bỏ các thay đổi chưa lưu?')){W=clone(SAVED);render()}};
+$('btnPrev').onclick=()=>{try{localStorage.setItem('lyson-cfg-preview',JSON.stringify(LC.diff(W)||{}))}catch(e){}window.open('./?preview=1','_blank','noopener')};
+$('btnSave').onclick=async()=>{const e=LC.validate(W);if(e.length)return;const b=$('btnSave');b.disabled=true;$('saveMsg').textContent=' Đang lưu…';
+ try{const body=JSON.stringify(LC.diff(W)||{},null,1)+'\n';const note=$('cmsg').value.trim();
+  const r=await gh('/repos/'+OWNER+'/'+REPO+'/contents/'+CPATH,{method:'PUT',body:JSON.stringify({message:'Quản trị ('+ME.login+'): '+(note||'cập nhật cấu hình trang'),content:b64(body),...(SHA?{sha:SHA}:{})})});
+  SHA=r.content.sha;SAVED=clone(W);$('cmsg').value='';$('saveMsg').innerHTML=' <span class="ok">Đã lưu. Trang chính cập nhật sau khoảng 1–2 phút.</span>';touch();$('bar').style.display='block';setTimeout(()=>{if(!dirty())$('bar').style.display='none'},6000)}
+ catch(err){$('saveMsg').innerHTML=' <span class="bad">'+esc(err.message)+'</span>'}b.disabled=false};
+
+async function startApp(){
+ show('app');$('meImg').src=ME.avatar_url?ME.avatar_url+'&s=72':'';$('meName').textContent=(ME.name||ME.login)+' (@'+ME.login+')';$('meRole').textContent=ROLE==='owner'?'Chủ trang':'Quản trị viên';
+ const saved=await loadCfg();W=LC.resolve(saved);SAVED=clone(W);renderTabs();render();
+}
+(async()=>{const t=sessionStorage.getItem(KEY)||localStorage.getItem(KEY);
+ if(t){try{await login(t,!!localStorage.getItem(KEY));await startApp();return}catch(e){sessionStorage.removeItem(KEY);localStorage.removeItem(KEY);$('loginMsg').innerHTML=' <span class="bad">'+esc(e.message)+'</span>'}}
+ show('login')})();
 })();
 </script>
 </body>
