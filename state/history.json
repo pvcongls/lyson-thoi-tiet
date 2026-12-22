@@ -195,13 +195,12 @@
    0.05947279198939761
   ],
   "official": {
-   "wind": 6,
-   "gust": 7,
-   "hs": 4,
-   "hsLow": 2,
+   "wind": 5,
+   "gust": 6,
+   "hs": null,
+   "hsLow": null,
    "stop": false,
    "src": [
-    "Bản tin biển 24h",
     "Đài KTTV Quảng Ngãi"
    ]
   },
