@@ -224,6 +224,16 @@
   "dm1_evening_sl": [
    0.8106106443781059,
    0.6733841956479019
-  ]
+  ],
+  "official": {
+   "wind": 4,
+   "gust": 5,
+   "hs": null,
+   "hsLow": null,
+   "stop": false,
+   "src": [
+    "Đài KTTV Quảng Ngãi"
+   ]
+  }
  }
 }
