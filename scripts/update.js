@@ -27,6 +27,8 @@ async function get(url,opt={},kind='json',tries=3){
 }
 const safe=async(name,fn)=>{try{return await fn()}catch(e){errors.push(name+': '+e.message);log('LỖI',name,e.message);return null}};
 const readJ=(f,d)=>{try{return JSON.parse(fs.readFileSync(f,'utf8'))}catch(e){return d}};
+/* Ngưỡng do trang quản trị chỉnh (site/config.json), để tin Telegram, bảng số liệu khớp với trang */
+M.setConfig(require('../site/cfg.js').resolve(readJ(path.join(__dirname,'..','site','config.json'),{})));
 const addDays=(d,n)=>new Date(Date.parse(d+'T00:00:00Z')+n*864e5).toISOString().slice(0,10);
 const vnNow=new Date(now+7*36e5),today=M.vnToday(now),hourVN=vnNow.getUTCHours();
 
