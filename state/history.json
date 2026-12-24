@@ -288,15 +288,28 @@
    0.15
   ],
   "official": {
-   "wind": 7,
-   "gust": 9,
-   "hs": null,
-   "hsLow": null,
+   "wind": 5,
+   "gust": 6,
+   "hs": 2,
+   "hsLow": 2,
    "stop": false,
    "src": [
-    "Tin gió mạnh sóng lớn",
+    "Bản tin biển 24h",
+    "Bản tin biển 24h (từ chiều)",
     "Đài KTTV Quảng Ngãi"
-   ]
-  }
+   ],
+   "windA": 7,
+   "gustA": 9,
+   "hsA": 4
+  },
+  "d0_morning": {
+   "vrsb": 0.8289601998405753,
+   "hc3": 0.8040913938453581,
+   "vrsi": 0.08
+  },
+  "d0_morning_sl": [
+   0.8289601998405753,
+   0.15
+  ]
  }
 }
