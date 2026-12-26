@@ -188,8 +188,12 @@ function parseTrips(html){
   const ship=flat(decodeEntities(((c.match(/class="trip-info-logo[^"]*">([\s\S]*?)<div/)||[])[1]||'').replace(/<[^>]+>/g,' '))).trim();
   const seat=+((c.match(/Vé tàu còn\s*<strong>(\d+)<\/strong>/)||[])[1]??NaN);
   const btn=flat(decodeEntities(((c.match(/class="div-choose"[^>]*>([\s\S]*?)<\/div>/)||[])[1]||'').replace(/<[^>]+>/g,' '))).trim();
-  const st=/xuất cảng|xuất bến|đã chạy/i.test(btn)?'gone':/hủy|huỷ|tạm dừng|ngưng|dừng/i.test(btn)?'cancel':/mua vé|đặt vé/i.test(btn)?'open':btn?'other':'unknown';
-  out.push({t,ship,seat:isNaN(seat)?null:seat,btn,st});
+  /* Điểm đi, điểm đến ghi trên thẻ chuyến (dùng để chốt đúng tuyến) */
+  const ends=[...c.matchAll(/class="route-one[^"]*">([^<]*)</g)].map(m=>flat(decodeEntities(m[1])).trim());
+  /* Cảng chưa mở bán vì cảnh báo thời tiết: nút vẫn ghi "Mua vé" nhưng bấm vào chỉ hiện thông báo */
+  const hold=/cảnh báo thời tiết|chưa mở bán/i.test(decodeEntities(c));
+  const st=/xuất cảng|xuất bến|đã chạy/i.test(btn)?'gone':/hủy|huỷ|tạm dừng|ngưng|dừng/i.test(btn)?'cancel':hold?'hold':/mua vé|đặt vé/i.test(btn)?'open':btn?'other':'unknown';
+  out.push({t,ship,seat:isNaN(seat)?null:seat,btn:hold?'Chưa mở bán vé (cảnh báo thời tiết)':btn.slice(0,80),st,from:ends[0]||'',to:ends[1]||''});
  }
  return out.sort((a,b)=>a.t.localeCompare(b.t));
 }
