@@ -1,1 +1,11 @@
-{}
+{
+ "seo": {
+  "title": "Thời tiết biển Lý Sơn – Lịch tàu Sa Kỳ – Lý Sơn"
+ },
+ "texts": {
+  "ngayNote": "Số % là khả năng có tàu khách chạy trong ngày. Ngày càng xa, dự báo càng kém chính xác và có khả năng thay đổi; từ ngày thứ 8 trở đi chỉ nên xem để tham khảo."
+ },
+ "footer": {
+  "sources": "Số liệu: Trung tâm Dự báo khí tượng thủy văn quốc gia, Đài Khí tượng thủy văn Quảng Ngãi, Ban Quản lý cảng tỉnh Quảng Ngãi, các mô hình thời tiết ECMWF, GFS, ICON, GEM, JMA, UKMO. Bản đồ gió, sóng của Windy."
+ }
+}
