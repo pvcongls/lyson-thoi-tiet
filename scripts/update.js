@@ -106,16 +106,35 @@ async function sheetLog(D,DT,off,trips,H){
     r1(dl.precipitation_sum[d.di]),dl.precipitation_probability_max[d.di]??'',r1(dl.temperature_2m_min[d.di]),r1(dl.temperature_2m_max[d.di]),
     o.wind??'',o.gust??'',o.hs??'',(o.src||[]).join('; ')]});
   tables.push({sheet:'Dự báo',mode:'append',header:['Lần cập nhật','Ngày','Còn mấy ngày','Tàu khách (%)','Chuyến sáng (%)','Chuyến chiều (%)','Trạng thái','Lý do','Tàu hàng vào bờ, sáng (%)','Tàu hàng ra đảo (%)','Cano Đảo Bé (%)','Gió (cấp)','Gió mạnh nhất (cấp)','Gió (m/s)','Giật lớn nhất (m/s)','Sóng cao nhất (m)','Mưa (mm)','Khả năng mưa (%)','Nhiệt độ thấp (°C)','Nhiệt độ cao (°C)','Bản tin: gió (cấp)','Bản tin: giật (cấp)','Bản tin: sóng (m)','Nguồn bản tin'],rows})}
+ const PW=c=>c==null?'':c===0?'Nghỉ cả ngày':(c&4)&&(c&1)?'Chạy sáng và chiều':(c&4)?'Chỉ chạy sáng':(c&1)?'Chỉ chạy chiều':'Chỉ chạy trưa',PWD=PW;
  const src=off.src||{},B=[];
  const a=src.sea24h;if(a&&a.ok&&a.date)B.push([a.date+'|Bản tin biển 24h',a.date,'Bản tin biển 24h (Trung tâm Dự báo)',a.wind??'',a.gust??'',a.hsLow??'',a.hs??'',(a.text||'').slice(0,500),'',stamp,a.url||'']);
  const w=src.warning;if(w&&w.ok)for(const [d,c] of Object.entries(w.byDate||{}))B.push([d+'|Tin gió mạnh sóng lớn',d,'Tin gió mạnh, sóng lớn (Trung tâm Dự báo)',c.wind??'',c.gust??'',c.hsLow??'',c.hs??'',(w.text||'').slice(0,500),w.issued?new Date(Date.parse(w.issued)+7*36e5).toISOString().slice(0,16).replace('T',' '):'',stamp,w.url||'']);
  const q=src.qn;if(q&&q.ok)for(const r of q.items)B.push([r.date+'|Đài KTTV Quảng Ngãi',r.date,'Đài KTTV Quảng Ngãi (Lý Sơn)',r.wind??'',r.gust??'','','',r.text||'',r.published||'',stamp,r.url||'']);
  if(O.obs)B.push([today+'|Trạm Lý Sơn đo được',today,'Gió đo được tại Lý Sơn',O.obs.wind??'',O.obs.gust??'','','','','',stamp,'']);
  if(B.length)tables.push({sheet:'Bản tin',mode:'upsert',header:['Khóa','Ngày','Nguồn','Gió (cấp)','Giật (cấp)','Sóng thấp (m)','Sóng cao (m)','Nội dung','Phát lúc','Cập nhật lúc','Liên kết'],rows:B});
- const T=[],DIR={sk:'Sa Kỳ đi Lý Sơn',ls:'Lý Sơn về Sa Kỳ',db:'Lý Sơn ra Đảo Bé'},STW={gone:'Đã xuất cảng',cancel:'Hủy',open:'Còn vé'};
- if(trips)for(const [d,o] of Object.entries(trips))for(const k of Object.keys(DIR))for(const x of (o&&o[k])||[])T.push([d+'|'+k+'|'+x.t+'|'+(x.ship||''),d,DIR[k],x.t,x.ship||'',STW[x.st]||x.btn||x.st||'',x.seat??'',stamp]);
- if(T.length)tables.push({sheet:'Lịch cảng',mode:'upsert',header:['Khóa','Ngày','Chiều đi','Giờ','Tàu','Trạng thái','Ghế trống','Cập nhật lúc'],rows:T});
- const PW=c=>c==null?'':c===0?'Nghỉ cả ngày':(c&4)&&(c&1)?'Chạy sáng và chiều':(c&4)?'Chỉ chạy sáng':(c&1)?'Chỉ chạy chiều':'Chỉ chạy trưa';
+ /* Sổ từng chuyến tàu (state/trip-log.json): ghế trống lúc đầu thấy, sát giờ chạy, lần cuối; chuyến bị đổi/bỏ; tạm ngưng bán vì thời tiết */
+ const DIR={sk:'Sa Kỳ đi Lý Sơn',ls:'Lý Sơn về Sa Kỳ',db:'Lý Sơn ra Đảo Bé'},STW={gone:'Đã xuất cảng',cancel:'Hủy',open:'Còn vé',hold:'Chưa mở bán (cảnh báo thời tiết)'};
+ const TLF=path.join(ST,'trip-log.json'),TL=readJ(TLF,{});
+ if(trips){for(const [d,o] of Object.entries(trips)){const seen=new Set();
+   for(const k of Object.keys(DIR))for(const x of (o&&o[k])||[]){const key=d+'|'+k+'|'+x.t+'|'+(x.ship||'');seen.add(key);
+    const dep=Date.parse(d+'T'+x.t+':00+07:00'),r=TL[key]||(TL[key]={date:d,dir:k,t:x.t,ship:x.ship||'',firstSeen:stamp,seatFirst:x.seat??null});
+    r.lastSeen=stamp;r.seatLast=x.seat??null;r.status=x.st;r.removed=null;if(x.seat!=null)r.seatMax=Math.max(r.seatMax??0,x.seat);
+    if(x.st==='hold')r.held=true;if(x.st==='gone'&&!r.goneSeen)r.goneSeen=stamp;
+    if(now<=dep&&x.seat!=null&&x.st!=='hold'){r.seatBeforeDep=x.seat;r.beforeDepAt=stamp;r.minBeforeDep=Math.round((dep-now)/6e4)}}
+   for(const [key,r] of Object.entries(TL))if(r.date===d&&!seen.has(key)&&!r.removed)r.removed=stamp}
+  for(const key of Object.keys(TL))if(TL[key].date<addDays(today,-400))delete TL[key];
+  fs.writeFileSync(TLF,JSON.stringify(TL))}
+ const T=Object.entries(TL).filter(([,r])=>r.date>=addDays(today,-3)).map(([key,r])=>{const dep=Date.parse(r.date+'T'+r.t+':00+07:00');
+  const real=r.goneSeen?'Đã xuất cảng':r.removed?'Cảng đã bỏ/đổi chuyến này':now>dep+90*6e4?(r.held?'Không chạy (chưa mở bán vì thời tiết)':'Không thấy xuất cảng'):'';
+  return [key,r.date,DIR[r.dir],r.t,r.ship,STW[r.status]||r.status||'',r.seatFirst??'',r.seatBeforeDep??'',r.minBeforeDep!=null?r.minBeforeDep:'',r.seatLast??'',r.seatMax??'',
+   r.seatMax!=null&&r.seatBeforeDep!=null?r.seatMax-r.seatBeforeDep:'',r.held?'Có':'',r.firstSeen,r.lastSeen,r.removed||'',r.goneSeen||'',real]});
+ if(T.length)tables.push({sheet:'Chuyến tàu',mode:'upsert',header:['Khóa','Ngày','Chiều đi','Giờ chạy','Tàu','Trạng thái trên trang cảng','Ghế trống lúc đầu thấy','Ghế trống sát giờ chạy','Đo trước giờ chạy (phút)','Ghế trống lần cuối thấy','Ghế trống nhiều nhất từng thấy','Vé đã bán (ước, đến sát giờ)','Từng tạm ngưng bán vì thời tiết','Lần đầu thấy','Lần cuối thấy','Bị bỏ/đổi lúc','Thấy xuất cảng lúc','Thực tế'],rows:T});
+ /* Thời tiết từng ngày: ghi đè cả ngày, bản cuối ngày là bản sát thực tế nhất */
+ {const d0=DT[0];if(d0){const s=d0.vs.find(x=>x.v.id==='vrsb'),o=O.byDate[d0.date]||{},q=src.qn&&src.qn.ok?src.qn.items.find(r=>r.date===d0.date):null;const pc0=H[d0.date]&&H[d0.date].port;
+  tables.push({sheet:'Thời tiết theo ngày',mode:'upsert',header:['Ngày','Gió (cấp)','Gió mạnh nhất (cấp)','Giật lớn nhất (m/s)','Sóng cao nhất (m)','Mưa (mm)','Nhiệt độ thấp (°C)','Nhiệt độ cao (°C)','Bản tin: gió (cấp)','Bản tin: sóng (m)','Đài KTTV Quảng Ngãi: gió ban ngày (cấp)','Gió thực đo ở Lý Sơn (cấp)','Khả năng có tàu (%) lần cuối','Thực tế ở cảng','Cập nhật lúc'],
+   rows:[[d0.date,M.bft(d0.wind)??'',M.bft(d0.windHi)??'',r1(dl.wind_gusts_10m_max?dl.wind_gusts_10m_max[d0.di]:null),d0.hs?r1(d0.hs[1]):'',r1(dl.precipitation_sum[d0.di]),r1(dl.temperature_2m_min[d0.di]),r1(dl.temperature_2m_max[d0.di]),o.wind??'',o.hs??'',q?q.wind:'',O.obs?O.obs.wind:'',pc(s&&s.p),PWD(pc0),stamp]]})}}
+
  const K=Object.keys(H).filter(d=>d>=addDays(today,-21)&&d<=today).sort().map(d=>{const h=H[d]||{};return [d,pc(h.dm1_evening?.vrsb),pc(h.d0_morning?.vrsb),PW(h.port),h.actual?.tau||'',h.official?.wind??'',stamp]});
  if(K.length)tables.push({sheet:'Kiểm chứng',mode:'upsert',header:['Ngày','Dự báo lúc 17h hôm trước (%)','Dự báo lúc 5h cùng ngày (%)','Thực tế ở cảng','Bà con ghi lại','Bản tin: gió (cấp)','Cập nhật lúc'],rows:K});
  if(!tables.length)return;
