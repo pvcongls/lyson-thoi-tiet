@@ -33,6 +33,7 @@ const DEF={
  texts:{
   ngayNote:'Số % là khả năng có tàu khách chạy trong ngày. Ngày càng xa, dự báo càng kém chính xác; từ ngày thứ 8 trở đi chỉ nên xem để tham khảo.',
   portAsk:'Hỏi giờ tàu, tình hình cảng',
+  schedNote:'Đây là lịch cảng đăng ký bán vé, chưa phải xác nhận tàu chạy. Khi có cảnh báo thời tiết, cảng có thể tạm ngưng bán vé hoặc hủy chuyến sát giờ.',
   daoBeNote:'Mùa gió, cano Đảo Bé thường không bán vé trên mạng. Nếu muốn đi, xin hỏi thêm tại cảng Lý Sơn hoặc nơi lưu trú.',
   subIntro:'Bà con để lại số điện thoại, khi dự báo chuyển sang tàu nghỉ sẽ có tin nhắn báo trước để kịp đổi vé, đổi lịch.',
   subPrivacy:'Số điện thoại và email chỉ DORI dùng để báo tin thời tiết, không công khai.',
