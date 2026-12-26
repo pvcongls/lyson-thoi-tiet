@@ -77,8 +77,8 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:13px;background:light-d
 
 <div id="bar"><div class="in"><b id="barTxt">Có thay đổi chưa lưu</b><input id="cmsg" placeholder="Ghi chú thay đổi (không bắt buộc)"><button id="btnPrev">Xem trước</button><button class="p" id="btnSave">Lưu</button><button id="btnUndo">Hủy thay đổi</button><span id="saveMsg" class="m"></span></div><div id="errs" class="in"></div></div>
 
-<script src="cfg.js?v=1"></script>
-<script src="model.js?v=15"></script>
+<script src="cfg.js?v=2"></script>
+<script src="model.js?v=16"></script>
 <script>
 (()=>{
 const OWNER='pvcongls',REPO='lyson-thoi-tiet',CPATH='site/config.json',API='https://api.github.com',KEY='lyson-admin-token';
@@ -195,7 +195,7 @@ AFTER.khuvuc=P=>{P.querySelectorAll('[data-mon]').forEach(e=>e.onchange=()=>{W.m
 VIEWS.noidung=()=>'<h2>Đầu trang</h2><div class="grid">'+fld('header.title','Tên trang')+fld('header.orgName','Tên đơn vị thực hiện')+fld('header.orgUrl','Trang web của đơn vị')+'</div>'+fld('header.byline','Dòng giới thiệu (sau tên đơn vị)','area')+
  '<h3>Tên trang khi tìm kiếm, chia sẻ</h3>'+fld('seo.title','Tiêu đề')+fld('seo.description','Mô tả','area')+
  '<h3>Số điện thoại</h3><div class="grid">'+fld('contacts.phone','Số góp ý (chân trang)')+fld('contacts.portName','Tên tổng đài cảng')+fld('contacts.portTel','Số tổng đài cảng')+'</div>'+
- '<h3>Chữ trong các mục</h3>'+fld('texts.ngayNote','Ghi chú dưới bảng 14 ngày','area')+fld('texts.portAsk','Tiêu đề ô hỏi cảng')+fld('texts.daoBeNote','Ghi chú cano Đảo Bé','area')+fld('texts.subIntro','Giới thiệu mục Nhận tin','area')+fld('texts.subPrivacy','Cam kết bảo mật (Nhận tin)','area')+fld('texts.repIntro','Giới thiệu mục Ghi lại thực tế','area')+fld('texts.repPrivacy','Cam kết bảo mật (Ghi thực tế)','area')+fld('texts.gopyAsk','Câu hỏi mục Góp ý')+fld('texts.seaRule','Lưu ý cho bà con đi biển','area')+
+ '<h3>Chữ trong các mục</h3>'+fld('texts.ngayNote','Ghi chú dưới bảng 14 ngày','area')+fld('texts.portAsk','Tiêu đề ô hỏi cảng')+fld('texts.schedNote','Ghi chú dưới tiêu đề Lịch tàu','area')+fld('texts.daoBeNote','Ghi chú cano Đảo Bé','area')+fld('texts.subIntro','Giới thiệu mục Nhận tin','area')+fld('texts.subPrivacy','Cam kết bảo mật (Nhận tin)','area')+fld('texts.repIntro','Giới thiệu mục Ghi lại thực tế','area')+fld('texts.repPrivacy','Cam kết bảo mật (Ghi thực tế)','area')+fld('texts.gopyAsk','Câu hỏi mục Góp ý')+fld('texts.seaRule','Lưu ý cho bà con đi biển','area')+
  '<h3>Chân trang</h3>'+fld('footer.title','Tiêu đề')+fld('footer.disclaimerLabel','Nhãn miễn trừ')+fld('footer.disclaimer','Miễn trừ trách nhiệm','area','style="min-height:140px"')+fld('footer.sources','Nguồn số liệu','area')+fld('footer.contact','Câu mời góp ý (sau tên đơn vị)','area')+
  resetBtn('header,seo,contacts,texts,footer','Về chữ mặc định');
 
