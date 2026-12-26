@@ -321,11 +321,10 @@
   "official": {
    "wind": 7,
    "gust": 9,
-   "hs": 5,
-   "hsLow": 3,
+   "hs": null,
+   "hsLow": null,
    "stop": false,
    "src": [
-    "Bản tin biển 24h",
     "Tin gió mạnh sóng lớn",
     "Đài KTTV Quảng Ngãi"
    ]
