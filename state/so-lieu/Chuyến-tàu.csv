@@ -1,11 +1,11 @@
 ﻿Khóa,Ngày,Chiều đi,Giờ chạy,Tàu,Trạng thái trên trang cảng,Ghế trống lúc đầu thấy,Ghế trống sát giờ chạy,Đo trước giờ chạy (phút),Ghế trống lần cuối thấy,Ghế trống nhiều nhất từng thấy,"Vé đã bán (ước, đến sát giờ)",Từng tạm ngưng bán vì thời tiết,Lần đầu thấy,Lần cuối thấy,Bị bỏ/đổi lúc,Thấy xuất cảng lúc,Thực tế
-2026-12-25|ls|08:00|An Vĩnh Express,2026-12-25,Lý Sơn về Sa Kỳ,08:00,An Vĩnh Express,Đã xuất cảng,0,,,0,0,,,2026-12-26 10:02,2026-12-26 15:49,,2026-12-26 10:02,Đã xuất cảng
-2026-12-25|sk|09:00|Siêu Tốc Hòa Bình,2026-12-25,Sa Kỳ đi Lý Sơn,09:00,Siêu Tốc Hòa Bình,Đã xuất cảng,59,,,59,59,,,2026-12-26 10:02,2026-12-26 15:49,,2026-12-26 10:02,Đã xuất cảng
-2026-12-26|sk|08:00|Super Biển Đông,2026-12-26,Sa Kỳ đi Lý Sơn,08:00,Super Biển Đông,Chưa mở bán (cảnh báo thời tiết),139,,,139,139,,Có,2026-12-26 10:02,2026-12-26 15:49,,,Không chạy (chưa mở bán vì thời tiết)
-2026-12-26|sk|15:00|Siêu Tốc Hòa Bình,2026-12-26,Sa Kỳ đi Lý Sơn,15:00,Siêu Tốc Hòa Bình,Chưa mở bán (cảnh báo thời tiết),152,,,152,152,,Có,2026-12-26 10:02,2026-12-26 15:49,,,
-2026-12-27|sk|08:00|An Vĩnh Express 01,2026-12-27,Sa Kỳ đi Lý Sơn,08:00,An Vĩnh Express 01,Chưa mở bán (cảnh báo thời tiết),200,,,200,200,,Có,2026-12-26 10:02,2026-12-26 15:49,,,
-2026-12-27|sk|15:00|Super Biển Đông,2026-12-27,Sa Kỳ đi Lý Sơn,15:00,Super Biển Đông,Chưa mở bán (cảnh báo thời tiết),139,,,139,139,,Có,2026-12-26 10:02,2026-12-26 15:49,,,
-2026-12-28|ls|08:00|An Vĩnh Express 01,2026-12-28,Lý Sơn về Sa Kỳ,08:00,An Vĩnh Express 01,Chưa mở bán (cảnh báo thời tiết),199,,,199,199,,Có,2026-12-26 10:02,2026-12-26 15:49,,,
-2026-12-28|ls|15:00|Super 2 Biển Đông,2026-12-28,Lý Sơn về Sa Kỳ,15:00,Super 2 Biển Đông,Chưa mở bán (cảnh báo thời tiết),152,,,152,152,,Có,2026-12-26 10:02,2026-12-26 15:49,,,
-2026-12-28|sk|08:00|An Vĩnh Express,2026-12-28,Sa Kỳ đi Lý Sơn,08:00,An Vĩnh Express,Chưa mở bán (cảnh báo thời tiết),152,,,152,152,,Có,2026-12-26 10:02,2026-12-26 15:49,,,
-2026-12-28|sk|15:00|An Vĩnh Express 01,2026-12-28,Sa Kỳ đi Lý Sơn,15:00,An Vĩnh Express 01,Chưa mở bán (cảnh báo thời tiết),200,,,200,200,,Có,2026-12-26 10:02,2026-12-26 15:49,,,
+2026-12-25|ls|08:00|An Vĩnh Express,2026-12-25,Lý Sơn về Sa Kỳ,08:00,An Vĩnh Express,Đã xuất cảng,0,,,0,0,,,2026-12-26 10:02,2026-12-26 16:03,,2026-12-26 10:02,Đã xuất cảng
+2026-12-25|sk|09:00|Siêu Tốc Hòa Bình,2026-12-25,Sa Kỳ đi Lý Sơn,09:00,Siêu Tốc Hòa Bình,Đã xuất cảng,59,,,59,59,,,2026-12-26 10:02,2026-12-26 16:03,,2026-12-26 10:02,Đã xuất cảng
+2026-12-26|sk|08:00|Super Biển Đông,2026-12-26,Sa Kỳ đi Lý Sơn,08:00,Super Biển Đông,Chưa mở bán (cảnh báo thời tiết),139,,,139,139,,Có,2026-12-26 10:02,2026-12-26 16:03,,,Không chạy (chưa mở bán vì thời tiết)
+2026-12-26|sk|15:00|Siêu Tốc Hòa Bình,2026-12-26,Sa Kỳ đi Lý Sơn,15:00,Siêu Tốc Hòa Bình,Chưa mở bán (cảnh báo thời tiết),152,,,152,152,,Có,2026-12-26 10:02,2026-12-26 16:03,,,
+2026-12-27|sk|08:00|An Vĩnh Express 01,2026-12-27,Sa Kỳ đi Lý Sơn,08:00,An Vĩnh Express 01,Chưa mở bán (cảnh báo thời tiết),200,,,200,200,,Có,2026-12-26 10:02,2026-12-26 16:03,,,
+2026-12-27|sk|15:00|Super Biển Đông,2026-12-27,Sa Kỳ đi Lý Sơn,15:00,Super Biển Đông,Chưa mở bán (cảnh báo thời tiết),139,,,139,139,,Có,2026-12-26 10:02,2026-12-26 16:03,,,
+2026-12-28|ls|08:00|An Vĩnh Express 01,2026-12-28,Lý Sơn về Sa Kỳ,08:00,An Vĩnh Express 01,Chưa mở bán (cảnh báo thời tiết),199,,,199,199,,Có,2026-12-26 10:02,2026-12-26 16:03,,,
+2026-12-28|ls|15:00|Super 2 Biển Đông,2026-12-28,Lý Sơn về Sa Kỳ,15:00,Super 2 Biển Đông,Chưa mở bán (cảnh báo thời tiết),152,,,152,152,,Có,2026-12-26 10:02,2026-12-26 16:03,,,
+2026-12-28|sk|08:00|An Vĩnh Express,2026-12-28,Sa Kỳ đi Lý Sơn,08:00,An Vĩnh Express,Chưa mở bán (cảnh báo thời tiết),152,,,152,152,,Có,2026-12-26 10:02,2026-12-26 16:03,,,
+2026-12-28|sk|15:00|An Vĩnh Express 01,2026-12-28,Sa Kỳ đi Lý Sơn,15:00,An Vĩnh Express 01,Chưa mở bán (cảnh báo thời tiết),200,,,200,200,,Có,2026-12-26 10:02,2026-12-26 16:03,,,
