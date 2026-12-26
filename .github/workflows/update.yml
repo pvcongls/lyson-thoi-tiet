@@ -4,6 +4,8 @@ on:
   schedule:
     - cron: "*/30 * * * *"   # 30 phút một lần (giờ UTC; GitHub có thể chạy trễ vài phút)
     - cron: "10,20,40 1,8 * * *"   # thêm quanh giờ tàu 8h và 15h (giờ Việt Nam) để thấy sớm tàu đã xuất cảng chưa
+    - cron: "35,45,55 0,7 * * *"   # sát giờ tàu 8h và 15h (giờ Việt Nam): ghi số ghế trống sát giờ chạy
+    - cron: "45,55 1 * * *"   # sát chuyến 9h (giờ Việt Nam)
   workflow_dispatch: {}       # cho phép bấm chạy tay
   push:
     branches: [main]
