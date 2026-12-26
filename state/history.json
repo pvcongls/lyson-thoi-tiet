@@ -348,6 +348,17 @@
   "dm1_evening_sl": [
    0.0001662113580213855,
    0.00020345064782454055
-  ]
+  ],
+  "official": {
+   "wind": 7,
+   "gust": 9,
+   "hs": null,
+   "hsLow": null,
+   "stop": false,
+   "src": [
+    "Tin gió mạnh sóng lớn",
+    "Đài KTTV Quảng Ngãi"
+   ]
+  }
  }
 }
