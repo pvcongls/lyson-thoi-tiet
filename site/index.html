@@ -234,6 +234,7 @@ section,header{scroll-margin-top:52px}
 
 <section id="lich" data-mod="lich"><div class="wrap">
  <h2><svg class="ic b"><use href="#i-ticket"/></svg>Lịch tàu</h2>
+ <p class="small" style="margin:0 0 10px" data-c="texts.schedNote">Đây là lịch cảng đăng ký bán vé, chưa phải xác nhận tàu chạy. Khi có cảnh báo thời tiết, cảng có thể tạm ngưng bán vé hoặc hủy chuyến sát giờ.</p>
  <div class="sched" id="sched"></div>
  <div class="book">
   <div class="card">
@@ -428,8 +429,8 @@ footer .fd{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:10
 </div>
 </footer>
 
-<script src="cfg.js?v=1"></script>
-<script src="model.js?v=15"></script>
+<script src="cfg.js?v=2"></script>
+<script src="model.js?v=16"></script>
 <script>
 {
 const LM=window.LysonModel;
@@ -543,8 +544,9 @@ function hero(){
  const tt=(d,k)=>{const L=O.trips&&O.trips[d.date]&&O.trips[d.date].sk;const h=t=>+t.slice(0,2)+(+t.slice(3,5))/60;if(L&&L.length){const x=L.filter(t=>k?h(t.t)>=12.9:h(t.t)<12.9);if(x.length)return x.map(t=>t.t.replace(':','h')).join(', ')}return k?'15h00':'8h00'};
  /* Quá giờ tàu mà cảng chưa báo: ghi "chờ cảng báo" thay vì đoán */
  const due=(d,k)=>{if(d.k!==0)return false;const h=(Date.now()-LM.tms(d.date+'T00:00'))/36e5,t0=k?15:8;return h>t0+.03&&h<t0+3.5};
- const slotHtml=(d,s)=>s.sl.map((x,k)=>{const t=STATUS(x.p);const act=k?d.actualA:d.actualM;const wait=act==null&&due(d,k);const word=act===true?'Đã xuất cảng':act===false?'Không chạy':wait?'Chờ cảng báo':t.k==='g'?'Có tàu':t.k==='w'?'Chưa chắc':'Nghỉ';
-   const cls=act===true?'g':act===false?'s':wait?'n':t.k;return '<div class="slot '+cls+'"><b>'+ic(act===true?'check':wait?'clock':stIc(cls))+word+'</b>Chuyến '+(k?'chiều':'sáng')+' '+tt(d,k)+(act==null&&!wait&&x.p!=null?' · '+pct(x.p):'')+'</div>'}).join('');
+ const held=(d,k)=>{const L=O.trips&&O.trips[d.date]&&O.trips[d.date].sk;const h=t=>+t.slice(0,2);if(!L)return false;const x=L.filter(t=>k?h(t.t)>=13:h(t.t)<13);return x.length>0&&x.every(t=>t.st==='hold')};
+ const slotHtml=(d,s)=>s.sl.map((x,k)=>{const t=STATUS(x.p);const act=k?d.actualA:d.actualM;const hold=act==null&&held(d,k);const wait=act==null&&!hold&&due(d,k);const word=act===true?'Đã xuất cảng':act===false?'Không chạy':hold?'Chưa mở bán vé':wait?'Chờ cảng báo':t.k==='g'?'Có tàu':t.k==='w'?'Chưa chắc':'Nghỉ';
+   const cls=act===true?'g':act===false||hold?'s':wait?'n':t.k;return '<div class="slot '+cls+'"><b>'+ic(act===true?'check':wait?'clock':stIc(cls))+word+'</b>Chuyến '+(k?'chiều':'sáng')+' '+tt(d,k)+(act==null&&!wait&&x.p!=null?' · '+pct(x.p):'')+'</div>'}).join('');
  $('hero').innerHTML=DT.slice(0,2).map((d,k)=>{const s=g(d,'vrsb'),st=LM.dayStatus(s),dl=D.L.daily,di=d.di;const w=windTxt(d);
   const pp=dl.precipitation_probability_max[di],mm=dl.precipitation_sum[di],code=dl.weather_code[di],R=rainDay(pp,mm,code);
   return '<div class="big"><div class="when">'+(k?'Ngày mai':'Hôm nay')+', '+dn(d.date)+'</div><div class="st t'+st.k+'">'+ic(stIc(st.k),'xl')+'<span>'+st.t+'</span></div>'+(s.p!=null&&s.p>=.03&&s.p<=.97?'<div class="pc">Khả năng có tàu: <b>'+pct(s.p)+'</b></div>':'')+(st.k!=='g'&&s.why&&s.why.length?'<div class="pc">'+esc(whyTxt(s.why))+'</div>':'')+
@@ -720,7 +722,7 @@ function renderHist(){
 function renderSched(){
  const tr=O.trips||{};const ds=[LM.vnToday(),...DT.slice(1,3).map(d=>d.date)];
  const card=(d,k,label,emptyMsg)=>{const L=(tr[d]&&tr[d][k])||null;
-  const rows=L==null?'<p class="small">Đang cập nhật lịch tàu.</p>':!L.length?'<p>'+(emptyMsg||'<b class="ts">Không có chuyến nào trên lịch cảng.</b>')+'</p>':L.map(x=>{const w=x.st==='gone'?'<b class="tg iw">'+ic('check')+'Đã xuất cảng</b>':x.st==='cancel'?'<b class="ts">Hủy</b>':x.st==='open'?'Còn vé'+(x.seat!=null?' ('+x.seat+' ghế)':''):esc(x.btn||'');return '<div class="trip"><div class="t">'+esc(x.t.replace(':','h'))+'</div><div class="sh">'+esc(x.ship)+'</div><div>'+w+'</div></div>'}).join('');
+  const rows=L==null?'<p class="small">Đang cập nhật lịch tàu.</p>':!L.length?'<p>'+(emptyMsg||'<b class="ts">Không có chuyến nào trên lịch cảng.</b>')+'</p>':L.map(x=>{const w=x.st==='gone'?'<b class="tg iw">'+ic('check')+'Đã xuất cảng</b>':x.st==='cancel'?'<b class="ts">Hủy</b>':x.st==='hold'?'<b class="ts">Chưa mở bán vé</b><div class="small">do cảnh báo thời tiết</div>':x.st==='open'?'Còn vé'+(x.seat!=null?' ('+x.seat+' ghế)':''):esc(x.btn||'');return '<div class="trip"><div class="t">'+esc(x.t.replace(':','h'))+'</div><div class="sh">'+esc(x.ship)+'</div><div>'+w+'</div></div>'}).join('');
   return '<div class="card"><h3 style="font-size:17px" class="iw">'+ic(k==='db'?'island':'boat')+label+'</h3>'+rows+'</div>'};
  $('sched').innerHTML=ds.slice(0,2).map((d,i)=>card(d,'sk',(i===0?'Hôm nay':'Ngày mai')+' · Sa Kỳ đi Lý Sơn')+card(d,'ls',(i===0?'Hôm nay':'Ngày mai')+' · Lý Sơn về Sa Kỳ')).join('')+
   card(ds[0],'db','Hôm nay · Lý Sơn ra Đảo Bé',esc(CFG.texts.daoBeNote));
