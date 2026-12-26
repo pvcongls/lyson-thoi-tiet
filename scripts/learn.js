@@ -6,6 +6,8 @@
 const P=require('./parse.js');
 const BASE='https://cangsaky.com.vn';
 const ROUTES={sk:[15,'15,16'],ls:[16,'15,16'],db:[17,'17,18']};
+/* Chốt đúng tuyến: chỉ nhận chuyến có điểm đi, điểm đến đúng như sau; chuyến khác (nếu cảng đổi mã tuyến) bị bỏ */
+const ROUTE_OK={sk:x=>/Sa Kỳ/i.test(x.from)&&/Lý Sơn|Bến Đình/i.test(x.to),ls:x=>/Lý Sơn|Bến Đình/i.test(x.from)&&/Sa Kỳ/i.test(x.to),db:x=>/Đảo Bé|Bắc/i.test(x.from+' '+x.to)&&/Lý Sơn|Bến Đình|Đảo Lớn|An Hải|An Vĩnh/i.test(x.from+' '+x.to)};
 const BUA={'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36','Accept-Language':'vi-VN,vi;q=0.9'};
 const dmy=d=>d.slice(8)+'/'+d.slice(5,7)+'/'+d.slice(0,4);
 
@@ -24,7 +26,7 @@ async function portTrips(dates){
     headers:{...BUA,'Content-Type':'application/x-www-form-urlencoded; charset=UTF-8','X-Requested-With':'XMLHttpRequest','Referer':BASE+'/',...(ck?{Cookie:ck}:{})},body:'date='+encodeURIComponent(dmy(d))+'&route_id='+id});
    if(!r.ok)throw new Error('cangsaky lịch '+r.status);
    const j=await r.json().catch(()=>null);if(!j||j.status!=='success')throw new Error('cangsaky trả về không đúng dạng');
-   o[k]=P.parseTrips(j.data||'');
+   const got=P.parseTrips(j.data||'');o[k]=got.filter(x=>!x.from||ROUTE_OK[k](x));if(got.length!==o[k].length)console.warn('Bỏ',got.length-o[k].length,'chuyến không đúng tuyến',k,dmy(d));
    await new Promise(s=>setTimeout(s,400));
   }
   out[d]=o;
