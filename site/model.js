@@ -157,6 +157,16 @@ function tripDay(D,date,O,now=Date.now(),C=COEF0){
   else if(nowH>12.5&&(mt.length||!L.length)){r.pM=0;r.actualM=false}
   if(goneA){r.pA=1;r.pY=1;r.actualA=true}
   else if(nowH>16.5&&(at.length||!L.length)){r.pA=0;r.actualA=false;if(!goneM)r.pY=0}
+  /* Cảng để lịch nhưng chưa mở bán vé vì cảnh báo thời tiết: gần như chắc chắn nghỉ */
+  const holdM=mt.length>0&&mt.every(x=>x.st==='hold'),holdA=at.length>0&&at.every(x=>x.st==='hold');
+  if(holdM&&!goneM){r.pM=Math.min(r.pM,.1);r.why.unshift('cảng chưa mở bán vé vì cảnh báo thời tiết')}
+  if(holdA&&!goneA){r.pA=Math.min(r.pA,.1);if(!holdM)r.why.unshift('cảng chưa mở bán vé chuyến chiều vì cảnh báo thời tiết')}
+  if(holdM&&holdA)r.pY=Math.min(r.pY,.1);
+  /* Quá giờ chạy mà chưa thấy xuất cảng: chuyến chưa mở bán thì sau 20 phút coi là không chạy;
+     chuyến có bán vé mà khả năng thấp thì sau 1,5 giờ coi là không chạy; còn lại chờ đến trưa, chiều như cũ */
+  const fM=mt.length?Math.min(...mt.map(x=>h(x.t))):null,fA=at.length?Math.min(...at.map(x=>h(x.t))):null;
+  if(!goneM&&r.actualM==null&&fM!=null&&((holdM&&nowH>fM+.33)||(r.pM<.25&&nowH>fM+1.5))){r.pM=0;r.actualM=false}
+  if(!goneA&&r.actualA==null&&fA!=null&&((holdA&&nowH>fA+.33)||(r.pA<.25&&nowH>fA+1.5))){r.pA=0;r.actualA=false;if(!goneM)r.pY=Math.min(r.pY,r.pM)}
   /* Lịch cảng trống cả ngày: qua giờ chuyến mà vẫn không có chuyến nào thì coi như nghỉ, không để "chờ cảng báo" */
   if(!L.length){if(nowH>8.5&&r.actualM==null){r.pM=0;r.actualM=false}if(nowH>13&&r.actualA==null){r.pA=0;r.actualA=false;if(!goneM)r.pY=0}}
   if(!L.length&&nowH>6&&nowH<24&&!goneM){r.pM=Math.min(r.pM,.1);r.pA=Math.min(r.pA,.15);r.pY=Math.min(r.pY,.15);r.why.unshift('lịch cảng hôm nay không có chuyến')}
