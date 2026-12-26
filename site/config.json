@@ -7,5 +7,24 @@
  },
  "footer": {
   "sources": "Số liệu: Trung tâm Dự báo khí tượng thủy văn quốc gia, Đài Khí tượng thủy văn Quảng Ngãi, Ban Quản lý cảng tỉnh Quảng Ngãi, các mô hình thời tiết ECMWF, GFS, ICON, GEM, JMA, UKMO. Bản đồ gió, sóng của Windy."
+ },
+ "crop": {
+  "hanh": [
+   1,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "stage": {
+   "5": "hành đang lớn, cần chủ động nước tưới, thu hoạch hành",
+   "6": "vụ thu hoạch hành, nắng nóng",
+   "8": "nghỉ đất, làm đất, trồng vụ hành mùa",
+   "9": "thu hoạch hành, mưa nhiều, cẩn thận úng; làm đất chuẩn bị trồng tỏi.",
+   "11": "xuống giống tỏi, mùa mưa bão cần giữ bờ, thoát nước"
+  }
  }
 }
