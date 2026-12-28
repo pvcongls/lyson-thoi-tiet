@@ -405,12 +405,22 @@
   "official": {
    "wind": 5,
    "gust": null,
-   "hs": null,
-   "hsLow": null,
+   "hs": 2.5,
+   "hsLow": 1.5,
    "stop": false,
    "src": [
+    "Bản tin biển 24h",
     "Đài KTTV Quảng Ngãi"
    ]
-  }
+  },
+  "d0_morning": {
+   "vrsb": 0.97,
+   "hc3": 0.9409,
+   "vrsi": 0.08
+  },
+  "d0_morning_sl": [
+   0.97,
+   0.9359130025927285
+  ]
  }
 }
