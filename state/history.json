@@ -467,11 +467,10 @@
   "official": {
    "wind": 4,
    "gust": null,
-   "hs": 2,
-   "hsLow": 1,
+   "hs": null,
+   "hsLow": null,
    "stop": false,
    "src": [
-    "Bản tin biển 24h",
     "Đài KTTV Quảng Ngãi"
    ]
   },
