@@ -464,16 +464,7 @@
    0.97,
    0.97
   ],
-  "official": {
-   "wind": 4,
-   "gust": null,
-   "hs": null,
-   "hsLow": null,
-   "stop": false,
-   "src": [
-    "Đài KTTV Quảng Ngãi"
-   ]
-  },
+  "official": null,
   "d0_morning": {
    "vrsb": 0.97,
    "hc3": 0.9409,
@@ -482,7 +473,8 @@
   "d0_morning_sl": [
    0.97,
    0.97
-  ]
+  ],
+  "port": 5
  },
  "2027-01-01": {
   "dm1_evening": {
