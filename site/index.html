@@ -110,6 +110,7 @@ a{color:inherit}
  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M3 13h18M12 9v12"/><path d="M12 9C10 5 6.5 5 7 7.5 7.3 9 12 9 12 9zM12 9c2-4 5.5-4 5-1.5-.3 1.5-5 1.5-5 1.5z"/></symbol>
  <symbol id="i-shovel" viewBox="0 0 24 24"><path d="M14.5 3.5l6 6"/><path d="M17.5 6.5l-9 9"/><path d="M8.5 15.5l-4 .5-1 4.5 4.5-1 .5-4z"/></symbol>
  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 8h12l-1 13H7z"/><path d="M8.5 8l1-4h5l1 4"/><path d="M10 13h4M12 11v4"/></symbol>
+ <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h2l1.5-2h6l1.5 2h2A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.8"/></symbol>
  <symbol id="i-install" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/><path d="M10.5 18.5h3"/></symbol>
  <symbol id="i-arch" viewBox="0 0 24 24"><path d="M2 20h20"/><path d="M4 20V11c0-4 3.5-7 8-7s8 3 8 7v9"/><path d="M8.5 20v-6a3.5 3.5 0 0 1 7 0v6"/></symbol>
  <symbol id="i-sun2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="currentColor" fill-opacity=".2"/><path d="M12 1.5v3M12 19.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1.5 12h3M19.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
@@ -124,6 +125,16 @@ a{color:inherit}
 .top .acts{display:flex;gap:8px;flex-wrap:wrap}
 .top .acts button{background:#fff;color:var(--sea);border:0}
 .top .acts button.hot{background:var(--accent);color:#0c1d26}
+.top .dom{display:inline-block;margin-top:2px;color:#ffd166;font-weight:800;font-size:clamp(16px,3.6vw,20px);letter-spacing:.2px;text-decoration:none}
+#wm{position:fixed;left:8px;bottom:10px;z-index:40;pointer-events:none;font:700 12px/1 var(--font);color:#fff;background:rgba(11,63,86,.8);padding:6px 10px;border-radius:999px;letter-spacing:.2px}
+#snapFab{position:fixed;right:12px;bottom:12px;z-index:40;width:54px;height:54px;min-height:0;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#0c1d26;box-shadow:0 4px 14px rgba(0,0,0,.3);display:grid;place-items:center;padding:0;cursor:pointer}
+#snapFab .ic{width:26px;height:26px}
+.dlg2 .opt{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin:10px 0}
+.dlg2 .opt button,.dlg2 .act button{min-height:50px;justify-content:center;font-weight:700}
+.dlg2 .act{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin-top:10px}
+.dlg2 img{width:100%;max-height:52vh;object-fit:contain;object-position:top;border-radius:12px;margin-top:10px;border:1px solid var(--line);background:#fff}
+.dlg2 ol{margin:8px 0 0 20px;line-height:1.55}.dlg2 ol li{margin:4px 0}
+@media print{#wm,#snapFab{display:none}}
 .art{display:block;width:100%;height:118px;margin-top:6px}
 .menu{position:sticky;top:0;z-index:30;background:var(--nav);box-shadow:0 2px 10px rgba(0,0,0,.15)}
 .menu .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:7px 10px}.menu .wrap::-webkit-scrollbar{display:none}
@@ -151,8 +162,8 @@ section,header{scroll-margin-top:52px}
 <header class="top" id="top">
 <div class="wrap">
  <div class="row">
-  <div><h1 data-c="header.title">Thời tiết biển Lý Sơn</h1><div class="by"><a class="cfgOrg" href="https://dori.com.vn" target="_blank" rel="noopener">DORI Lý Sơn</a> <span data-c="header.byline">thực hiện, gửi tặng bà con và du khách. Thông tin mang tính tham khảo.</span></div><div class="upd" id="upd">Đang tải…</div></div>
-  <div class="acts"><button id="share" class="iw hot"><svg class="ic"><use href="#i-share"/></svg>Chia sẻ</button><button id="reload" class="iw"><svg class="ic"><use href="#i-reload"/></svg>Tải lại</button></div>
+  <div><h1 data-c="header.title">Thời tiết biển Lý Sơn</h1><a class="dom" href="https://thoitiet.lyson.vn/">thoitiet.lyson.vn</a><div class="by"><a class="cfgOrg" href="https://dori.com.vn" target="_blank" rel="noopener">DORI Lý Sơn</a> <span data-c="header.byline">thực hiện, gửi tặng bà con và du khách. Thông tin mang tính tham khảo.</span></div><div class="upd" id="upd">Đang tải…</div></div>
+  <div class="acts"><button id="share" class="iw hot"><svg class="ic"><use href="#i-share"/></svg>Chia sẻ</button><button id="snap" class="iw"><svg class="ic"><use href="#i-camera"/></svg>Lưu ảnh</button><button id="inst2" class="iw"><svg class="ic"><use href="#i-install"/></svg>Cài app</button><button id="reload" class="iw"><svg class="ic"><use href="#i-reload"/></svg>Tải lại</button></div>
  </div>
  <div id="notice" role="status"></div>
  <div id="alert" role="alert"></div>
@@ -386,8 +397,8 @@ table.hist{border-collapse:collapse;width:100%;font-size:15px}table.hist th,tabl
 </div></section>
 
 <style>
-#sheet{border:0;border-radius:20px 20px 0 0;padding:18px 16px 26px;width:min(100%,560px);max-width:100%;margin:auto auto 0;background:var(--card);color:var(--ink)}
-#sheet::backdrop{background:rgba(0,0,0,.5)}
+#sheet,.dlg2{border:0;border-radius:20px 20px 0 0;padding:18px 16px 26px;width:min(100%,560px);max-width:100%;margin:auto auto 0;background:var(--card);color:var(--ink)}
+#sheet::backdrop,.dlg2::backdrop{background:rgba(0,0,0,.5)}
 .shimg{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--dori);color:#fff;border:0;font-size:17px;min-height:56px;margin-top:10px}
 .shg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
 .shg button{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:84px;padding:8px 4px;font-size:14px;border-radius:14px}
@@ -416,6 +427,23 @@ footer .fd{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:10
  <button class="iw" id="inst" style="width:100%;justify-content:center;min-height:48px"><svg class="ic b"><use href="#i-install"/></svg>Đặt trang này ra màn hình điện thoại</button>
  <div id="instMsg" class="small" style="margin-top:6px"></div>
 </dialog>
+<dialog id="snapDlg" class="dlg2" aria-labelledby="snT">
+ <h3 id="snT" style="font-size:20px">Lưu ảnh trang này</h3>
+ <div class="small">Ảnh có ghi sẵn địa chỉ thoitiet.lyson.vn và giờ chụp.</div>
+ <div class="opt"><button class="iw" data-sn="view">Phần đang xem</button><button class="iw" data-sn="full">Cả trang</button></div>
+ <div id="snMsg" role="status" class="small"></div>
+ <img id="snPrev" alt="Ảnh chụp trang thời tiết" hidden>
+ <div class="act" id="snAct" hidden><button class="iw hot" id="snSave">Lưu vào máy</button><button class="iw" id="snSend">Gửi ảnh</button></div>
+ <button class="iw" data-sn="close" style="width:100%;justify-content:center;min-height:46px;margin-top:10px">Đóng</button>
+</dialog>
+<dialog id="instDlg" class="dlg2" aria-labelledby="inT">
+ <h3 id="inT" style="font-size:20px">Cài trang này như một ứng dụng</h3>
+ <div class="small">Cài xong, trên màn hình chính có biểu tượng "Biển Lý Sơn". Bấm vào là mở thẳng trang dự báo, không cần gõ địa chỉ, không tốn bộ nhớ như ứng dụng thường. Mất mạng vẫn xem được bản cập nhật gần nhất.</div>
+ <ol id="inSteps"></ol>
+ <button class="iw" data-in="close" style="width:100%;justify-content:center;min-height:46px;margin-top:12px">Đóng</button>
+</dialog>
+<div id="wm" aria-hidden="true">thoitiet.lyson.vn</div>
+<button id="snapFab" aria-label="Lưu ảnh phần đang xem" title="Lưu ảnh phần đang xem"><svg class="ic"><use href="#i-camera"/></svg></button>
 
 <footer>
 <div class="wrap">
@@ -429,14 +457,15 @@ footer .fd{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:10
 </div>
 </footer>
 
-<script src="cfg.js?v=2"></script>
-<script src="model.js?v=16"></script>
+<script src="cfg.js?v=3"></script>
+<script src="model.js?v=17"></script>
 <script>
 {
 const LM=window.LysonModel;
 const {bft,DEF_V,STATUS,WINDWORD}=LM;
 /* Cấu hình do trang quản trị lưu (site/config.json). Chưa tải xong thì dùng mặc định trong cfg.js */
 const LC=window.LysonCfg;let CFG=LC.resolve({}),PREVIEW=false;
+const STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const telHref=t=>'tel:'+String(t).replace(/[^\d+]/g,'');
 const getPath=(o,k)=>k.split('.').reduce((a,x)=>a==null?a:a[x],o);
 const portBtn=()=>'<a class="btn" href="'+telHref(CFG.contacts.portTel)+'">'+ic('phone')+esc(CFG.contacts.portName+' '+CFG.contacts.portTel)+'</a>';
@@ -459,7 +488,7 @@ function applyCfg(){
  const menu=$('menu');menu.hidden=!c.widgets.menu;
  menu.querySelector('.wrap').innerHTML='<a href="#top">'+ic('boat')+'Hôm nay</a>'+c.modules.filter(m=>m.on&&m.menu).map(m=>'<a href="#'+m.id+'">'+ic(MI[m.id].icon)+esc(MI[m.id].menu)+'</a>').join('');
  /* Nút, tiện ích */
- $('share').hidden=!c.widgets.share;$('reload').hidden=!c.widgets.reload;$('inst').hidden=!c.widgets.install;
+ $('share').hidden=!c.widgets.share;$('reload').hidden=!c.widgets.reload;$('inst').hidden=$('inst2').hidden=!c.widgets.install||STANDALONE;$('snap').hidden=$('snapFab').hidden=!c.widgets.snap;$('wm').hidden=!c.widgets.watermark;
  const si=document.querySelector('[data-sh="img"]');if(si)si.hidden=!c.widgets.shareImage;
  /* Thẻ gợi ý: ẩn thẻ tắt, nếu thẻ đang chọn bị tắt thì chuyển sang thẻ đầu còn bật */
  const tb=[...$('tabs').children];tb.forEach(b=>b.hidden=!c.tabs[b.dataset.t]);
@@ -885,8 +914,63 @@ if('IntersectionObserver' in window){const MN=[...document.querySelectorAll('#me
 
 /* Đặt trang ra màn hình điện thoại */
 let INSTALL=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e});
-$('inst').onclick=async()=>{if(INSTALL){INSTALL.prompt();INSTALL=null;return}
- $('instMsg').textContent=iOS?'Trên iPhone: mở trang bằng Safari, bấm nút Chia sẻ (hình vuông có mũi tên lên), chọn "Thêm vào MH chính".':'Bấm nút ⋮ của trình duyệt (góc trên bên phải), chọn "Thêm vào màn hình chính".'};
+addEventListener('appinstalled',()=>{INSTALL=null;$('inst').hidden=$('inst2').hidden=true});
+function instSteps(){const ua=navigator.userAgent,inApp=/FBAN|FBAV|FB_IAB|FBIOS|Zalo|Instagram|Messenger|Line\//i.test(ua),mac=/Macintosh/.test(ua)&&!('ontouchend' in document);
+ if(inApp)return['Bạn đang mở trang trong Zalo hoặc Facebook, ở đây không cài được.','Bấm nút ⋯ hoặc ⋮ ở góc trên, chọn "Mở bằng trình duyệt" ('+(iOS?'Safari':'Chrome')+').','Trong trình duyệt, bấm lại nút "Cài app" trên đầu trang.'];
+ if(iOS)return['Mở trang bằng Safari (trên iPhone mới, Chrome cũng được).','Bấm nút Chia sẻ: hình vuông có mũi tên lên, ở thanh dưới hoặc cạnh ô địa chỉ.','Kéo xuống, chọn "Thêm vào MH chính", rồi bấm "Thêm".'];
+ if(/Android/i.test(ua))return['Bấm nút ⋮ của trình duyệt (góc trên bên phải).','Chọn "Cài đặt ứng dụng" hoặc "Thêm vào màn hình chính".','Bấm "Cài đặt". Biểu tượng hiện ở màn hình chính và trong danh sách ứng dụng.'];
+ if(mac&&/Safari/.test(ua)&&!/Chrome|Edg/.test(ua))return['Trên thanh menu, bấm Tệp (File).','Chọn "Thêm vào Dock" (Add to Dock), rồi bấm Thêm.','Trang hiện ở Dock và Launchpad, bấm là mở như ứng dụng.'];
+ if(/Edg\//.test(ua))return['Bấm nút ⋯ ở góc trên bên phải Edge.','Chọn Ứng dụng → "Cài đặt trang web này dưới dạng ứng dụng".','Bấm Cài đặt.'];
+ if(/Chrome/.test(ua))return['Bấm biểu tượng cài đặt ở cuối ô địa chỉ (màn hình có mũi tên), nếu có.','Hoặc bấm ⋮ → "Truyền, lưu và chia sẻ" → "Cài đặt trang dưới dạng ứng dụng".','Bấm Cài đặt.'];
+ return['Trình duyệt này chưa hỗ trợ cài trang như ứng dụng.','Mở trang bằng Chrome, Edge hoặc Safari rồi bấm lại "Cài app".','Hoặc lưu trang vào dấu trang (Ctrl+D hoặc ⌘+D).']}
+async function doInstall(){if(INSTALL){INSTALL.prompt();try{await INSTALL.userChoice}catch(e){}INSTALL=null;return}
+ $('inSteps').innerHTML=instSteps().map(t=>'<li>'+t+'</li>').join('');const d=$('instDlg');if(d.showModal)d.showModal();else d.setAttribute('open','')}
+$('inst').onclick=$('inst2').onclick=()=>{try{$('sheet').close()}catch(e){}doInstall()};
+$('instDlg').addEventListener('click',e=>{if(e.target===$('instDlg')||e.target.closest('[data-in="close"]'))$('instDlg').close()});
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!PREVIEW)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+/* Lưu ảnh trang đang xem: phần trên màn hình hoặc cả trang, có ghi thoitiet.lyson.vn */
+const H2C_SRC='https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js',H2C_SRI='sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H';
+let H2C=null;const loadH2C=()=>H2C||(H2C=new Promise((ok,no)=>{if(window.html2canvas)return ok(window.html2canvas);const sc=document.createElement('script');sc.src=H2C_SRC;sc.integrity=H2C_SRI;sc.crossOrigin='anonymous';sc.onload=()=>ok(window.html2canvas);sc.onerror=()=>{H2C=null;no(new Error('load'))};document.head.appendChild(sc)}));
+const two=n=>String(n).padStart(2,'0');
+function fixClone(d){
+ d.querySelectorAll('svg').forEach(sv=>{const cs=d.defaultView.getComputedStyle(sv),col=cs.color;
+  sv.querySelectorAll('use').forEach(u=>{const id=(u.getAttribute('href')||u.getAttribute('xlink:href')||'').slice(1),sy=d.getElementById(id);if(!sy)return;if(!sv.getAttribute('viewBox'))sv.setAttribute('viewBox',sy.getAttribute('viewBox')||'0 0 24 24');const gg=d.createElementNS('http://www.w3.org/2000/svg','g');for(const ch of sy.childNodes)gg.appendChild(ch.cloneNode(true));gg.querySelectorAll('*').forEach(el=>el.removeAttribute('style'));u.replaceWith(gg)});
+  const r=sv.getBoundingClientRect();if(r.width)sv.setAttribute('width',r.width);if(r.height)sv.setAttribute('height',r.height);
+  for(const k of['fill','stroke','stroke-width','stroke-linecap','stroke-linejoin']){const v=cs.getPropertyValue(k);if(v&&!sv.getAttribute(k))sv.setAttribute(k,v==='currentcolor'||v==='currentColor'?col:v)}
+  sv.querySelectorAll('[fill="currentColor"],[stroke="currentColor"]').forEach(el=>{for(const k of['fill','stroke'])if(el.getAttribute(k)==='currentColor')el.setAttribute(k,col)})});
+ d.querySelectorAll('iframe').forEach(f=>{const b=d.createElement('div');b.style.cssText='display:grid;place-items:center;text-align:center;padding:20px;border-radius:16px;background:#d7e8ee;color:#0d4a63;font-weight:700;height:'+f.getBoundingClientRect().height+'px';b.textContent='Bản đồ gió và sóng: mở thoitiet.lyson.vn để xem';f.replaceWith(b)})}
+async function shoot(full){
+ const h2c=await loadH2C();if(document.fonts)await document.fonts.ready;
+ const de=document.documentElement,vw=de.clientWidth,vh=innerHeight,top=full?0:scrollY,hh=full?de.scrollHeight:vh;
+ const sc=Math.max(.5,Math.min(2,devicePixelRatio||1,Math.sqrt((iOS?14e6:24e6)/(vw*hh))));
+ const bg=getComputedStyle(document.body).backgroundColor;
+ const cv=await h2c(document.body,{x:0,y:top,width:vw,height:hh,windowWidth:vw,windowHeight:vh,scale:sc,useCORS:true,logging:false,backgroundColor:bg&&bg!=='rgba(0, 0, 0, 0)'?bg:'#eef4f6',
+  ignoreElements:el=>el.tagName==='DIALOG'||el.id==='wm'||el.id==='snapFab'||el.id==='pvBar',onclone:fixClone});
+ const bh=Math.round(74*sc),o=document.createElement('canvas');o.width=cv.width;o.height=cv.height+bh;const x=o.getContext('2d');
+ x.drawImage(cv,0,0);x.fillStyle='#0b3f56';x.fillRect(0,cv.height,o.width,bh);x.fillStyle='#ffd166';x.fillRect(0,cv.height,o.width,Math.max(2,Math.round(3*sc)));
+ const F=(w,z)=>w+' '+Math.round(z*sc)+'px "Be Vietnam Pro",system-ui,sans-serif',n=new Date(),when=two(n.getHours())+':'+two(n.getMinutes())+' '+two(n.getDate())+'/'+two(n.getMonth()+1)+'/'+n.getFullYear();
+ x.textBaseline='alphabetic';x.fillStyle='#ffd166';x.font=F(800,24);x.fillText('thoitiet.lyson.vn',16*sc,cv.height+36*sc);
+ x.fillStyle='#d6e7ee';x.font=F(500,13);x.fillText('Thời tiết biển và tàu Sa Kỳ – Lý Sơn · chụp lúc '+when+' · tham khảo',16*sc,cv.height+60*sc,o.width-32*sc);
+ const name='thoitiet-lyson-'+n.getFullYear()+two(n.getMonth()+1)+two(n.getDate())+'-'+two(n.getHours())+two(n.getMinutes())+'.'+(full?'jpg':'png');
+ const blob=await new Promise(r=>full?o.toBlob(r,'image/jpeg',.9):o.toBlob(r,'image/png'));
+ return{blob,file:new File([blob],name,{type:blob.type})}}
+let SNAP=null;const snMsg=t=>{$('snMsg').textContent=t};
+function openSnap(){SNAP=null;snMsg('');$('snPrev').hidden=true;$('snAct').hidden=true;const d=$('snapDlg');if(d.showModal)d.showModal();else d.setAttribute('open','')}
+$('snap').onclick=$('snapFab').onclick=openSnap;
+const inApp=/FBAN|FBAV|FB_IAB|FBIOS|Zalo|Instagram|Messenger|Line\//i.test(navigator.userAgent);
+$('snapDlg').addEventListener('click',async e=>{const d=$('snapDlg');if(e.target===d||e.target.closest('[data-sn="close"]')){d.close();return}
+ const b=e.target.closest('[data-sn]');if(!b)return;snMsg('Đang chụp, đợi vài giây…');$('snPrev').hidden=true;$('snAct').hidden=true;
+ try{SNAP=await shoot(b.dataset.sn==='full')}catch(err){SNAP=null;snMsg('Chưa chụp được (mạng yếu hoặc máy chưa hỗ trợ). Bạn có thể tự chụp màn hình, địa chỉ thoitiet.lyson.vn đã hiện ở góc dưới.');return}
+ if(SNAP.url)URL.revokeObjectURL(SNAP.url);SNAP.url=URL.createObjectURL(SNAP.blob);$('snPrev').src=SNAP.url;$('snPrev').hidden=false;$('snAct').hidden=false;
+ snMsg(inApp?'Trong Zalo, Facebook: giữ ngón tay lên ảnh dưới đây, chọn "Lưu ảnh". Hoặc bấm "Gửi ảnh".':iOS?'Bấm "Lưu vào máy" rồi chọn "Lưu hình ảnh" để ảnh vào thư viện Ảnh.':'Ảnh đã sẵn sàng.')});
+$('snSave').onclick=async()=>{if(!SNAP)return;const f=SNAP.file;
+ if(iOS&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});snMsg('');}catch(e){}return}
+ const a=document.createElement('a');a.href=SNAP.url;a.download=f.name;document.body.appendChild(a);a.click();a.remove();
+ snMsg(mobile?'Đã lưu ảnh vào máy (thư mục Tải xuống, xem trong Thư viện ảnh). Nếu không thấy, giữ ngón tay lên ảnh, chọn "Lưu ảnh".':'Đã tải ảnh về máy, nằm trong thư mục Tải xuống (Downloads).')};
+$('snSend').onclick=async()=>{if(!SNAP)return;const f=SNAP.file;
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:'Thời tiết biển Lý Sơn: '+SITE});return}}catch(e){return}
+ $('snSave').onclick();snMsg('Máy này không gửi ảnh trực tiếp được. Ảnh đã tải về, mở Zalo hoặc Facebook rồi chọn ảnh để gửi.')};
 
 dayOpts();loadCfg().finally(load);setInterval(load,10*60e3);setInterval(()=>{if(!PREVIEW)loadCfg()},10*60e3);
 }
