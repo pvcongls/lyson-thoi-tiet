@@ -140,10 +140,10 @@ function tripDay(D,date,O,now=Date.now(),C=COEF0){
  const wMed=wq(.5);
  if(r.pY<.7){if((hsD??0)>=2)r.why.push('sóng lớn');if(wMed>=9)r.why.push('gió mạnh');if(r.neM>.7&&wMed>=7)r.why.push('gió mùa Đông Bắc');if(!r.why.length)r.why.push('gió');}
  /* Bản tin chính thức và thực tế đo được */
- const o=O&&O.byDate&&O.byDate[date];
+ const o=O&&O.byDate&&O.byDate[date],pA0=r.pA;let capA=false;
  if(o){
   if(o.stop){r.pM=r.pA=r.pY=0;r.why.unshift(o.why||'có lệnh cấm tàu')}
-  else if(o.wind!=null&&o.wind>=6){r.pM=Math.min(r.pM,.15);r.pA=Math.min(r.pA,.15);r.pY=Math.min(r.pY,.2);r.why.unshift('bản tin chính thức: gió cấp '+o.wind)}
+  else if(o.wind!=null&&o.wind>=6){capA=true;r.pM=Math.min(r.pM,.15);r.pA=Math.min(r.pA,.15);r.pY=Math.min(r.pY,.2);r.why.unshift('bản tin chính thức: gió cấp '+o.wind)}
   else if(o.windA!=null&&o.windA>=6){r.pA=Math.min(r.pA,.15);r.pY=Math.min(r.pY,Math.max(r.pM,.2));r.why.unshift('bản tin chính thức: chiều gió cấp '+o.windA)}
   if(!o.stop&&!(o.wind>=6)&&o.hsLow!=null&&o.hsLow>=OFF_BIGWAVE){r.pM=Math.min(r.pM,OFF_BIGWAVE_CAP);r.pA=Math.min(r.pA,OFF_BIGWAVE_CAP);r.pY=Math.min(r.pY,OFF_BIGWAVE_CAP);r.why.unshift('bản tin chính thức: sóng '+o.hsLow+'–'+o.hs+' m')}}
  const ob=O&&O.obs;
@@ -155,6 +155,10 @@ function tripDay(D,date,O,now=Date.now(),C=COEF0){
   const goneM=mt.some(x=>x.st==='gone')||L.some(x=>x.st==='gone'&&h(x.t)<12.9),goneA=at.some(x=>x.st==='gone');
   if(goneM){r.pM=1;r.pY=1;r.actualM=true}
   else if(nowH>12.5&&(mt.length||!L.length)){r.pM=0;r.actualM=false}
+  /* Sáng tàu đã chạy dù bản tin báo gió cấp 6 (thường là "cấp 5, có lúc cấp 6" cho cả vùng biển):
+     bản tin không còn là lý do để hạ chuyến chiều, trừ khi mô hình cho chiều gió mạnh lên rõ */
+  if(goneM&&!goneA&&capA){let sm=0,sa=0,sw=0;for(const [m,a,w] of ws){sm+=m*w;sa+=a*w;sw+=w}
+   if(sw&&sa/sw<=sm/sw+1.5){r.pA=Math.max(r.pA,Math.min(pA0,.9));r.why=r.why.filter(x=>!/^bản tin chính thức: gió cấp/.test(x));r.why.unshift('sáng tàu vẫn chạy dù bản tin báo gió cấp '+o.wind+', chiều gió không mạnh hơn sáng')}}
   if(goneA){r.pA=1;r.pY=1;r.actualA=true}
   else if(nowH>16.5&&(at.length||!L.length)){r.pA=0;r.actualA=false;if(!goneM)r.pY=0}
   /* Cảng để lịch nhưng chưa mở bán vé vì cảnh báo thời tiết: gần như chắc chắn nghỉ */
