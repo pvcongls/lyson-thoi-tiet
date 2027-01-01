@@ -15,7 +15,7 @@ d.text((70, 80), 'Thời tiết biển Lý Sơn', font=font(80, True), fill='whi
 d.text((70, 205), 'Có tàu Sa Kỳ – Lý Sơn không?', font=font(50, True), fill=(255, 214, 102))
 d.text((70, 280), 'Gió, sóng, mưa, lịch tàu 14 ngày tới', font=font(42, False), fill='white')
 d.text((70, 345), 'Cập nhật tự động 30 phút một lần', font=font(34, False), fill=(215, 232, 238))
-d.text((70, 405), 'Thực hiện và tài trợ bởi Đặc sản DORI Lý Sơn', font=font(32, True), fill='white')
+d.text((70, 405), 'thoitiet.lyson.vn', font=font(44, True), fill=(255, 214, 102))
 im.save('site/og.png')
 
 # Biểu tượng khi đặt trang ra màn hình điện thoại: núi Thới Lới, hải đăng, sóng
