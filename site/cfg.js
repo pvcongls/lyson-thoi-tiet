@@ -16,7 +16,9 @@ const MODULES=[
 const WIDGETS=[
  {id:'share',name:'Nút "Chia sẻ" trên đầu trang'},
  {id:'reload',name:'Nút "Tải lại" trên đầu trang'},
- {id:'install',name:'Nút "Đặt trang ra màn hình điện thoại"'},
+ {id:'install',name:'Nút "Cài app" (đặt trang ra màn hình chính)'},
+ {id:'snap',name:'Nút "Lưu ảnh" trang đang xem'},
+ {id:'watermark',name:'Chữ thoitiet.lyson.vn ở góc màn hình'},
  {id:'menu',name:'Thanh mục lục dính trên đầu'},
  {id:'warnbar',name:'Dòng cảnh báo đợt tàu nghỉ sắp tới'},
  {id:'cta',name:'Nút gọi Ban Quản lý cảng khi tàu nghỉ'},
