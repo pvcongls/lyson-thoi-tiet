@@ -1,7 +1,7 @@
 {
  "name": "Thời tiết biển Lý Sơn",
  "short_name": "Biển Lý Sơn",
- "description": "Hôm nay có tàu Sa Kỳ – Lý Sơn không? Gió, sóng, mưa, lịch tàu 14 ngày tới.",
+ "description": "Hôm nay có tàu Sa Kỳ – Lý Sơn không? Gió, sóng, mưa, lịch tàu 14 ngày tới. thoitiet.lyson.vn",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
@@ -9,7 +9,33 @@
  "theme_color": "#0d4a63",
  "lang": "vi",
  "icons": [
-  {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
-  {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ],
+ "id": "./",
+ "categories": [
+  "weather",
+  "travel"
+ ],
+ "orientation": "portrait",
+ "shortcuts": [
+  {
+   "name": "Lịch tàu",
+   "url": "./#lich"
+  },
+  {
+   "name": "Gió, sóng 14 ngày",
+   "url": "./#gio"
+  }
  ]
 }
