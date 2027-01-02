@@ -522,17 +522,12 @@
    "wind": 6,
    "gust": 8,
    "hs": 4,
-   "hsLow": 3,
+   "hsLow": 2,
    "stop": false,
    "src": [
-    "Bản tin biển 24h",
-    "Bản tin biển 24h (từ chiều)",
     "Tin gió mạnh sóng lớn",
     "Đài KTTV Quảng Ngãi"
-   ],
-   "windA": 6,
-   "gustA": 7,
-   "hsA": 5
+   ]
   },
   "d0_morning": {
    "vrsb": 0.2,
